@@ -1,0 +1,269 @@
+---
+title: "Solifyn | Billing & Payments Platform"
+sidebarTitle: "Introduction"
+description: "The billing and payments platform for SaaS, AI, and digital products. Accept global payments, set up flexible billing models, and manage your products — with global compliance powered by a Merchant of Record partner network."
+---
+
+<img height="200" src="/assets/welcome.png" />
+
+## What is Solifyn?
+
+Turn your product into a global business with Solifyn. We handle your billing, payments, and global compliance — so you can focus on building your product.
+
+Solifyn acts as a reseller layer built on top of an integrated Merchant of Record (MoR) infrastructure. You manage your dashboard, products, and subscriptions in Solifyn, while our partner MoR network processes payments, handles global sales tax calculations, files returns, and assumes legal liability.
+
+<CardGroup cols={2}>
+  <Card title="Developer Billing Tools" icon="credit-card">
+    Instead of building a billing system yourself, use our pre-built product catalog, subscription models, metered usage tracking, and customer portal.
+  </Card>
+  <Card title="Integrated MoR & Global Payments" icon="network-wired">
+    Connect your store through our dashboard to start selling immediately. Our partner MoR acts as the legal reseller, handling tax collection, filing, and compliance on your behalf.
+  </Card>
+</CardGroup>
+
+## Problems We Solve
+
+<AccordionGroup>
+  <Accordion title="Complex Billing Workflows" icon="gears">
+    **The Problem**: Building subscription cycles, usage tracking, tier upgrades, failed payment retries, and checkouts takes months of engineering.
+
+    **Solifyn's Solution**: Get a ready-to-use billing engine. Integrate our API to automate subscriptions, upgrades, usage-based billing, and revenue collections.
+  </Accordion>
+
+  <Accordion title="Physical Products" icon="box-open">
+    **The Problem**: Software billing platforms do not support physical goods, forcing hybrid companies to manage separate systems for software and physical products.
+
+    **Solifyn's Solution**: Solifyn allows you to create a **Custom Product Type** to sell physical products. You can configure shipping rates based on the number of items or weight, add custom fields for delivery details.
+  </Accordion>
+
+  <Accordion title="Global Tax Compliance" icon="building-columns">
+    **The Problem**: Selling globally requires you to track tax laws, register for VAT/GST in dozens of countries, and file tax returns.
+
+    **Solifyn's Solution**: Global compliance is handled by our connected MoR partner network. The partner network acts as the Merchant of Record, handling tax calculations, filing, and seller liability on your behalf.
+  </Accordion>
+
+  <Accordion title="High Fees and Locked-in Platforms" icon="money-bill">
+    **The Problem**: Legacy Merchant of Record platforms lock you into their systems and charge 5% to 8% per transaction, plus monthly minimum fees.
+
+    **Solifyn's Solution**: Solifyn charges a competitive fee of **2.6% + 35¢** per transaction. Upstream MoR and payment processing fees apply based on regions and payment methods. There are no setup fees or monthly minimums on our Starter plan.
+  </Accordion>
+</AccordionGroup>
+
+## Core Features
+
+### Multi-Channel Product Management
+
+<CardGroup cols={3}>
+  <Card title="Digital & Software" icon="cart-shopping">
+    Sell software licenses, digital files, templates, or assets with automatic license delivery.
+  </Card>
+  <Card title="Subscriptions" icon="arrows-rotate">
+    Offer recurring billing with custom add-ons, trials, and metered usage.
+  </Card>
+  <Card title="Physical Products" icon="box">
+    Sell physical items or hybrid digital/physical bundles with custom weight and shipping rates.
+  </Card>
+</CardGroup>
+
+### Powerful Checkout Experience
+
+<img
+  className="block dark:hidden"
+  src="/assets/introduction/checkout.light.png"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/introduction/checkout.dark.png"
+/>
+
+<CardGroup cols={3}>
+  <Card title="Checkout Links" icon="link" href="/features/checkout/links">
+    Hosted checkout pages that require no code. Generate a link from the dashboard and share it anywhere.
+  </Card>
+  <Card 
+    title="Embedded Checkout" 
+    icon="browser" 
+    href="/features/checkout/embed"
+  >
+    Embed checkouts directly inside your app using our Javascript overlay or iframe.
+  </Card>
+  <Card title="Checkout API" icon="code" href="/api-reference">
+    Create checkout sessions programmatically via the API and pass custom metadata.
+  </Card>
+</CardGroup>
+
+### Deliver Products Automatically
+
+**Deliver access instantly**: Give customers their purchases automatically when they pay.
+
+<CardGroup cols={2}>
+  <Card title="License Keys" icon="key" href="/features/benefits/license-keys">
+    Generate and deliver software license keys with custom formats and validation APIs.
+  </Card>
+  <Card 
+    title="File Deliveries" 
+    icon="download" 
+    href="/features/benefits/file-downloads"
+  >
+    Deliver large files securely to customers after checkout.
+  </Card>
+</CardGroup>
+
+### Usage-based & Credit Models
+
+*   **Usage-based Billing**: Charge customers for API calls, compute time, or resource consumption.
+*   **Credit Balances**: Allow customers to purchase credits (like tokens) and consume them, with automatic top-ups and alerts.
+
+---
+
+## Quick Start Guide
+
+<Steps>
+  <Step title="Create Your Account">
+    [Sign up for Solifyn](https://solifyn.com/signup) to create your account and workspace.
+
+    <img className="block dark:hidden" src="/assets/create-org.light.png" />
+    <img className="hidden dark:block" src="/assets/create-org.dark.png" />
+  </Step>
+
+  <Step title="Connect to the MoR Network">
+    Follow the onboarding steps to connect your account. This lets our partner MoR network process your sales and handle compliance.
+  </Step>
+
+  <Step title="Add Your First Product">
+    Set up your products:
+    - Choose a product type (Digital files, subscription, usage-based, or physical goods)
+    - Set the price and billing frequency
+    - Choose what to deliver upon purchase (e.g., license key, download)
+  </Step>
+
+  <Step title="Select Your Integration Path">
+    Pick the engineering approach tailored to your product architecture:
+
+    <Tabs>
+      <Tab title="No-Code (Fastest)">
+        Generate secure [Checkout Links](/features/checkout/links) from your dashboard and share them anywhere to start selling.
+      </Tab>
+      <Tab title="Embedded Checkout">
+        Integrate directly into your web applications:
+        - Add our lightweight [Embedded Checkout](/features/checkout/embed) components
+        - Inherit your existing client design language seamlessly
+        - Process orders without forcing users off your domain
+      </Tab>
+      <Tab title="APIs and SDKs">
+        Full API control over checkout:
+        - Use our [SDKs](/integrate/sdk/typescript) in your favorite programming language
+        - Build custom checkout flows and backend logic
+        - Integrate Solifyn directly into your codebase
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Set Up Webhooks">
+    Receive real-time notifications:
+    - Add [webhook endpoints](/integrate/webhooks/endpoints) in your dashboard
+    - Listen to events like `payment.succeeded`, `subscription.created`, or `dispute.created` to update your database
+  </Step>
+</Steps>
+
+---
+
+## Why Choose Solifyn?
+
+<Tabs>
+  <Tab title="Individual Developers">
+    <CardGroup cols={2}>
+      <Card title="Focus on Your Product" icon="rocket">
+        Build your core application and leave billing mechanics and checkout setup to Solifyn.
+      </Card>
+      <Card title="Instant Global Sales" icon="globe">
+        Sell worldwide on day one. Our MoR partner network handles VAT/GST calculations and filings.
+      </Card>
+      <Card title="Automated Deliveries" icon="box">
+        Deliver licenses, files, or invites automatically when a payment completes.
+      </Card>
+      <Card title="Pay as You Earn" icon="piggy-bank">
+        No monthly minimums or setup fees on our Starter plan. You only pay when you make a sale.
+      </Card>
+    </CardGroup>
+  </Tab>
+
+  <Tab title="Small Teams">
+    <CardGroup cols={2}>
+      <Card title="Zero Maintenance" icon="wrench">
+        A completely managed billing and compliance platform so you don't have to build it yourself.
+      </Card>
+      <Card title="Transparent Costs" icon="chart-line">
+        Pay only for successful transactions. Scale your billing engine without upfront investment.
+      </Card>
+      <Card title="Team Workspaces" icon="users">
+        Add team members and set permissions to collaborate on products, support, and analytics.
+      </Card>
+      <Card title="Optimized Checkouts" icon="credit-card">
+        A clean, responsive checkout experience designed to convert customers.
+      </Card>
+    </CardGroup>
+  </Tab>
+
+  <Tab title="Growing Businesses">
+    <CardGroup cols={2}>
+      <Card title="Analytics" icon="chart-line">
+        Track MRR, retention, customer lifetime value, and product performance from your dashboard.
+      </Card>
+      <Card title="Platform API" icon="code">
+        Manage products, checkouts, and customer profiles programmatically.
+      </Card>
+      <Card title="Svix Webhooks" icon="link">
+        Reliable event delivery with automatic retries and signature verification.
+      </Card>
+    </CardGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Transparent Pricing
+
+Solifyn offers clear pricing that aligns with your growth. We only win when you win.
+
+<CardGroup cols={2}>
+  <Card title="2.6% + 35¢" icon="percent">
+    **Solifyn Platform Fee**
+
+    Our platform fee per successful transaction for store management and billing features.
+  </Card>
+  <Card title="Processing & Compliance" icon="credit-card">
+    **MoR and Processing Fees**
+
+    Upstream processing and Merchant of Record compliance fees vary by region and payment method.
+  </Card>
+</CardGroup>
+
+<Info>
+  **Pricing Transparency**: Total transaction costs combine Solifyn's fee, card processing rates, and our partner network's MoR compliance fee. For a detailed breakdown of fees, visit our [Fees Page](/merchant-of-record/fees).
+</Info>
+
+## Ready to Start?
+
+<CardGroup cols={2}>
+  <Card title="Create Account" icon="user-plus" href="https://solifyn.com/signup">
+    **Free access, no credit card required**
+
+    Initialize your global workspace in under 2 minutes.
+  </Card>
+  <Card title="Read the Guides" icon="book" href="/guides/nextjs">
+    **Framework integration pathways**
+
+    Step-by-step implementation tutorials for full-stack developers.
+  </Card>
+  <Card title="Explore the API" icon="code" href="/api-reference">
+    **Interactive OpenAPI schema**
+
+    Complete endpoint specification, request body structures, and multi-language snippets.
+  </Card>
+  <Card title="Contact Support" icon="envelope" href="mailto:support@solifyn.com">
+    **Direct engineer support**
+
+    Contact our support team for help with your integration.
+  </Card>
+</CardGroup>

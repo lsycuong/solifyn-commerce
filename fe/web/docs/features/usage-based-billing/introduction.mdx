@@ -1,0 +1,61 @@
+---
+title: "Introduction"
+description: "Usage based billing using ingested events"
+---
+
+import Events from "/snippets/usage/events.mdx";
+import Meters from "/snippets/usage/meters.mdx";
+import MeteredPrice from "/snippets/usage/metered-price.mdx";
+
+<Info>
+  Usage Based Billing is an advanced feature enabling you to charge customers based on their real-time application usage.
+</Info>
+
+## Overview
+
+Solifyn has a powerful Usage Based Billing infrastructure that allows you to charge your customers based on the usage of your application.
+
+This is done by ingesting events from your application, creating Meters to represent that usage, and then adding metered prices to Products to charge for it.
+
+## Concepts
+
+### Events
+
+<Events />
+
+### Meters
+
+<Meters />
+
+### Metered Price
+
+<MeteredPrice />
+
+## Quickstart
+
+Get up and running in 5 minutes
+
+<Steps>
+  <Step title="Create a Meter">
+    Meters consist of filters and an aggregation function.
+    The filter is used to filter the events that should be included in the meter and the aggregation function is used to compute the usage.
+
+    <img className="block dark:hidden" src="/assets/features/usage/create-meter.light.png" />
+    <img className="hidden dark:block" src="/assets/features/usage/create-meter.dark.png" />
+
+  </Step>
+  <Step title="Add metered price to a Product">
+    To enable usage based billing for a Product, you need to add a metered price to the Product. Metered prices are only applicable to Subscription Products.
+
+    <img className="block dark:hidden" src="/assets/features/usage/mt.light.png" />
+    <img className="hidden dark:block" src="/assets/features/usage/mt.dark.png" />
+    <img className="block dark:hidden" src="/assets/features/usage/add-mt.light.png" />
+    <img className="hidden dark:block" src="/assets/features/usage/add-mt.dark.png" />
+
+  </Step>
+  <Step title="Ingest Events">
+
+    Now you're ready to ingest events from your application. Sending events which match the meter's filter will increment the meter's usage for the customer.
+
+  </Step>
+</Steps>

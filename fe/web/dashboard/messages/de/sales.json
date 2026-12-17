@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "Katalog durchsuchen...",
+    "allTypes": "Alle Typen",
+    "noProducts": "Keine Produkte gefunden",
+    "hint": "Ausgewählte Produkte sind für Ihre Kunden sichtbar.",
+    "title": {
+      "add": "Produkt hinzufügen",
+      "edit": "Produkt bearbeiten",
+      "list": "Produkte",
+      "listDesc": "Verwalten Sie Ihre Produkte, Lizenzen, Pläne und Preisstufen."
+    },
+    "documentation": "Dokumentation",
+    "sections": {
+      "details": "Produktdetails",
+      "detailsDesc": "Definieren Sie den Produktnamen, die Steuerklassifizierung und die mit dem Produkt verknüpfte Marke.",
+      "media": "Medien und Beschreibung",
+      "mediaDesc": "Fügen Sie Bildmaterial und eine kundenorientierte Beschreibung hinzu, um Ihr Produkt zu präsentieren.",
+      "pricing": "Preise",
+      "pricingDesc": "Einmalige Zahlung für Ihr Produkt.",
+      "entitlements": "Produktbereitstellung",
+      "entitlementsDesc": "Konfigurieren Sie den Produktlink und optionale Einstellungen zur Zugriffsbeschränkung.",
+      "advanced": "Erweiterte Einstellungen",
+      "advancedDesc": "Feinabstimmung optionaler Einstellungen wie flexible Preismodelle, Steuermodelle und Schlüssel-Wert-Metadaten."
+    },
+    "fields": {
+      "searchPlaceholder": "Im Papierkorb suchen...",
+      "productName": "Produktname",
+      "productNameDesc": "Geben Sie den Namen des Produkts/Abonnements ein.",
+      "brand": "Marke",
+      "brandPlaceholder": "Marke auswählen...",
+      "brandDesc": "Wählen Sie die Marke aus, die mit dem Produkt verknüpft werden soll.",
+      "taxCategory": "Steuerkategorie",
+      "taxCategoryDesc": "Geben Sie die Kategorie an, die Ihr Produkt/Abonnement am besten beschreibt.",
+      "description": "Produktbeschreibung",
+      "descriptionDesc": "Geben Sie eine Kurzbeschreibung für Ihr Produkt ein.",
+      "image": "Produktbild",
+      "imageUpload": "Zum Hochladen klicken oder hierher ziehen",
+      "imageSpec": "PNG, JPG oder WebP (Max. 10MB)",
+      "imageDesc": "Dieses Bild wird als Produktbild in der Storefront, auf der Checkout-Seite und in Rechnungen verwendet.",
+      "pricingType": "Preistyp",
+      "price": "Preis",
+      "priceDesc": "Geben Sie den Preis des Produkts/Abonnements ein.",
+      "discount": "Anwendbarer Rabatt (%)",
+      "discountDesc": "Geben Sie den für das Produkt/Abonnement geltenden Rabatt ein.",
+      "currency": "Währung",
+      "currencyDesc": "Wählen Sie die Primärwährung für dieses Produkt.",
+      "category": "Produktkategorie",
+      "licenseKey": "Download-Limits & Zugriffskontrolle",
+      "licenseKeyDesc": "Legen Sie Limits für die Anzahl der Downloads oder die Zugriffsauer fest.",
+      "hours": "Stunden",
+      "days": "Tage",
+      "months": "Monate",
+      "years": "Jahre",
+      "neverExpire": "Läuft nie ab",
+      "activationLimit": "Aktivierungslimit",
+      "activationLimitTooltip": "Begrenzen Sie, wie oft dieser Schlüssel aktiviert werden kann.",
+      "unlimited": "Unbegrenzt",
+      "activationMessage": "Aktivierungsnachricht",
+      "activationMessagePlaceholder": "Nachricht, die dem Kunden nach der Aktivierung angezeigt wird...",
+      "activationMessageDesc": "Diese Nachricht wird Kunden angezeigt, wenn sie ihren per E-Mail gesendeten Lizenzschlüssel aktivieren.",
+      "unlimitedActivations": "Unbegrenzte Aktivierungen",
+      "activations": "{count} Aktivierungen",
+      "expiresIn": "Läuft ab am/in: {value} {unit}",
+      "enterNumber": "Nummer eingeben",
+      "enterActivationLimit": "Aktivierungslimit eingeben",
+      "limitAccess": "Zugriffsbeschränkungen aktivieren",
+      "limitAccessDesc": "Beschränken Sie, wie oft oder wie lange ein Kunde auf dieses Produkt zugreifen kann.",
+      "accessExpiry": "Zugriffsdauer",
+      "digitalDelivery": "Link zum Produkt",
+      "digitalDeliveryDesc": "Stellen Sie nach einem erfolgreichen Kauf einen Zugriffslink für digitale Inhalte bereit.",
+      "digitalLink": "Produktzugriffslink",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "Download-Limit (leer lassen für unbegrenzt)",
+      "expiryHours": "Ablauf (leer lassen für dauerhaft)",
+      "taxInclusive": "Preise inklusive Steuer",
+      "taxInclusiveDesc": "Aktivieren Sie diese Option, um anwendbare Steuern in den angezeigten Produktpreis einzubeziehen.",
+      "taxCategories": {
+        "digital": "Digitale Produkte (Designdateien, Software, digitale Inhalte)",
+        "ebook": "E-Book / Digitales Buch (PDF-Bücher, Handbücher, Lehrpläne)",
+        "edtech": "EdTech / Online-Kurse (Videovorlesungen, Lernpfade, Schulungen)"
+      },
+      "taxCategoryGuide": {
+        "title": "Leitfaden für Steuerkategorien",
+        "description": "Die Wahl der richtigen Kategorie ist entscheidend. Solifyn Payments (der Merchant of Record) verwendet diese, um die genaue MwSt./Umsatzsteuer basierend auf dem Standort Ihres Kunden zu berechnen.",
+        "digitalProducts": {
+          "label": "Digitale Produkte",
+          "desc": "Universelle Kategorie für herunterladbare einmalige Käufe wie Presets, Grafiken, Musik oder Code-Beispiele."
+        },
+        "ebook": {
+          "label": "E-Book",
+          "desc": "Digitale Bücher (PDF, EPUB, MOBI). Viele Regionen wie die EU bieten für diese Kategorie niedrigere Steuersätze an."
+        },
+        "edtech": {
+          "label": "EdTech",
+          "desc": "Systematische Online-Schulungen, strukturierte Kurse mit Lernpfaden, Tests oder interaktive Lernplattformen."
+        }
+      },
+      "taxConfirmTitle": "Preise inklusive Steuer aktivieren?",
+      "taxConfirmDesc": "Sind Sie sicher, dass Sie die produktpreisinkludierte Besteuerung aktivieren möchten? Wenn Sie diese Option aktivieren, werden die anwendbaren Steuern im angezeigten Produktpreis enthalten sein. Die Steuern variieren je nach Standort des Kunden.",
+      "emailConfirmTitle": "E-Mail-Zustellung aktivieren?",
+      "emailConfirmDesc": "Sind Sie sicher, dass Sie die E-Mail-Zustellung aktivieren möchten? Ihre Kunden erhalten das Produkt nach einem erfolgreichen Kauf digital per E-Mail."
+    },
+    "placeholders": {
+      "productName": "z. B. Framer-Vorlage",
+      "description": "z. B. Eine Framer-Vorlage für Ihr nächstes Projekt",
+      "category": "Neue Kategorie (z. B. 3D Blender Kurs)"
+    },
+    "units": {
+      "hours": "Stunden",
+      "days": "Tage",
+      "months": "Monate",
+      "years": "Jahre"
+    },
+    "pricingTypes": {
+      "single": "Einmalige Zahlung",
+      "singleDesc": "Eine einmalige Gebühr berechnen",
+      "one_time": "Einmalig",
+      "subscription": "Abonnement",
+      "subscriptionDesc": "Eine laufende Gebühr berechnen",
+      "renewal": "Abonnement",
+      "usage": "Nutzungsbasierte Abrechnung",
+      "usageDesc": "Berechnung basierend auf dem Ressourcenverbrauch"
+    },
+    "product": "Produkt",
+    "price": "Preis",
+    "createdAt": "Erstellt am",
+    "taxCategory": "Steuerkategorie",
+    "actions": "Aktionen",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "Datei zu groß (Max. 10MB)",
+      "nameRequired": "Produktname ist erforderlich",
+      "taxCategoryRequired": "Bitte wählen Sie eine Steuerkategorie",
+      "minPrice": "Mindestpreis ist 1",
+      "required": "Erforderlich",
+      "metersRequired": "Mindestens ein Nutzungszähler muss verknüpft sein."
+    }
+  },
+  "Discounts": {
+    "loading": "Rabatte werden abgerufen...",
+    "title": {
+      "list": "Rabatte",
+      "listDesc": "Verwalten Sie Aktionscodes und Sonderangebote für Ihre Produkte.",
+      "create": "Rabatt erstellen",
+      "edit": "Rabatt bearbeiten",
+      "editDesc": "Aktualisieren Sie die Details Ihres Aktionscodes."
+    },
+    "searchPlaceholder": "Nach Code oder Name suchen...",
+    "table": {
+      "discount": "Rabatt",
+      "code": "Code",
+      "type": "Typ",
+      "amount": "Wert",
+      "name": "Name",
+      "usage": "Nutzung",
+      "status": "Status",
+      "timesUsed": "Häufigkeit der Nutzung",
+      "expiresAt": "Läuft ab am",
+      "actions": "Aktionen"
+    },
+    "fields": {
+      "name": "Rabattname",
+      "nameDesc": "Geben Sie einen Namen für Ihren Rabattcode an. z. B. Early-Bird-Angebot",
+      "code": "Rabattcode",
+      "codeDesc": "Bis zu 32 Zeichen, nur Zahlen und Buchstaben. Leer lassen für automatische Generierung.",
+      "type": "Rabatttyp",
+      "amount": "Rabattbetrag",
+      "amountPercentage": "Rabattprozentsatz",
+      "amountDescPercentage": "Dies ist der prozentuale Rabatt, den der Gutschein gewährt. z. B. 10%",
+      "amountDescFixed": "Festbetrag in USD (z. B. 5.00 für 5,00 $)",
+      "usageLimit": "Anzahl der Einlösungen begrenzen",
+      "usageLimitDesc": "Begrenzen Sie die Anzahl der Einlösungen für diesen Rabatt.",
+      "subscriptionCycles": "Abonnementzyklen",
+      "subscriptionCyclesDesc": "Rabatt für bestimmte Abrechnungszyklen von Abonnements festlegen.",
+      "expiresAt": "Ablaufdatum",
+      "expiresAtDesc": "Legen Sie ein Ablaufdatum für den Rabatt fest.",
+      "restrictedTo": "Auf ausgewählte Produkte beschränken",
+      "restrictedToDesc": "Möchten Sie, dass dieser Rabatt nicht für alle Produkte gilt? Wählen Sie hier die Ausnahmen aus.",
+      "preserveOnPlanChange": "Rabatt bei Planwechsel beibehalten",
+      "preserveOnPlanChangeDesc": "Diesen Rabatt aktiv halten, wenn ein Abonnement den Plan wechselt."
+    },
+    "sections": {
+      "details": "Details zum Rabattcode",
+      "detailsDesc": "Konfigurieren Sie grundlegende Rabatteigenschaften.",
+      "usage": "Nutzungs- und Ablaufgrenzen",
+      "usageDesc": "Steuern Sie, wie und wann der Rabatt verwendet wird."
+    },
+    "placeholders": {
+      "name": "z. B. Early-Bird-Angebot",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "Unbefristet"
+    },
+    "filters": {
+      "allStatus": "Alle Status",
+      "active": "Aktiv",
+      "expired": "Abgelaufen",
+      "allTypes": "Alle Typen",
+      "flat": "Festbetrag",
+      "fixed_amount": "Festbetrag",
+      "label": "Filter",
+      "search": "Suchen",
+      "type": "Typ",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Aktiv",
+      "expired": "Abgelaufen",
+      "unknown": "Unbekannt"
+    },
+    "types": {
+      "percentage": "Prozentsatz",
+      "flat": "Festbetrag",
+      "fixed_amount": "Festbetrag"
+    },
+    "actions": {
+      "create": "Rabatt erstellen",
+      "save": "Änderungen speichern",
+      "cancel": "Abbrechen",
+      "processing": "Wird verarbeitet...",
+      "documentation": "Dokumentation",
+      "generateCode": "Zufälligen Code generieren",
+      "delete": "Rabatt löschen",
+      "deleteConfirm": "Sind Sie sicher, dass Sie diesen Rabatt löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "deletePermanently": "Endgültig löschen",
+      "noDiscounts": "Keine Rabatte gefunden. Erstellen Sie Ihren ersten Rabatt, um Werbeaktionen zu starten!",
+      "selectDateRange": "Datumsbereich auswählen",
+      "editColumns": "Spalten konfigurieren",
+      "toggleColumns": "Spaltensichtbarkeit umschalten"
+    },
+    "errors": {
+      "amountRequired": "Betrag ist erforderlich",
+      "amountMin": "Betrag muss mindestens 0 sein",
+      "percentageMax": "Prozentsatz darf 100% nicht überschreiten",
+      "codeMin": "Code muss mindestens 3 Zeichen lang sein",
+      "global": "Etwas ist schiefgelaufen"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "Name ist erforderlich"
+    },
+    "title": {
+      "list": "Kollektionen"
+    },
+    "subtitle": "Bündeln Sie mehrere Produkte in einem einzigen Kauf.",
+    "createTitle": "Neue Kollektion erstellen",
+    "editTitle": "Kollektion bearbeiten",
+    "empty": "Noch keine Kollektionen vorhanden. Jetzt eine erstellen!",
+    "errors": {
+      "brandMismatch": "Markenkonflikt",
+      "brandMismatchDesc": "Im Live-Modus müssen alle Produkte in einer Kollektion zur selben Marke gehören, um ein einheitliches Checkout-Erlebnis zu gewährleisten.",
+      "taxIncompatible": "Inkompatibler Steuerstatus",
+      "taxIncompatibleDesc": "Alle Produkte in einer einzelnen Kollektion müssen denselben Status bezüglich der enthaltenen/exkludierten Steuern haben. Bitte wählen Sie Produkte aus, die dem Steuerstatus Ihres zuerst ausgewählten Produkts entsprechen.",
+      "understand": "Verstanden"
+    },
+    "table": {
+      "name": "Kollektionsname",
+      "price": "Gesamtwert",
+      "products": "Anzahl Produkte",
+      "status": "Status",
+      "archivedAt": "Archiviert am",
+      "actions": "Aktionen",
+      "productCollection": "Produkt/Kollektion"
+    },
+    "sections": {
+      "details": "Kollektionsdetails",
+      "detailsDesc": "Definieren Sie den Namen, die Beschreibung und andere Details der Kollektion.",
+      "products": "Produktauswahl",
+      "image": "Kollektionsbild"
+    },
+    "checkoutLink": "Checkout-Link",
+    "checkoutLinkDesc": "Teilen Sie diesen Link mit Ihren Kunden, um ihnen den gleichzeitigen Kauf dieser gesamten Kollektion zu ermöglichen.",
+    "fields": {
+      "name": "Kollektionsname",
+      "namePlaceholder": "z. B. Starter-Bundle",
+      "description": "Kurzbeschreibung",
+      "descriptionPlaceholder": "Geben Sie eine prägnante Beschreibung für dieses Bundle ein.",
+      "image": "Cover-Bild",
+      "imageUpload": "Cover-Bild hochladen",
+      "products": "Produkte im Bundle",
+      "searchProducts": "Produkte suchen...",
+      "productsDesc": "Suchen und wählen Sie mindestens ein Produkt aus, das Sie diesem Bündel hinzufügen möchten.",
+      "checkoutUrl": "Checkout-URL",
+      "searchPlaceholder": "Kollektionen suchen...",
+      "noDescription": "Keine Beschreibung",
+      "selectBrand": "Marke auswählen",
+      "addProduct": "Produkt zur Kollektion hinzufügen",
+      "addedProducts": "Hinzugefügte Produkte ({count})",
+      "noProducts": "Noch keine Produkte hinzugefügt. Wählen Sie oben ein Produkt aus, um Ihre Kollektion aufzubauen.",
+      "count_simple": "{count} Produkte zu dieser Kollektion hinzugefügt",
+      "basicInfo": "Grundlegende Informationen über Ihre Kollektion",
+      "chooseBrand": "Wählen Sie eine Marke",
+      "searchProduct": "Nach einem Produkt suchen..."
+    },
+    "tabs": {
+      "exclusive": "Exklusive Steuer",
+      "inclusive": "Inklusive Steuer"
+    },
+    "stats": {
+      "count": "Produkte im Bundle",
+      "count_simple": "{count} Produkte",
+      "value": "Geschätzter Wert",
+      "selected": "{count} ausgewählt"
+    },
+    "actions": {
+      "create": "Kollektion erstellen",
+      "edit": "Bearbeiten",
+      "creating": "Wird erstellt...",
+      "save": "Änderungen speichern",
+      "editColumns": "Spalten konfigurieren",
+      "toggleColumns": "Spaltensichtbarkeit umschalten",
+      "saving": "Wird gespeichert...",
+      "generating": "Wird generiert...",
+      "archive": "Archivieren",
+      "unarchive": "Dearchivieren",
+      "duplicate": "Duplizieren",
+      "copyToLive": "In den Live-Modus kopieren",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "search": "Elemente suchen...",
+      "copyLink": "Link kopieren",
+      "copied": "Kopiert!",
+      "uploadImage": "Bild hochladen"
+    },
+    "messages": {
+      "confirmArchive": "Sind Sie sicher, dass Sie diese Kollektion archivieren möchten? Sie können sie später dearchivieren.",
+      "confirmUnarchive": "Sind Sie sicher, dass Sie diese Kollektion dearchivieren möchten? Sie wird zurück in die Liste der aktiven Kollektionen verschoben.",
+      "archiveCollection": "Kollektion archivieren",
+      "confirmDelete": "Sind Sie sicher, dass Sie diese Kollektion dauerhaft löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "selectAtLeastOne": "Bitte wählen Sie mindestens ein Produkt aus.",
+      "created": "Kollektion erfolgreich erstellt",
+      "updated": "Kollektion erfolgreich aktualisiert",
+      "unarchiveSuccess": "Kollektion erfolgreich dearchivieren!",
+      "unarchiveError": "Kollektion konnte nicht dearchiviert werden. Bitte versuchen Sie es später noch einmal.",
+      "copied": "Kopiert!",
+      "taxMismatch": "Steuerinkompatibilität: Eine Kollektion darf nur Produkte enthalten, die entweder alle die Steuer enthalten oder alle exkludieren. Sie können diese nicht im selben Bündel mischen."
+    },
+    "archived": {
+      "title": "Archivierte Kollektionen",
+      "subtitle": "Verwalten Sie Ihre archivierten Kollektionen.",
+      "backToCollections": "Zurück zu Kollektionen",
+      "emptyState": "Keine archivierten Kollektionen gefunden.",
+      "loading": "Archivierte Kollektionen werden geladen..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "Checkout-Links",
+    "subtitle": "Verwalten Sie wiederverwendbare Zahlungslinks mit vorausgefüllten Kundeninformationen.",
+    "createLink": "Link erstellen",
+    "archivedLinks": "Archivierte Links",
+    "emptyState": "Keine archivierten Checkout-Links gefunden.",
+    "itemType": "Elementtyp",
+    "allTypes": "Alle Elemente",
+    "product": "Produkt",
+    "collection": "Kollektion",
+    "productCollection": "Produkt/Kollektion",
+    "actions": {
+      "edit": "Bearbeiten",
+      "archive": "Archivieren",
+      "delete": "Löschen",
+      "copyLink": "Link kopieren"
+    },
+    "messages": {
+      "confirmDelete": "Sind Sie sicher, dass Sie diesen Checkout-Link dauerhaft löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirmArchive": "Sind Sie sicher, dass Sie diesen Checkout-Link archivieren möchten? Sie können ihn später dearchivieren.",
+      "deleteTitle": "Checkout-Link löschen",
+      "deleteConfirm": "Link löschen",
+      "archiveTitle": "Checkout-Link archivieren",
+      "archiveConfirm": "Link archivieren",
+      "unarchiveTitle": "Checkout-Link dearchivieren",
+      "unarchiveConfirm": "Link dearchivieren",
+      "confirmUnarchive": "Sind Sie sicher, dass Sie diesen Checkout-Link dearchivieren möchten? Er wird zurück in die Liste der aktiven Links verschoben.",
+      "unarchiveSuccess": "Checkout-Link erfolgreich dearchiviert!",
+      "unarchiveError": "Checkout-Link konnte nicht dearchiviert werden. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "Orders": {
+    "title": "Bestellungen",
+    "subtitle": "Verfolgen und verwalten Sie Ihre Kundenbestellungen.",
+    "stats": {
+      "totalOrders": "Bestellungen insgesamt",
+      "successfulOrders": "Erfolgreiche Bestellungen",
+      "pendingOrders": "Ausstehende Bestellungen"
+    },
+    "table": {
+      "id": "Bestell-ID",
+      "customer": "Kunde",
+      "email": "E-Mail",
+      "amount": "Betrag",
+      "status": "Status",
+      "date": "Datum",
+      "product": "Produkt",
+      "deliveryStatus": "Lieferstatus",
+      "license": "Lizenzschlüssel"
+    },
+    "status": {
+      "pending": "Ausstehend",
+      "succeeded": "Erfolgreich",
+      "failed": "Fehlgeschlagen",
+      "cancelled": "Storniert"
+    },
+    "actions": {
+      "viewDetails": "Details anzeigen",
+      "filters": "Filter",
+      "editColumns": "Spalten konfigurieren",
+      "toggleColumns": "Spaltensichtbarkeit umschalten"
+    },
+    "filters": {
+      "search": "Nach E-Mail suchen...",
+      "status": "Nach Status filtern",
+      "all": "Alle Status"
+    }
+  },
+  "OrderDetail": {
+    "title": "Bestelndetails",
+    "back": "Zurück zur Liste",
+    "sections": {
+      "overview": "Bestellübersicht",
+      "payment": "Zahlungsinformationen",
+      "customer": "Kundeninformationen",
+      "product": "Produkt & Lizenz"
+    },
+    "fields": {
+      "id": "Bestell-ID",
+      "status": "Status",
+      "date": "Erstellungsdatum",
+      "amount": "Gesamtbetrag",
+      "customer": "Kunde",
+      "email": "E-Mail",
+      "product": "Produkt",
+      "license": "Lizenzschlüssel",
+      "noLicense": "Kein Lizenzschlüssel",
+      "deliveryStatus": "Lieferstatus",
+      "customerId": "Kunden-ID"
+    }
+  },
+  "ProductDetail": {
+    "title": "Produktdetails",
+    "backToProducts": "Zurück zu Produkten",
+    "metrics": {
+      "totalRevenue": "Gesamteinnahmen",
+      "successfulPayments": "Erfolgreiche Zahlungen",
+      "revenueLast30Days": "Einnahmen (Letzte 30 Tage)"
+    },
+    "transactions": {
+      "title": "Transaktionen",
+      "amount": "Betrag",
+      "status": "Status",
+      "paymentId": "Zahlungs-ID",
+      "paymentMethod": "Zahlungsmethode",
+      "discount": "Rabatt",
+      "date": "Datum (UTC)",
+      "refund": "Erstattung",
+      "actions": "Aktionen",
+      "noData": "Keine Transaktionen verfügbar"
+    },
+    "discounts": {
+      "title": "Rabatte",
+      "noData": "Keine Rabatte verfügbar",
+      "code": "Rabattcode",
+      "timesUsed": "Nutzungsanzahl",
+      "totalSavings": "Ersparnis insgesamt",
+      "searchPlaceholder": "Rabattcode suchen..."
+    },
+    "actions": {
+      "editColumns": "Spalten konfigurieren",
+      "toggleColumns": "Spaltensichtbarkeit umschalten",
+      "done": "Fertig"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+gemName: solifyn
+moduleName: Solifyn
+gemVersion: 1.1.6
+gemHomepage: https://github.com/solifyn/solifyn-ruby
+gemSummary: Solifyn Ruby SDK
+gemDescription: The official Ruby SDK for the Solifyn Payments API
+gemLicense: MIT
+gemAuthor: Solifyn
+gemAuthorEmail: support@solifyn.com
+gitUserId: solifyn
+gitRepoId: solifyn-ruby
+
+apiTests: false
+modelTests: false

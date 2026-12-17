@@ -1,0 +1,50 @@
+---
+title: "How to Create Checkout Link"
+sidebarTitle: "Create checkout link"
+description: "Learn how to generate direct checkout links manually using Product IDs."
+---
+
+## Generating a Checkout Link Manually
+
+Solifyn lets you create checkout links without writing code or generating API tokens. You can build a checkout link manually using your Product ID.
+
+Follow these simple steps to build your checkout link:
+
+<Steps>
+    <Step title="Create your Product">
+        Go to your dashboard and create a product. Set its price, billing cycle, and delivery options.
+        
+        <img height="200" src="/assets/guides/theme-switch-in-checkout/create-product.png" alt="Creating a product on Solifyn" />
+    </Step>
+
+    <Step title="Retrieve your Product ID">
+        Go to the **Products** page in your dashboard, find your product, and copy its ID (which starts with `prod_`, e.g., `prod_6X9zR2`).
+        
+        <img height="200" src="/assets/guides/theme-switch-in-checkout/products-list.png" alt="Solifyn Products List View" />
+    </Step>
+
+    <Step title="Construct the Checkout URL">
+        To send customers to checkout, append the Product ID to the Solifyn checkout URL.
+        
+        Use this URL format:
+
+```http
+        https://app.solifyn.com/checkout/prod_xxxxxxxxxxxxxx
+        ```
+
+        <Info>
+          **Production Deployment:** When moving to production, make sure you use your production product IDs instead of test mode product IDs.
+        </Info>
+    </Step>
+</Steps>
+
+---
+
+## Technical Flow Overview
+
+When an end-user navigates to your checkout link:
+1.  We read the `prod_` parameter from the URL.
+2.  Our system fetches the product details, tax rates, and delivery actions for that ID.
+3.  We show the checkout page instantly, without requiring API calls from your server.
+
+You can link directly to this URL from your pricing tables or buttons.

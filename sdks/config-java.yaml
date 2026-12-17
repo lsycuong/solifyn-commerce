@@ -1,0 +1,16 @@
+groupId: com.solifyn
+artifactId: solifyn-java
+artifactVersion: 1.1.6
+apiPackage: com.solifyn.api
+modelPackage: com.solifyn.model
+invokerPackage: com.solifyn
+developerName: Solifyn
+developerEmail: support@solifyn.com
+developerOrganization: Solifyn
+developerOrganizationUrl: https://solifyn.com
+scmUrl: https://github.com/solifyn/solifyn-java
+gitUserId: solifyn
+gitRepoId: solifyn-java
+
+apiTests: false
+modelTests: false

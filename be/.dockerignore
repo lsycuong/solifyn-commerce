@@ -1,0 +1,45 @@
+# === Dependencies (installed inside container via pnpm install) ===
+node_modules
+.pnpm-store
+
+# === Build output (built inside container via pnpm run build) ===
+dist
+
+# === Runtime logs (mounted as volume in docker-compose.yml) ===
+logs
+
+# === Environment files (injected via env_file in docker-compose.yml) ===
+.env
+.env.*
+!.env.example
+
+# === Git metadata ===
+.git
+.gitignore
+.github
+
+# === Editor & OS files ===
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# === Docker files (not needed inside image) ===
+Dockerfile
+docker-compose.yml
+.dockerignore
+nginx.conf
+
+# === Documentation ===
+README.md
+RUNBOOK.md
+agents.md
+
+# === Test files ===
+test
+*.spec.ts

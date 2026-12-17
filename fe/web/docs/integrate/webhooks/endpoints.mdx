@@ -1,0 +1,98 @@
+---
+title: "Setup Webhooks"
+sidebarTitle: "Setup an endpoint"
+description: "Receive real-time notifications when events occur in Solifyn. Automate workflows and keep your systems synchronized with instant event delivery."
+---
+
+Webhooks provide real-time notifications when events happen in your Solifyn account. Use webhooks to automate workflows, update databases, and keep your systems in sync.
+
+Our webhook architecture follows the **Standard Webhooks** specification, ensuring compatibility with standard cryptographic verification patterns.
+
+### Key Features
+*   **Real-time Delivery**: Receive notifications instantly when a checkout completes or a subscription changes.
+*   **Secure by Default**: Every request is signed utilizing secure HMAC SHA256 signatures.
+*   **Automatic Retries**: We retry failed deliveries up to 8 times with exponential backoff.
+*   **Granular Event Filtering**: Subscribe only to the specific events you care about to save server traffic.
+
+---
+
+## Getting Started
+
+<Info>
+  **Develop Safely Using Test Mode**
+  
+  Use our sandbox testing interface during development to simulate payments, subscriptions, and refunds, triggering test webhooks without moving real money.
+</Info>
+
+### Step-by-Step Endpoint Registration
+
+1.  **Access Webhook Settings**: Log into your Solifyn Dashboard and navigate to **Developer > Webhooks**.
+2.  **Create Webhook Endpoint**: Click the **Add Webhook** button.
+<img src="/assets/integrate/webhooks/create.png" />
+
+3.  **Specify Target URL**: Input the HTTPS URL where your server listens for incoming POST requests.
+4.  **Select Subscribed Events**: Choose the specific events you want to receive (e.g., `payment.succeeded`, `subscription.active`, `dispute.challenged`).
+5.  **Retrieve Secret Key**: Copy your **Secret Key** (`whsec_...`) from the endpoint details panel. You will use it to verify signatures on your server.
+
+<Warning>
+  Keep your webhook secret key confidential. Never expose this value in client-side code or public repositories.
+</Warning>
+
+### Secret Rotation
+If you suspect a signature key has been compromised, you can rotate it via the dashboard by selecting **Rotate Secret**. 
+
+The rotation generates a new secret key immediately. The old secret remains valid for 24 hours so you can update your code without downtime.
+
+---
+
+## Webhook Delivery Specifications
+
+### Connection Timeouts
+Solifyn expects your server to respond within 15 seconds. If it fails to do so, we log a timeout and retry the delivery.
+
+<Tip>
+  **Process Webhooks Asynchronously!**
+  
+  Acknowledge receipt immediately by returning a `200 OK` status, then process the event in the background (using a task queue like BullMQ or Celery) to avoid timing out.
+</Tip>
+
+### Retry Schedule
+If your endpoint fails or times out, we retry the delivery automatically using an exponential backoff schedule:
+
+| Attempt Index | Backoff Delay Time | Strategy |
+| :--- | :--- | :--- |
+| **1** | Immediately | First retry fires instantly after the initial failure. |
+| **2** | 5 Seconds | Second attempt executed after 5 seconds. |
+| **3** | 5 Minutes | Third attempt executed after 5 minutes. |
+| **4** | 30 Minutes | Fourth attempt executed after 30 minutes. |
+| **5** | 2 Hours | Fifth attempt executed after 2 hours. |
+| **6** | 5 Hours | Sixth attempt executed after 5 hours. |
+| **7** | 10 Hours | Seventh attempt executed after 10 hours. |
+| **8** | 10 Hours | **Final Attempt**: System marks the message as Failed. |
+
+We retry each event a maximum of 8 times. You can manually resend failed events or bulk-recover them from the developer dashboard.
+
+### Idempotency & Message Ordering
+Your server might receive duplicate events or receive them out of order due to network retries.
+*   **Idempotency**: Every webhook has a unique ID in the `webhook-id` header. Save these IDs (e.g., in Redis) to ignore duplicate events.
+*   **Payload State**: Retry attempts always contain the latest state of the object, not the state at the time of the initial event.
+
+---
+
+## Securing Webhooks & Verifying Signatures
+
+To verify that webhooks come from Solifyn and have not been altered, validate their signatures. Each request includes these headers:
+*   `webhook-id`: The unique event identifier.
+*   `webhook-timestamp`: The Unix timestamp.
+*   `webhook-signature`: The HMAC SHA256 signature.
+
+### Signature Verification
+
+Since we follow the Standard Webhooks spec, we recommend using their official libraries to verify signatures rather than writing your own verification code.
+
+You can find their libraries for various programming languages here: [Standard Webhooks Libraries](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries).
+
+#### How to verify manually:
+1.  Concatenate the `webhook-id` value, a period (`.`), the `webhook-timestamp` value, another period (`.`), and the **raw request body string**.
+2.  Compute an **HMAC SHA256** hash of that string using your webhook secret key (`whsec_...`) as the key.
+3.  Compare your calculated signature with the signature in the `webhook-signature` header using constant-time string comparison.

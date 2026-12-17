@@ -1,0 +1,55 @@
+---
+title: "Automate Discord Server & Role Delivery"
+sidebarTitle: "Discord Access"
+description: "Sell access and roles in your Discord servers as a product benefit"
+---
+
+With Solifyn, you can easily sell access to private Discord servers and roles. When a customer purchases a product with Discord Access enabled, the system automatically creates a pending grant, prompts them to authorize their Discord account via OAuth2, joins them to your server, and assigns their configured roles.
+
+- **Auto-Join and Auto-Role**: Customers are automatically added to your Discord server and assigned their configured role upon checkout.
+- **Automatic Revocation**: Access is automatically revoked (roles removed) if a subscription cancels/expires, or if a payment is refunded.
+- **Granular Server Management**: Connect multiple Discord servers (Guilds) and map specific roles per product.
+- **Webhook Alerts**: Receive real-time events for every stage of the grant delivery lifecycle (created, delivered, failed, revoked).
+
+---
+
+## 1. Merchant Setup & Integration
+
+To enable Discord Access for your products, you must first invite the Solifyn Bot to your Discord server:
+
+1. Navigate to the **Entitlements** section of your product form or edit configuration.
+2. Click **Attach** or **Invite Discord Bot** next to the Discord Access item.
+3. You will be redirected to Discord to select your server and authorize the Solifyn Bot.
+4. **Important**: In your Discord Server Settings > Roles, make sure the automatically created Bot role is positioned **higher** in the hierarchy than the roles you want it to assign. Discord does not allow bots to manage roles positioned equal to or above their own rank.
+
+---
+
+## 2. Creating Products with Discord Access
+
+To configure a product to grant Discord server role access:
+
+1. When creating or editing a [Product](/features/products), look for the **Entitlements** section.
+2. Toggle **Discord Access** to enabled (`hasDiscordAccess = true`).
+3. Select the target **Discord Server** (Guild) you connected.
+4. Select the specific **Role** from the dropdown that buyers should receive.
+5. Save the product.
+
+---
+
+## 3. Customer Invitation Flow
+
+1. After completing a successful checkout, the customer is shown a **Join Discord Server** button on the checkout success page.
+2. They are also sent an order confirmation email or can access their customer portal to claim access.
+3. Clicking the button redirects them to Discord's OAuth2 authorization screen where they link their Discord account.
+4. After authorization, Solifyn exchanges the OAuth2 code for their user details, joins them to the server (if they are not already a member), and assigns the configured role:
+   `PUT /guilds/{guild_id}/members/{user_id}`
+5. The customer's grant status updates to `DELIVERED`, and an `entitlement_grant.delivered` webhook event is dispatched.
+
+---
+
+## 4. Revocation & Expiration
+
+Access is managed and synchronized automatically:
+- **Subscription Cancelled / Expired**: When a customer's subscription deactivated webhook fires, Solifyn automatically removes the assigned role from the user in your Discord server.
+- **Refunds**: If a payment is fully refunded, the Discord role is automatically revoked.
+- **Manual Revocation**: Merchants can manually revoke access for any active entitlement grant in the dashboard under **Sales > Entitlements** at any time.

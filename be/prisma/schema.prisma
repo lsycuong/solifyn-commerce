@@ -1,0 +1,1556 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String          @id @default(uuid())
+  email               String          @unique
+  firstName           String?
+  lastName            String?
+  avatarUrl           String?
+  role                String          @default("MERCHANT")
+  isLocked            Boolean         @default(false)
+  
+  // Onboarding Status
+  isOnboarded         Boolean         @default(false)
+  googleId            String?         @unique
+  githubId            String?         @unique
+  referralSource      String?
+
+  // Login Tracking
+  lastLoginAt         DateTime?
+  lastLoginIp         String?
+  lastLoginLocation   String?
+  currentLoginAt      DateTime?
+  currentLoginIp      String?
+  currentLoginLocation String?
+
+
+  createdAt           DateTime        @default(now())
+  businesses          Business[]
+  ownedBusinesses     Business[]      @relation("BusinessOwner")
+  teamMembers         TeamMember[]
+  brands              Brand[]
+  tickets             Ticket[]
+  ticketMessages      TicketMessage[]
+
+  @@map("users")
+}
+
+model Business {
+  id                      String   @id @default(uuid())
+  title                   String
+  description             String?  @db.Text
+  whopId                  String   @unique
+  userId                  String
+  
+  plan                    String   @default("STARTER")
+  applicationFeePercent   Decimal  @default(0.0260) @db.Decimal(5, 4)
+  applicationFeeFlat      BigInt   @default(15)
+  status                  String   @default("active")
+  
+  whopApiKey              String?  @unique
+  verified                Boolean  @default(false)
+  sendCustomerEmails      Boolean  @default(true)
+  memberCount             Int      @default(0)
+  route                   String?
+  defaultCurrency         String   @default("USD")
+  publishedReviewsCount   Int      @default(0)
+  metadata                Json?
+  targetAudience          String?
+  socialLinks             Json?
+  affiliateInstructions   String?  @db.Text
+  
+  whopWebhookId           String?
+  whopWebhookSecret       String?
+  
+  whopCreatedAt           DateTime?
+  whopUpdatedAt           DateTime?
+  
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+ 
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ownerUserId     String   @map("owner_user_id")
+  owner           User @relation("BusinessOwner", fields: [ownerUserId], references: [id])
+  team            Team?
+
+  storePages      StorePage[]
+  products        Product[]
+  collections     Collection[]
+  payments        Payment[]
+  refunds         Refund[]
+  disputes        Dispute[]
+  discounts       Discount[]
+  brands          Brand[]
+  checkoutLinks   CheckoutLink[]
+  digitalFiles    DigitalFile[]
+  checkouts       Checkout[]
+  withdrawals     Withdrawal[]
+  customers       Customer[]
+  memberships     Membership[]
+  meters          Meter[]
+  refundRequests  RefundRequest[]
+  communityPosts  CommunityPost[]
+  chatMessages    ChatMessage[]
+  apiKeys         ApiKey[]
+  githubInstallationId String?
+  discordGuildId       String?            @map("discord_guild_id")
+  entitlementGrants    EntitlementGrant[]
+  webhookEndpoints WebhookEndpoint[]
+  operationalWebhookEndpoints OperationalWebhookEndpoint[]
+  svixMessages    SvixMessage[]
+  licenses        License[]
+  notificationEmails NotificationEmail[]
+  recoverySetting      RecoverySetting?
+  recoveryEmailTemplates RecoveryEmailTemplate[]
+  framerTemplates         FramerTemplate[]
+  entitlements           Entitlement[]
+
+  // Business Notification Settings
+  notifyOnSuccess      Boolean         @default(true)
+  sendLicenseKeyEmail  Boolean         @default(true)
+  sendDigitalFileEmail Boolean         @default(true)
+  notifyOnSubscriptionPlanChanged Boolean @default(true)
+  notifyOnSubscriptionSetToCancel Boolean @default(true)
+  notifyOnSubscriptionCancelled Boolean @default(true)
+  notifyOnRefundSuccessful Boolean @default(true)
+  notifyOnPaymentFailed Boolean @default(true)
+  notifyOnSubscriptionRenewalFailed Boolean @default(true)
+  notifyOnSubscriptionTrialEnding Boolean @default(true)
+  notifyOnSubscriptionPaused      Boolean         @default(true)
+
+  // Referral & Partner Fields
+  partnerCode           String?             @unique
+  partnerClicksCount    Int                 @default(0)
+  partnerSignupsCount   Int                 @default(0)
+  referredByBusinessId  String?
+  referredByBusiness    Business?           @relation("BusinessReferral", fields: [referredByBusinessId], references: [id], onDelete: SetNull)
+  referredBusinesses    Business[]          @relation("BusinessReferral")
+  commissions           CommissionLedger[]  @relation("GeneratedCommissions")
+  commissionsReceived   CommissionLedger[]  @relation("ReceivedCommissions")
+
+  // Affiliate Relations
+  affiliatePrograms     AffiliateProgram[]
+  affiliateConnections  AffiliateConnection[] @relation("StoreAffiliates")
+  promotedConnections   AffiliateConnection[] @relation("PromotedStores")
+  affiliateLedgers      AffiliateLedger[]     @relation("StoreLedger")
+  promotedLedgers       AffiliateLedger[]     @relation("PromotedLedger")
+
+  @@index([userId])
+  @@map("businesses")
+}
+
+model CommunityPost {
+  id          String   @id @default(uuid())
+  title       String?
+  content     String   @db.Text
+  imageUrl    String?
+  
+  // Interaction counts
+  likesCount    Int      @default(0)
+  sharesCount   Int      @default(0)
+  
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  report      CommunityPostReport?
+  
+  @@map("community_posts")
+}
+
+model CommunityPostReport {
+  id           String        @id @default(uuid())
+  postId       String        @unique @map("post_id")
+  post         CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reportsCount Int           @default(0) @map("reports_count")
+  reporterIds  String[]      @map("reporter_ids")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@map("community_post_reports")
+}
+
+model ChatMessage {
+  id          String   @id @default(uuid())
+  content     String   @db.Text
+  senderId    String   // Merchant ID or Customer Email/ID
+  senderType  String   // 'MERCHANT' or 'CUSTOMER'
+  
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  customerId  String?  // Reference to customer if available
+  
+  createdAt   DateTime @default(now())
+  
+  @@map("chat_messages")
+}
+
+model StorePage {
+  id                  String   @id @default(uuid())
+  subdomain           String?
+  storeName           String?
+  config              Json     @default("{\"theme\": {\"fontFamily\": \"Inter\", \"borderRadius\": \"8px\", \"primaryColor\": \"#0f172a\"}, \"sections\": []}")
+  
+  // Refactored Metadata
+  pageTitle           String?
+  seoDescription      String?
+  seoImage            String?
+  // Assets
+  avatarUrl           String?
+  bannerUrl           String?
+  faviconUrl          String?
+  googleAnalyticsId   String?
+  googleTagManagerId  String?
+  metaPixelId         String?
+
+  updatedAt  DateTime @default(now()) @updatedAt
+  
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([subdomain])
+  @@unique([businessId])
+  @@map("store_pages")
+}
+
+model Product {
+  id            String   @id
+  name          String
+  description   String?
+  price         BigInt
+  currency      String   @default("USD")
+  status        String   @default("ACTIVE")
+  taxCategory   String?
+  pricingType   String   @default("one_time")
+  discount      BigInt?
+  hasLicenseKey Boolean  @default(false)
+  hasDigitalDelivery Boolean @default(false)
+  isTaxInclusive Boolean @default(false)
+  imageUrl      String?
+  digitalLink   String?
+  instructions  String?
+  activationLimit Int?
+  activationMessage String?
+  expiryHours   Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt @default(now())
+  
+  isPermanentlyDeleted Boolean @default(false)
+
+  // Subscription fields
+  billingPeriod    Int?
+  trialPeriodDays  Int?
+  expirationDays   Int?
+  
+  // New fields from request
+  brandId       String?
+  statementDescriptor String?
+  payWhatYouWant Boolean @default(false)
+  isFree        Boolean  @default(false)
+  metadata      Json?
+  
+  businessId    String
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  brandRel      Brand?   @relation(fields: [brandId], references: [id])
+  
+  whopId        String?
+  whopPlanId    String?
+  whopRawResponse Json?
+  customFields  Json?
+  stock         Int?
+  isListed      Boolean  @default(true)
+  hasGithubAccess Boolean @default(false)
+  githubRepo      String?
+  githubPermission String?
+  hasDiscordAccess Boolean @default(false)
+  discordGuildId   String?
+  discordRoleId    String?
+  hasFramerAccess  Boolean  @default(false)
+  framerTemplateId String?
+  framerTemplate   FramerTemplate? @relation(fields: [framerTemplateId], references: [id], onDelete: SetNull)
+  
+  licenses      License[]
+  entitlementGrants EntitlementGrant[]
+  entitlements  ProductEntitlement[]
+  collections   CollectionProduct[]
+  checkoutLinks CheckoutLink[]
+  productFiles  ProductFile[]
+  checkouts     Checkout[]
+  productMeters ProductMeter[]
+  affiliatePrograms AffiliateProgram[]
+  plans         Plan[]
+  addons          ProductAddon[] @relation("ParentProduct")
+  parentProducts  ProductAddon[] @relation("AddonProduct")
+
+  @@index([businessId, id])
+  @@map("products")
+}
+
+model Plan {
+  id              String   @id
+  productId       String
+  lastMembershipId String?  @map("last_membership_id")
+  title           String
+  description     String?  @db.Text
+  price           BigInt
+  currency        String   @default("USD")
+  planType        String   @default("one_time") // renewal, one_time
+  billingPeriod   Int?     // in days
+  trialPeriodDays Int?
+  expirationDays  Int?
+  status          String   @default("ACTIVE") // ACTIVE, ARCHIVED
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  checkouts       Checkout[]
+  payments        Payment[]
+  planMeters      PlanMeter[]
+
+  @@index([productId])
+  @@map("plans")
+}
+
+model License {
+  id            String   @id @default(uuid())
+  key           String   @unique
+  productId     String?
+  paymentId     String?
+  businessId    String?
+  customerId    String?
+  expiryHours   Int?
+  expiresAt     DateTime?
+  instancesCount Int      @default(0)
+  activationLimit Int?
+  activationMessage String?
+  filters         Json?    // Optional filters for events
+  archived        Boolean  @default(false)
+  status        String   @default("ACTIVE")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  product       Product? @relation(fields: [productId], references: [id])
+  business      Business? @relation(fields: [businessId], references: [id])
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  instances     LicenseInstance[]
+  payment       Payment? @relation(fields: [paymentId], references: [whopId])
+
+  @@index([businessId])
+  @@map("licenses")
+}
+
+model LicenseInstance {
+  id            String   @id @default(uuid())
+  licenseId     String
+  instanceName  String?
+  instanceId    String?  @unique
+  ipAddress     String?
+  activatedAt   DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  
+  license       License  @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+
+  @@map("license_instances")
+}
+
+model Payment {
+  id                  String   @id @default(uuid())
+  whopId              String?  @unique // pay_...
+  whopCheckoutConfigId String? @unique
+  
+  // Statuses
+  status              String   @default("pending") // Internal: succeeded, pending, failed, refunded, disputed
+  whopStatus          String?  // Whop Technical: draft, open, paid, pending, void
+  substatus           String?  // Whop Friendly: succeeded, past_due, refunded, etc.
+  paymentEventType    String?  // The original payment state: payment.succeeded, payment.failed, etc.
+  lastEventType       String?  // The absolute last event: refund.created, dispute.updated, etc.
+  lastWebhookId       String?  // The unique msg_... id from Whop
+
+  // Flags
+  refundable          Boolean  @default(true)
+  retryable           Boolean  @default(false)
+  voidable            Boolean  @default(false)
+  autoRefunded        Boolean  @default(false)
+
+  // Amounts
+  amount              BigInt? // Total paid by customer
+  subtotal            BigInt?
+  usdTotal            BigInt?
+  feeAmount           BigInt? // Whop application fee
+  amountAfterFees     BigInt? // Net amount for merchant
+  taxAmount           BigInt?
+  taxRefundedAmount   BigInt?
+  taxBehavior         String?
+  refundedAmount      BigInt   @default(0)
+  
+  // Settlement (For Multi-currency)
+  settlementAmount     BigInt?
+  settlementCurrency   String?
+  settlementExchangeRate Decimal? @db.Decimal(15, 6)
+
+  // Context & Metadata
+  currency            String   @default("USD")
+  billingReason       String?  // subscription_create, one_time, etc.
+  customerEmail       String?
+  customerName        String?
+  customerUsername    String?
+  customerWhopId      String?
+  
+  // Product & Plan Info
+  whopProductId       String?
+  productTitle        String?
+  productRoute        String?
+  planId              String?  @map("plan_id")
+  plan                Plan?    @relation(fields: [planId], references: [id])
+  membershipId        String?
+  membershipStatus    String?
+  
+  // Payment Method
+  paymentMethod       String?  // card, apple_pay, etc.
+  cardBrand           String?
+  cardLast4           String?
+  cardExpMonth        Int?
+  cardExpYear         Int?
+  
+  // External Refs
+  checkoutConfigId    String?
+  metadata            Json?
+  promoCode           Json?
+  discountCode        String?
+  discountAmount      BigInt?
+  billingAddress      Json?
+  failureMessage      String?  @db.Text
+
+  // Timestamps
+  paidAt              DateTime?
+  refundedAt          DateTime?
+  disputeAlertedAt    DateTime?
+  lastPaymentAttempt  DateTime?
+  nextPaymentAttempt  DateTime?
+  whopUpdatedAt       DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  businessId          String
+  business            Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  rawWhopData         Json?    // Full webhook payload for debugging
+  feesBreakdown       Json?    // List of fees associated with the payment fetched from Whop API
+  filesSnapshot       Json?    // Snapshot of digital files at purchase time
+  licenseKey          String?  // License key at purchase time
+
+  refunds             Refund[]
+  disputes            Dispute[]
+  refundRequests      RefundRequest[]
+  checkoutId          String?  @unique
+  checkout            Checkout? @relation(fields: [checkoutId], references: [id])
+  licenses            License[]
+  entitlementGrants   EntitlementGrant[]
+
+  @@index([businessId, createdAt])
+  @@index([businessId, status])
+  @@index([whopProductId])
+  @@index([customerEmail])
+  // Reconciliation tracking
+  lastSyncedAt        DateTime?            // Last time this record was confirmed by Reconciliation Engine
+  syncSource          String?              // 'WEBHOOK' | 'RECONCILE' | 'MANUAL'
+  @@map("payments")
+}
+
+model Refund {
+  id                  String   @id @default(uuid())
+  whopId              String   @unique // rf_...
+  idempotencyKey      String?  @unique // Client-generated key to prevent duplicate refunds
+  amount              BigInt
+  currency            String
+  usdTotal            BigInt?
+  status              String   // pending, succeeded, failed, canceled
+  provider            String?  // stripe, paypal, etc.
+  reason              String?
+  referenceValue      String?  // ARN or other tracking number
+  
+  paymentId           String
+  payment             Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  providerCreatedAt   DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  businessId          String?
+  business            Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  rawWhopData         Json?    // Store full webhook payload
+
+  @@index([paymentId])
+  @@index([businessId, createdAt])
+  @@map("refunds")
+}
+
+model Dispute {
+  id                  String   @id @default(uuid())
+  whopId              String   @unique // dspt_...
+  amount              BigInt
+  currency            String
+  usdTotal            BigInt?
+  status              String   // warning_needs_response, under_review, won, lost, etc.
+  reason              String?
+  editable            Boolean  @default(false)
+  needsResponseBy     DateTime?
+  visaRdr             Boolean  @default(false)
+  
+  // Evidence Fields
+  billingAddress      String?
+  customerName        String?
+  customerEmail       String?
+  notes               String?
+  productDescription  String?
+  serviceDate         String?
+  accessActivityLog   String?
+  evidence            Json?    // For attachments and complex evidence data
+
+  paymentId           String
+  payment             Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  businessId          String?
+  business            Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  rawWhopData         Json?    // Store full webhook payload
+
+  @@index([paymentId])
+  @@index([businessId, createdAt])
+  @@map("disputes")
+}
+
+model Collection {
+  id          String              @id @default(uuid())
+  name        String
+  description String?
+  imageUrl    String?
+  status      String              @default("ACTIVE")
+  isPermanentlyDeleted Boolean    @default(false)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  businessId  String
+  business    Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  products    CollectionProduct[]
+  checkoutLinks CheckoutLink[]
+  checkouts    Checkout[]
+  affiliatePrograms AffiliateProgram[]
+
+  @@index([businessId, id])
+  @@map("collections")
+}
+
+model CollectionProduct {
+  id            String          @id @default(uuid())
+  collectionId  String
+  productId     String
+  quantity      Int             @default(1)
+  collection    Collection      @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product       Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("collection_products")
+}
+
+model CheckoutLink {
+  id            String   @id @default(uuid())
+  title         String?
+  productId     String?
+  collectionId  String?
+  
+  // Pre-filled data
+  customerName  String?
+  customerEmail String?
+  addressLine1  String?
+  city          String?
+  state         String?
+  postalCode    String?
+  country       String?
+  
+  quantity      Int      @default(1)
+  redirectUrl   String?
+  cancelUrl     String?
+  showDiscounts Boolean  @default(true)
+  
+  businessId    String
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt @default(now())
+  
+  product       Product? @relation(fields: [productId], references: [id])
+  collection    Collection? @relation(fields: [collectionId], references: [id])
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("checkout_links")
+}
+
+model Discount {
+  id              String    @id @default(uuid())
+  code            String    // e.g. SAVE10
+  name            String?   // e.g. Summer Sale
+  type            String    @default("percentage") // percentage, fixed_amount
+  amount          Int       // in subunit-cents (e.g. 1000 = $10.00 USD) or basis points for percentage (e.g. 1000 = 10%)
+  
+  // Currency for fixed_amount discounts. Must match the product currency when applying.
+  // For percentage discounts this field is still populated but divisor is unused (basis points are currency-agnostic).
+  currency        String    @default("USD")
+  
+  usageLimit      Int?      // max number of times this can be used
+  timesUsed       Int       @default(0)
+  
+  expiresAt       DateTime?
+  
+  businessId      String
+  business        Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt @default(now())
+
+  @@unique([businessId, code])
+  @@index([businessId])
+  @@map("discounts")
+}
+
+model Brand {
+  id              String   @id @default(uuid())
+  name            String
+  websiteUrl      String?
+  supportEmail    String?
+  description     String?  @db.Text
+  logoUrl         String?
+  isPrimary       Boolean  @default(false)
+  statementDescriptor String?
+  
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  businessId      String?
+  business        Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  products        Product[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("brands")
+}
+
+model CurrencyRate {
+  id        String   @id @default(uuid())
+  from      String   // e.g. USD
+  to        String   // e.g. VND
+  rate      Float
+  updatedAt DateTime @updatedAt
+
+  @@unique([from, to])
+  @@map("currency_rates")
+}
+
+
+model DigitalFile {
+  id          String   @id @default(uuid())
+  name        String
+  url         String
+  size        Int?     // in bytes
+  type        String?  // mime type
+  
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  productFiles ProductFile[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("digital_files")
+}
+
+model ProductFile {
+  productId String
+  fileId    String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  file      DigitalFile  @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@id([productId, fileId])
+  @@map("product_files")
+}
+
+model Checkout {
+  id                String   @id @default(uuid())
+  whopSessionId     String?  @unique
+  
+  businessId        String
+  business          Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  productId         String?
+  product           Product? @relation(fields: [productId], references: [id])
+  
+  planId            String?
+  plan              Plan?    @relation(fields: [planId], references: [id])
+
+  collectionId      String?
+  collection        Collection? @relation(fields: [collectionId], references: [id])
+
+  customerEmail     String?
+  customerData      Json?
+  customFields      Json?
+  
+  amount            BigInt
+  currency          String   @default("USD")
+  discountCode      String?
+  
+  status            String   @default("PENDING") // PENDING, COMPLETED, EXPIRED
+  
+  paymentId         String?  @unique
+  payment           Payment?
+
+  affiliateBusinessId String?
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([businessId, status])
+  @@map("checkouts")
+}
+
+model BalanceTransaction {
+  id                  String   @id @default(uuid())
+  businessId          String
+  
+  amount              BigInt
+  currency            String   @default("USD")
+  // Normalised USD equivalent in cents (populated for non-USD txns for cross-currency aggregation)
+  usdAmount           BigInt?
+  
+  type                String   
+  eventType           String   
+  isCredit            Boolean  
+  
+  sourceId            String   
+  sourceWhopId        String?  
+  sourceType          String   
+  
+  status              String   @default("AVAILABLE")
+  availableOn         DateTime?
+  
+  runningBalance      BigInt?
+  
+  description         String?
+  createdAt           DateTime @default(now())
+
+  @@index([businessId, createdAt])
+  @@index([businessId, type])
+  @@map("balance_transactions")
+}
+
+model Withdrawal {
+  id                  String   @id @default(uuid())
+  whopId              String   @unique // wdrl_...
+  amount              BigInt
+  currency            String
+  status              String   // requested, awaiting_payment, in_transit, completed, failed, canceled, denied
+  feeAmount           BigInt?
+  feeType             String?
+  markupFee           BigInt?
+  speed               String?
+  traceCode           String?
+  payerName           String?
+  errorMessage        String?
+  
+  businessId          String
+  business            Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  rawWhopData         Json?
+
+  @@index([businessId, createdAt])
+  @@map("withdrawals")
+}
+
+model Customer {
+  id              String   @id @default(uuid())
+  whopId      String?
+  memberId        String?
+  email           String
+  name            String?
+  username        String?
+  phone           String?
+  metadata        Json?
+  
+  businessId      String
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  invites         CustomerInvite[]
+  licenses        License[]
+  memberships     Membership[]
+  entitlementGrants EntitlementGrant[]
+
+  @@unique([businessId, email])
+  @@index([businessId, whopId])
+  @@map("customers")
+}
+
+model CustomerInvite {
+  id          String   @id @default(uuid())
+  token       String   @unique
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  userId      String
+  businessId  String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([token])
+  @@map("customer_invites")
+}
+
+model Membership {
+  id                        String    @id
+  status                    String
+  createdAt                 DateTime? @map("created_at")
+  joinedAt                  DateTime? @map("joined_at")
+  updatedAt                 DateTime? @map("updated_at")
+  manageUrl                 String?   @map("manage_url")
+  memberId                  String?   @map("member_id")
+  
+  // User info
+  userId                    String?   @map("user_id")
+  username                  String?
+  name                      String?
+  email                     String?
+  price                     BigInt?
+  type                      String?
+  
+  // Billing cycle
+  renewalPeriodStart        DateTime? @map("renewal_period_start")
+  renewalPeriodEnd          DateTime? @map("renewal_period_end")
+  cancelAtPeriodEnd         Boolean   @default(false) @map("cancel_at_period_end")
+  cancelOption              String?   @map("cancel_option")
+  cancellationReason        String?   @map("cancellation_reason")
+  canceledAt                DateTime? @map("canceled_at")
+  currency                  String?
+  
+  // Whop plan & product
+  companyId                 String?   @map("company_id")
+  companyTitle              String?   @map("company_title")
+  planId                    String?   @map("plan_id")
+  planMetadata              Json?     @map("plan_metadata")
+  promoCodeId               String?   @map("promo_code_id")
+  productId                 String?   @map("product_id")
+  productTitle              String?   @map("product_title")
+  productMetadata           Json?     @map("product_metadata")
+  
+  licenseKey                String?   @map("license_key")
+  metadata                  Json?
+  paymentCollectionPaused   Boolean   @default(false) @map("payment_collection_paused")
+  checkoutConfigurationId   String?   @map("checkout_configuration_id")
+  pendingPaymentMethodId    String?   @map("pending_payment_method_id")
+
+  // Relations
+  businessId                String    @map("business_id")
+  business                  Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  
+  customerId                String?   @map("customer_id")
+  customer                  Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([businessId])
+  @@index([customerId])
+  @@index([email])
+  @@map("memberships")
+}
+
+// ─── Audit Trail ─────────────────────────────────────────────────────────────
+// Records every sensitive financial action for compliance and traceability.
+// Answers: Who did what, when, from where, and was it successful?
+model AuditLog {
+  id            String   @id @default(uuid())
+
+  // Who
+  userId        String   // The authenticated user
+  businessId    String   // The scoped business
+
+  // What
+  action        String   // e.g. REFUND_INITIATED, REFUND_SUCCESS, REFUND_FAILED
+  entityType    String   // e.g. PAYMENT, REFUND
+  entityId      String   // The ID of the affected record
+
+  // Context
+  amount        BigInt?
+  currency      String?
+  metadata      Json?    // Additional context: idempotencyKey, reason, etc.
+
+  // Result
+  status        String   // SUCCESS, FAILURE
+  errorMessage  String?  @db.Text
+
+  // Trace
+  ipAddress     String?
+  userAgent     String?
+
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([businessId, createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model Meter {
+  id              String         @id
+  businessId      String
+  name            String
+  description     String?
+  eventName       String
+  aggregationType AggregationType
+  aggregationKey  String?        // Metadata key to aggregate (for SUM, MAX, LAST)
+  unit            String?        // Measurement unit (e.g., "calls", "GB")
+  filters         Json?          // Complex filtering logic (AND/OR conditions)
+  archived        Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  business       Business       @relation(fields: [businessId], references: [id])
+  productMeters  ProductMeter[]
+  planMeters     PlanMeter[]
+  usageEvents    UsageEvent[]
+
+  @@index([businessId])
+  @@index([eventName])
+  @@map("meters")
+}
+
+model UsageEvent {
+  id          String   @id
+  meterId     String
+  customerId  String
+  value       Float    @default(1.0)
+  metadata    Json?    // Custom properties for filtering and aggregation
+  timestamp   DateTime @default(now())
+  processedAt DateTime @default(now())
+
+  meter Meter @relation(fields: [meterId], references: [id])
+
+  @@index([meterId])
+  @@index([customerId])
+  @@index([timestamp])
+  @@map("usage_events")
+}
+
+model ProductMeter {
+  id              String   @id @default(uuid())
+  productId       String
+  meterId         String
+  pricePerUnit    Decimal  @db.Decimal(15, 4)
+  freeThreshold   Int      @default(0)
+  
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  meter           Meter    @relation(fields: [meterId], references: [id], onDelete: Cascade)
+
+  @@map("product_meters")
+}
+
+model PlanMeter {
+  id            String   @id @default(uuid())
+  planId        String
+  meterId       String
+  pricePerUnit  Decimal  @db.Decimal(15, 4)
+  freeThreshold Int      @default(0)
+  
+  plan          Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  meter         Meter    @relation(fields: [meterId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, meterId])
+  @@map("plan_meters")
+}
+
+enum AggregationType {
+  COUNT
+  SUM
+  MAX
+  LAST
+}
+
+model ApiKey {
+  id            String    @id @default(uuid())
+  name          String
+  keyHash       String    @unique // SHA-256 hash of the API key
+  encryptedKey  String    // Encrypted API key (AES-256-GCM)
+  prefix        String    
+  status        String    @default("ACTIVE") // ACTIVE, REVOKED
+  allowWrite    Boolean   @default(true)
+  expiresAt     DateTime?
+  lastUsedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  businessId    String
+  business      Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@map("api_keys")
+}
+
+model WebhookEndpoint {
+  id               String            @id @default(uuid())
+  url              String
+  description      String?
+  secretHash       String?           // SHA-256 hash of the webhook secret
+  encryptedSecret  String            // Encrypted webhook secret (AES-256-GCM)
+  events           String[]          // List of subscribed events
+  status           String            @default("ACTIVE") // ACTIVE, INACTIVE
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  businessId       String
+  business         Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  deliveries       WebhookDelivery[]
+
+  @@index([businessId])
+  @@map("webhook_endpoints")
+}
+
+model WebhookDelivery {
+  id             String          @id @default(uuid())
+  endpointId     String
+  event          String          // e.g. payment.succeeded
+  payload        Json
+  responseStatus Int?
+  responseBody   String?         @db.Text
+  durationMs     Int?
+  status         String          // SUCCESS, FAILED
+  createdAt      DateTime        @default(now())
+
+  endpoint       WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId])
+  @@map("webhook_deliveries")
+}
+
+model SvixMessage {
+  id         String   @id // The msg_... ID from Svix
+  businessId String
+  eventType  String
+  payload    Json
+  createdAt  DateTime @default(now())
+
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  deliveries SvixDelivery[]
+
+  @@index([businessId])
+  @@map("svix_messages")
+}
+
+model SvixDelivery {
+  id             String      @id @default(uuid())
+  messageId      String
+  endpointId     String
+  responseStatus Int?
+  responseBody   String?     @db.Text
+  status         String      // SUCCESS, FAILED
+  createdAt      DateTime    @default(now())
+
+  message        SvixMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId])
+  @@map("svix_deliveries")
+}
+
+model Team {
+  id         String       @id @default(uuid())
+  businessId String       @unique @map("business_id")
+  name       String
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  business   Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  members    TeamMember[]
+
+  @@map("teams")
+}
+
+model TeamMember {
+  id          String    @id @default(uuid())
+  teamId      String    @map("team_id")
+  userId      String?   @map("user_id")
+  email       String
+  role        String    // owner / editor / viewer
+  status      String    @default("invited") // invited / active
+  invitedBy   String?   @map("invited_by") // email of the inviter
+  inviteToken String?   @unique @map("invite_token")
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  team        Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("team_members")
+}
+
+model NotificationEmail {
+  id         String   @id @default(uuid())
+  businessId String
+  email      String
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  createdBy  String?  // ID của người tạo
+  
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  preferences NotificationPreference[]
+
+  @@unique([businessId, email])
+  @@map("notification_emails")
+}
+
+model NotificationPreference {
+  id                  String   @id @default(uuid())
+  notificationEmailId String
+  eventKey            String
+  enabled             Boolean  @default(false)
+
+  notificationEmail NotificationEmail @relation(fields: [notificationEmailId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationEmailId, eventKey])
+  @@map("notification_preferences")
+}
+
+// ── ENUMS ───────────────────────────────────────────────────────────────────
+enum RecoveryFlowType {
+  ABANDONED_CART
+  DUNNING
+}
+
+enum RecoveryTriggerType {
+  PAYMENT_FAILED
+  CHECKOUT_INCOMPLETE
+  SUBSCRIPTION_ON_HOLD
+  SUBSCRIPTION_CANCELLED
+}
+
+// ── MODELS ──────────────────────────────────────────────────────────────────
+model RecoverySetting {
+  id                   String   @id @default(uuid())
+  businessId           String   @unique @map("business_id")
+  abandonedCartEnabled Boolean  @default(true) @map("abandoned_cart_enabled")
+  dunningEnabled       Boolean  @default(true) @map("dunning_enabled")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  business             Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@map("recovery_settings")
+}
+
+model RecoveryEmailTemplate {
+  id          String              @id @default(uuid())
+  businessId  String              @map("business_id")
+  flowType    RecoveryFlowType    @map("flow_type")
+  triggerType RecoveryTriggerType @map("trigger_type")
+  delayHours  Int                 @map("delay_hours")
+  subject     String
+  body        String              @db.Text
+  replyTo     String?             @map("reply_to")
+  isActive    Boolean             @default(true) @map("is_active")
+  sortOrder   Int                 @map("sort_order")
+  createdAt   DateTime            @default(now()) @map("created_at")
+  updatedAt   DateTime            @updatedAt @map("updated_at")
+
+  business    Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, triggerType, delayHours])
+  @@index([businessId])
+  @@map("recovery_email_templates")
+}
+
+// ── PARTNER MODULE ─────────────────────────────────────────────────────────
+
+model CommissionLedger {
+  id                  String              @id @default(uuid())
+  partnerBusinessId   String
+  businessId          String
+  whopOrderId         String              @unique
+  
+  grossAmount         BigInt
+  applicationFee      BigInt
+  commissionAmount    BigInt
+  
+  // Currency of all BigInt amounts above (subunit-cents per getCurrencyDivisor)
+  // MUST be set when creating a record. Default USD for backward compat with existing data.
+  currency            String              @default("USD")
+  // Normalised USD equivalent in cents for cross-currency platform-wide reporting
+  grossUsdAmount      BigInt?
+  commissionUsdAmount BigInt?
+  
+  status              CommissionStatus    @default(PENDING)
+  sourceType          CommissionSourceType @default(PAYMENT)
+  idempotencyKey      String              @unique
+  
+  availableAt         DateTime
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  partnerBusiness     Business            @relation("ReceivedCommissions", fields: [partnerBusinessId], references: [id], onDelete: Cascade)
+  business            Business            @relation("GeneratedCommissions", fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([partnerBusinessId, status])
+  @@index([availableAt, status])
+  @@map("commission_ledgers")
+}
+
+enum CommissionStatus {
+  PENDING
+  AVAILABLE
+  TRANSFERRED
+  CANCELLED
+}
+
+enum CommissionSourceType {
+  PAYMENT
+  TRANSFER
+}
+
+model AffiliateProgram {
+  id                 String           @id @default(uuid())
+  businessId         String
+  productId          String?
+  collectionId       String?
+  isActive           Boolean          @default(true)
+  commissionRate     Decimal          @default(30.00) @db.Decimal(5, 2)
+  calculationMode    String           @default("BEFORE_FEES")
+  
+  showOnMarketplace  Boolean          @default(false)
+  approvalMode       String           @default("AUTO")
+
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  business           Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product            Product?         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  collection         Collection?      @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, productId, collectionId])
+  @@map("affiliate_programs")
+}
+
+model AffiliateConnection {
+  id                  String          @id @default(uuid())
+  businessId          String
+  affiliateBusinessId String
+  status              String          @default("PENDING_APPROVAL")
+  clicksCount         Int             @default(0)
+  signupsCount        Int             @default(0)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  business            Business        @relation("StoreAffiliates", fields: [businessId], references: [id], onDelete: Cascade)
+  affiliateBusiness   Business        @relation("PromotedStores", fields: [affiliateBusinessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, affiliateBusinessId])
+  @@map("affiliate_connections")
+}
+
+model AffiliateLedger {
+  id                  String          @id @default(uuid())
+  businessId          String
+  affiliateBusinessId String
+  whopOrderId         String          @unique
+  
+  grossAmount         BigInt
+  netAmount           BigInt
+  commissionAmount    BigInt
+  calculationMode     String
+  commissionRate      Decimal         @default(30.00) @db.Decimal(5, 2)
+  
+  // Currency of all BigInt amounts above (subunit-cents per getCurrencyDivisor)
+  // MUST be set when creating a record. Default USD for backward compat with existing data.
+  currency            String          @default("USD")
+  // Normalised USD equivalent in cents for cross-currency affiliate payout reporting
+  grossUsdAmount      BigInt?
+  commissionUsdAmount BigInt?
+  
+  status              String          @default("PENDING")
+  availableAt         DateTime
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  business            Business        @relation("StoreLedger", fields: [businessId], references: [id], onDelete: Cascade)
+  affiliateBusiness   Business        @relation("PromotedLedger", fields: [affiliateBusinessId], references: [id], onDelete: Cascade)
+
+  @@index([affiliateBusinessId, status])
+  @@index([businessId, status])
+  @@index([availableAt, status])
+  @@map("affiliate_ledgers")
+}
+
+model Ticket {
+  id          String             @id @default(uuid())
+  subject     String
+  status      String             @default("PENDING") // PENDING (Chờ nhận), IN_PROGRESS (Đang xử lý), ANSWERED (Đã trả lời), CLOSED (Đã đóng)
+  priority    String             @default("MEDIUM") // LOW (Thấp), MEDIUM (Trung bình), HIGH (Ưu tiên)
+  userType    String             @default("MERCHANT") // DEVELOPER, CUSTOMER, MERCHANT
+  department  String             @default("TECHNICAL") // SALES (Phòng kinh doanh), ACCOUNTING (Phòng kế toán), TECHNICAL (Phòng kỹ thuật), CUSTOMER_SERVICE (Phòng chăm sóc khách hàng)
+  userId      String
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  messages    TicketMessage[]
+  attachments TicketAttachment[]
+
+  @@map("tickets")
+}
+
+model TicketMessage {
+  id          String             @id @default(uuid())
+  ticketId    String
+  ticket      Ticket             @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  senderId    String
+  sender      User               @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  content     String             @db.Text
+  createdAt   DateTime           @default(now())
+  attachments TicketAttachment[]
+
+  @@map("ticket_messages")
+}
+
+model TicketAttachment {
+  id          String         @id @default(uuid())
+  ticketId    String?
+  ticket      Ticket?        @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  messageId   String?
+  message     TicketMessage? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  fileName    String
+  fileUrl     String
+  fileSize    Int
+  mimeType    String?
+  createdAt   DateTime       @default(now())
+
+  @@map("ticket_attachments")
+}
+
+model ProductAddon {
+  id              String   @id @default(uuid())
+  parentProductId String   @map("parent_product_id")
+  addonProductId  String   @map("addon_product_id")
+  priceOverride   BigInt?
+  minQuantity     Int      @default(0)
+  maxQuantity     Int?
+  isSeatAddon     Boolean  @default(false) @map("is_seat_addon")
+  
+  parentProduct   Product  @relation("ParentProduct", fields: [parentProductId], references: [id], onDelete: Cascade)
+  addonProduct    Product  @relation("AddonProduct", fields: [addonProductId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([parentProductId, addonProductId])
+  @@map("product_addons")
+}
+
+model EventLog {
+  id          String   @id @default(uuid())
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id")
+  action      String
+  oldData     Json?    @map("old_data")
+  newData     Json?    @map("new_data")
+  userId      String?  @map("user_id")
+  businessId  String?  @map("business_id")
+  ipAddress   String?  @map("ip_address")
+  userAgent   String?  @map("user_agent")
+  createdAt   DateTime @default(now())       @map("created_at")
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([businessId])
+  @@map("event_logs")
+}
+
+model OperationalWebhookEndpoint {
+  id               String                       @id @default(uuid())
+  url              String
+  description      String                       @default("")
+  disabled         Boolean                      @default(false)
+  filterTypes      String[]
+  encryptedSecret  String
+  secretHash       String
+  uid              String?
+  metadata         Json?
+  throttleRate     Int                          @default(0)
+  createdAt        DateTime                     @default(now())
+  updatedAt        DateTime                     @updatedAt
+  
+  businessId       String
+  business         Business                     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  deliveries       OperationalWebhookDelivery[]
+
+  @@index([businessId])
+  @@map("operational_webhook_endpoints")
+}
+
+model OperationalWebhookDelivery {
+  id             String                     @id @default(uuid())
+  endpointId     String
+  event          String
+  payload        Json
+  responseStatus Int?
+  responseBody   String?                    @db.Text
+  durationMs     Int?
+  status         String
+  createdAt      DateTime                   @default(now())
+
+  endpoint       OperationalWebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId])
+  @@map("operational_webhook_deliveries")
+}
+
+model RefundRequest {
+  id           String   @id @default(uuid())
+  paymentId    String   @map("payment_id")
+  businessId   String   @map("business_id")
+  reason       String
+  description  String   @db.Text
+  evidenceUrls String[] @map("evidence_urls")
+  status       String   @default("PENDING") // PENDING, MORE_INFO_NEEDED, UNDER_REVIEW, APPROVED, REJECTED, CLOSED
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  payment      Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  messages     RefundRequestMessage[]
+
+  @@index([businessId])
+  @@index([paymentId])
+  @@map("refund_requests")
+}
+
+model RefundRequestMessage {
+  id              String        @id @default(uuid())
+  refundRequestId String        @map("refund_request_id")
+  sender          String        // 'CUSTOMER' | 'MERCHANT'
+  message         String        @db.Text
+  evidenceUrls    String[]      @map("evidence_urls")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  refundRequest   RefundRequest @relation(fields: [refundRequestId], references: [id], onDelete: Cascade)
+
+  @@index([refundRequestId])
+  @@map("refund_request_messages")
+}
+
+model EntitlementGrant {
+  id               String   @id @default(uuid())
+  businessId       String   @map("business_id")
+  customerId       String   @map("customer_id")
+  paymentId        String?  @map("payment_id")
+  productId        String   @map("product_id")
+  type             String   @default("GITHUB") // GITHUB, DISCORD, TELEGRAM, etc.
+  status           String   @default("pending") // pending, delivered, failed, revoked
+  oauthUrl         String?  @map("oauth_url")
+  errorDetails     String?  @db.Text @map("error_details")
+  metadata         Json?    @map("metadata")
+  githubRepo       String?  @map("github_repo")
+  githubPermission String?  @map("github_permission")
+  githubUsername   String?  @map("github_username")
+  discordGuildId   String?  @map("discord_guild_id")
+  discordRoleId    String?  @map("discord_role_id")
+  discordUsername  String?  @map("discord_username")
+  discordUserId    String?  @map("discord_user_id")
+  framerTemplateId String?  @map("framer_template_id")
+  framerTemplate   FramerTemplate? @relation(fields: [framerTemplateId], references: [id], onDelete: SetNull)
+  framerRemixLink  String?  @map("framer_remix_link")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  entitlementId    String?  @map("entitlement_id")
+  entitlement      Entitlement? @relation(fields: [entitlementId], references: [id], onDelete: SetNull)
+
+  business         Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer         Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  payment          Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([businessId])
+  @@index([customerId])
+  @@index([productId])
+  @@index([entitlementId])
+  @@map("entitlement_grants")
+}
+
+model FramerTemplate {
+  id          String   @id @default(uuid())
+  businessId  String   @map("business_id")
+  name        String
+  remixLink   String   @map("remix_link")
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  grants       EntitlementGrant[]
+  products     Product[]
+  entitlements Entitlement[]
+
+  @@index([businessId])
+  @@map("framer_templates")
+}
+
+model Entitlement {
+  id               String   @id @default(uuid())
+  businessId       String   @map("business_id")
+  name             String
+  type             String   // GITHUB, DISCORD, FRAMER, LICENSE, DIGITAL
+  status           String   @default("active") // active, disabled
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  
+  // Type-specific settings
+  githubRepo       String?  @map("github_repo")
+  githubPermission String?  @map("github_permission")
+  discordGuildId   String?  @map("discord_guild_id")
+  discordRoleId    String?  @map("discord_role_id")
+  framerTemplateId String?  @map("framer_template_id")
+  licenseKey       String?  @map("license_key")
+  activationLimit  Int?     @map("activation_limit")
+  activationMessage String? @db.Text @map("activation_message")
+  expiryHours      Int?     @map("expiry_hours")
+  digitalLink      String?  @map("digital_link")
+  instructions     String?  @db.Text
+  
+  business         Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  framerTemplate   FramerTemplate? @relation(fields: [framerTemplateId], references: [id], onDelete: SetNull)
+  grants           EntitlementGrant[]
+  products         ProductEntitlement[]
+  
+  @@index([businessId])
+  @@map("entitlements")
+}
+
+model ProductEntitlement {
+  productId     String   @map("product_id")
+  entitlementId String   @map("entitlement_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  
+  product       Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  entitlement   Entitlement @relation(fields: [entitlementId], references: [id], onDelete: Cascade)
+  
+  @@id([productId, entitlementId])
+  @@map("product_entitlements")
+}
+

@@ -1,0 +1,54 @@
+---
+title: "Test Mode vs Live Mode"
+sidebarTitle: "Test Mode vs Live Mode"
+description: "Learn the difference between Test Mode and Live Mode and how to switch environments seamlessly."
+---
+
+Solifyn provides two environments — **Test Mode** and **Live Mode** — so you can develop and test your integration without risking real money or disrupting live data.
+
+You can switch between environments directly from your dashboard using the environment switcher.
+
+---
+
+## Feature Comparison Matrix
+
+The table below outlines which actions and resources are isolated per environment versus those that persist globally across your entire account:
+
+| Platform Feature Element | Test Mode | Live Mode | Is Environment Dependent? |
+| :--- | :---: | :---: | :---: |
+| **Create Products (One-Time / Subscription)** | &check; | &check; | **YES** (Data Isolated) |
+| **Generate Checkout Links** | &check; | &check; | **YES** (Data Isolated) |
+| **Simulate Payment Rails (Cards, Wallets)** | &check; | &cross; | **YES** (Data Isolated) |
+| **Process Real Financial Transactions** | &cross; | &check; | **YES** (Data Isolated) |
+| **Issue Refunds & Cancellations** | &check; (Simulated) | &check; (Real) | **YES** (Data Isolated) |
+| **Access Transaction Ledger & History** | &check; (Simulated) | &check; (Real) | **YES** (Data Isolated) |
+| **Download Compliance Invoices** | &check; (Simulated) | &check; (Real) | **YES** (Data Isolated) |
+| **Generate Cryptographic API Keys** | &check; | &check; | **YES** (Data Isolated) |
+| **Configure Webhook Endpoints** | &check; | &check; | **YES** (Data Isolated) |
+| **Trigger Live Transaction Emails** | &cross; | &check; | **YES** (Data Isolated) |
+| **Link Corporate / Regional Bank Accounts** | &cross; | &check; | **YES** (Data Isolated) |
+| **Business / KYC Profile Verification Documents** | &cross; | &check; | **YES** (Data Isolated) |
+| **Customize branding**| &check; | &check; | **NO** (Global Persistence) |
+| **Access customer support** | &check; | &check; | **NO** (Global Persistence) |
+
+---
+
+## Environment Dependencies Explained
+
+### 1. Environment Dependent Data (Isolated Layers)
+All data flagged as **Environment Dependent** is completely isolated. Any change in Test Mode does not affect Live Mode.
+*   **API Keys & Webhooks**: An API key generated with a `sk_test_...` prefix or a webhook registered in Test Mode will fail instantly if targeted against live system routes, and vice versa. 
+*   **Product Catalogs**: Products built in Test Mode live exclusively within your test stack. Solifyn provides a **"Copy to Live Mode"** button in your dashboard to copy a product to your live environment with one click.
+
+### 2. Environment Independent Data (Global Persistence)
+Features flagged as **Environment Independent** are shared globally across your account. Changes reflect instantly in both modes.
+*   **KYC & Compliance Profiles**: Your identity verification, company documents, and bank details are shared globally. You do not need to resubmit compliance data when switching modes.
+
+---
+
+## API & Server Hostnames
+
+Route your API requests to the corresponding base URL:
+
+*   **Test Mode URL**: `https://sandbox-api.solifyn.com`
+*   **Live Mode URL**: `https://api.solifyn.com`

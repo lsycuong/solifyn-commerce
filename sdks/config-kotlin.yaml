@@ -1,0 +1,16 @@
+groupId: com.solifyn
+artifactId: solifyn-kotlin
+artifactVersion: 1.1.6
+packageName: com.solifyn
+apiPackage: com.solifyn.api
+modelPackage: com.solifyn.model
+developerName: Solifyn
+developerEmail: support@solifyn.com
+developerOrganization: Solifyn
+developerOrganizationUrl: https://solifyn.com
+scmUrl: https://github.com/solifyn/solifyn-kotlin
+gitUserId: solifyn
+gitRepoId: solifyn-kotlin
+
+apiTests: false
+modelTests: false

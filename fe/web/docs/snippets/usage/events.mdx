@@ -1,0 +1,30 @@
+Events are the core of Usage Based Billing. They represent a single unit of consumption or usage done by a customer in your application. Typical examples of events include:
+
+- A customer consumed AI LLM tokens
+- A customer streamed minutes of video
+- A customer made an API request
+
+Events are sent to Solifyn using the [Events Ingestion API](/features/usage-based-billing/event-ingestion) and are stored in our database. An event consists of the following fields:
+
+- **`event_id`**: A unique identifier for the event to ensure idempotency.
+- **`customer_id`**: The Solifyn customer ID associated with the usage event.
+- **`event_name`**: The string identifier matching a configured meter's event name (e.g. `api.request`).
+- **`value`**: An optional numeric value representing the quantity of consumption (defaults to `1`).
+- **`metadata`**: A JSON object containing custom key-value pairs used for filters or advanced aggregation.
+- **`timestamp`**: An optional ISO 8601 string representing when the event occurred.
+
+Here is an example of a Solifyn event payload:
+
+```json
+{
+  "event_id": "evt_9Y3kP4qR7tU1vW2xZ5aB6c",
+  "customer_id": "cus_8n7m6l5k4j3h2g1f0e9d8c",
+  "event_name": "api.request",
+  "value": 1,
+  "metadata": {
+    "region": "asia-southeast-1",
+    "plan": "enterprise"
+  },
+  "timestamp": "2026-05-23T10:00:00.000Z"
+}
+```

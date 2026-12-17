@@ -1,0 +1,54 @@
+---
+title: "Automate Customer File Downloads"
+sidebarTitle: "File Downloads"
+description: "Offer digital file downloads to your customers upon purchase"
+---
+
+<img src="/assets/features/benefits/file-downloads/hero.png" alt="Digital File Downloads banner" />
+
+## Sell Digital Products
+
+Solifyn enables you to sell downloadable files, software, e-books, or templates securely. 
+
+- **Secure URL Delivery**: Customers receive unique, secure download links after a successful payment.
+- **Unified Product Flow**: Associate one or multiple digital files with any Product entity.
+- **Dashboard Management**: Easily upload, query, or delete digital files directly in your workspace.
+
+---
+
+## How to Set Up Digital Delivery
+
+To configure digital file downloads for your customers, follow these steps:
+
+<Steps>
+  <Step title="Upload Digital Files">
+    Navigate to the **Digital Files** section in your dashboard. Upload your assets (such as ZIP files, PDFs, or images) by dragging and dropping them into the upload field. Each file records:
+    * File Name
+    * File Size (in bytes)
+    * Mime Type
+    * Storage URL
+  </Step>
+  <Step title="Configure Product Delivery Settings">
+    When creating or updating a [Product](/features/products), toggle the option **Enable Digital Delivery** (`hasDigitalDelivery = true`).
+  </Step>
+  <Step title="Link uploaded files to the Product">
+    Select the uploaded files you want to associate with this product. This links them in the database via the `ProductFile` relationship.
+  </Step>
+</Steps>
+
+---
+
+## Customer Download Flow
+
+Once a customer successfully completes checkout for a product with digital delivery enabled:
+1. They receive a confirmation email with a secure download URL.
+2. In the [Customer Portal](/features/customer-portal), they can view their order and download the files directly.
+3. Access is automatically validated against their transaction status.
+
+---
+
+## Deleting Files
+
+If you delete a digital file from your dashboard:
+* It is removed from the active digital files registry.
+* **Important**: New purchasers will no longer receive access to the file. Existing customers who already purchased the product retain their access via saved order snapshots.

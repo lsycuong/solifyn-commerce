@@ -1,0 +1,216 @@
+---
+title: "Verifying Webhook Payloads"
+description: "Verify incoming webhook signatures to ensure they originate securely from Solifyn."
+---
+
+When using webhooks, it is a critical security best practice to verify that incoming payloads are actually sent by Solifyn and have not been tampered with or replayed by attackers. 
+
+Because Solifyn uses **Svix** as its webhook provider, all signature verification should be handled using the standard, official Svix SDKs or libraries.
+
+> [!IMPORTANT]
+> **Official Svix Documentation**
+> For detailed instructions, security best practices, and troubleshooting tips, visit the official **[Svix Payload Verification Guide](https://docs.svix.com/receiving/verifying-payloads/how)**.
+
+---
+
+### Retrieving Your Webhook Secret
+
+Before verifying signatures, you need to obtain the endpoint signing secret from your Solifyn Developer Dashboard:
+1. Navigate to **Developer > Webhooks**.
+2. Select your webhook endpoint.
+3. Locate the **Signing Secret** (usually starts with `whsec_`).
+
+---
+
+### Code Examples
+
+Select your preferred language below to see how to verify webhook signatures using the official Svix packages:
+
+<CodeGroup>
+
+```typescript TypeScript / JavaScript
+import { Webhook } from 'svix';
+import * as express from 'express';
+
+const app = express();
+
+app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+  const payload = req.body.toString();
+  const headers = req.headers as Record<string, string>;
+  const secret = 'whsec_...'; // Your Webhook Secret from Solifyn Dashboard
+
+  const wh = new Webhook(secret);
+  try {
+    // Returns the parsed and verified payload object
+    const event = wh.verify(payload, headers);
+    console.log('Webhook verified successfully:', event);
+    res.status(200).send('OK');
+  } catch (err: any) {
+    console.error('Invalid signature:', err.message);
+    res.status(400).send('Invalid signature');
+  }
+});
+```
+
+```python Python
+from svix.webhooks import Webhook
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    # Retrieve the raw request body as a string
+    payload = request.data.decode('utf-8')
+    headers = dict(request.headers)
+    secret = "whsec_..." # Your Webhook Secret from Solifyn Dashboard
+
+    wh = Webhook(secret)
+    try:
+        event = wh.verify(payload, headers)
+        print("Webhook verified successfully:", event)
+        return jsonify({"status": "OK"}), 200
+    except Exception as e:
+        print("Verification failed:", str(e))
+        return jsonify({"error": "Invalid signature"}), 400
+```
+
+```php PHP
+use Svix\Webhook;
+use Svix\Exception\WebhookVerificationException;
+
+// Retrieve the raw request body
+$payload = file_get_contents('php://input');
+$headers = getallheaders();
+$secret = 'whsec_...'; // Your Webhook Secret from Solifyn Dashboard
+
+$wh = new Webhook($secret);
+try {
+    $event = $wh->verify($payload, $headers);
+    error_log("Webhook verified: " . json_encode($event));
+    http_response_code(200);
+} catch (WebhookVerificationException $e) {
+    error_log("Verification failed: " . $e->getMessage());
+    http_response_code(400);
+}
+```
+
+```go Go
+package main
+
+import (
+	"io"
+	"net/http"
+	svix "github.com/svix/svix-webhooks/go"
+)
+
+func webhookHandler(w http.ResponseWriter, r *http.Request) {
+	secret := "whsec_..." // Your Webhook Secret from Solifyn Dashboard
+	payload, err := io.ReadAll(r.Body)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+
+	wh, err := svix.NewWebhook(secret)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	// Verify the headers and payload signature
+	err = wh.Verify(payload, r.Header)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
+}
+```
+
+```java Java
+import com.svix.Webhook;
+import com.svix.exceptions.WebhookVerificationError;
+import java.util.List;
+import java.util.Map;
+
+public class WebhookHandler {
+    public void process(String payload, Map<String, List<String>> headers) {
+        String secret = "whsec_..."; // Your Webhook Secret from Solifyn Dashboard
+        Webhook wh = new Webhook(secret);
+
+        try {
+            String verifiedPayload = wh.verify(payload, headers);
+            System.out.println("Webhook verified: " + verifiedPayload);
+        } catch (WebhookVerificationError e) {
+            System.err.println("Verification failed: " + e.getMessage());
+        }
+    }
+}
+```
+
+```ruby Ruby
+require 'svix'
+
+webhook_secret = "whsec_..." # Your Webhook Secret from Solifyn Dashboard
+payload = request.body.read 
+headers = {
+  "svix-id" => request.headers["svix-id"],
+  "svix-timestamp" => request.headers["svix-timestamp"],
+  "svix-signature" => request.headers["svix-signature"]
+}
+
+begin
+  wh = Svix::Webhook.new(webhook_secret)
+  event = wh.verify(payload, headers)
+  puts "Verified event payload: #{event}"
+rescue Svix::WebhookVerificationError => e
+  puts "Verification failed: #{e.message}"
+end
+```
+
+```csharp C#
+using Svix;
+using System;
+using System.Net;
+
+string secret = "whsec_..."; // Your Webhook Secret from Solifyn Dashboard
+var headers = new WebHeaderCollection();
+// Populate headers from your web request framework context
+headers.Set("svix-id", "msg_...");
+headers.Set("svix-timestamp", "1614265330");
+headers.Set("svix-signature", "v1,...");
+
+string payload = "..."; // Raw request body string
+
+try 
+{
+    var wh = new Webhook(secret);
+    wh.Verify(payload, headers);
+    Console.WriteLine("Webhook verified successfully!");
+}
+catch (WebhookVerificationException ex)
+{
+    Console.WriteLine($"Verification failed: {ex.Message}");
+}
+```
+
+```kotlin Kotlin
+import com.svix.Webhook
+import com.svix.exceptions.WebhookVerificationError
+
+val secret = "whsec_..." // Your Webhook Secret from Solifyn Dashboard
+val headers: Map<String, List<String>> = getRequestHeaders()
+val payload = getRawRequestBody()
+
+try {
+    val wh = Webhook(secret)
+    val verified = wh.verify(payload, headers)
+    println("Webhook verified payload: ${verified}")
+} catch (e: WebhookVerificationError) {
+    System.err.println("Verification failed: ${e.message}")
+}
+```
+
+</CodeGroup>

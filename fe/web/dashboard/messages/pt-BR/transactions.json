@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "Pagamentos",
+    "subtitle": "Acompanhe e gerencie a receita de suas transações.",
+    "stats": {
+      "volume": "Volume Total",
+      "successRate": "Taxa de Sucesso",
+      "avgAmount": "Valor Médio"
+    },
+    "table": {
+      "id": "ID do Pagamento",
+      "customer": "Cliente",
+      "amount": "Valor",
+      "status": "Status",
+      "date": "Data de Criação",
+      "method": "Método",
+      "refund": "Reembolso",
+      "pricingType": "Tipo de Precificação"
+    },
+    "filters": {
+      "search": "Buscar por ID ou E-mail...",
+      "status": "Status",
+      "allStatuses": "Todos os Statuses",
+      "dateRange": "Período",
+      "filterBy": "Filtrar por:",
+      "loading": "Carregando transações...",
+      "noData": "Nenhuma transação encontrada para este cliente"
+    },
+    "loading": "Carregando Transações...",
+    "empty": "Nenhuma transação encontrada",
+    "status": {
+      "succeeded": "Bem-sucedido",
+      "failed": "Falhou",
+      "pending": "Pendente",
+      "created": "Criado",
+      "processing": "Em Processamento",
+      "cancelled": "Cancelado",
+      "refunded": "Reembolsado",
+      "requires_payment_method": "Requer Método de Pagamento",
+      "requires_customer_action": "Requer Ação do Cliente",
+      "requires_merchant_action": "Requer Ação do Merchant of Record (MoR)",
+      "requires_confirmation": "Requer Confirmação",
+      "requires_capture": "Requer Captura",
+      "partially_refunded": "Parcialmente Reembolsado",
+      "unknown": "Desconhecido"
+    },
+    "details": {
+      "title": "Detalhes do Pagamento",
+      "customerInfo": "Informações do Cliente",
+      "paymentInfo": "Informações de Pagamento",
+      "metadata": "Metadados",
+      "noMetadata": "Nenhum metadado adicional fornecido",
+      "downloadInvoice": "Baixar Fatura",
+      "payments": "Histórico de Pagamentos",
+      "refunds": "Reembolsos"
+    },
+    "refund": {
+      "modalTitle": "Reembolsar Transação",
+      "issueRefund": "Emitir Reembolso",
+      "issueRefundSubtitle": "Especifique o valor a ser reembolsado. O padrão é o total integral.",
+      "chooseType": "Escolha o tipo de reembolso",
+      "fullRefund": "Reembolso Integral",
+      "fullRefundDesc": "Reembolsar o valor total ao cliente.",
+      "partialRefund": "Reembolso Parcial",
+      "partialRefundDesc": "Selecione produtos e valores específicos para reembolsar.",
+      "refundAmount": "Valor do Reembolso",
+      "originalTotal": "Total Original",
+      "reasonLabel": "Motivo do Reembolso (Opcional)",
+      "reasonPlaceholder": "Ex: O cliente mudou de ideia",
+      "confirmBtn": "Confirmar Reembolso",
+      "itemsTitle": "Selecione os itens para reembolsar",
+      "amountToRefund": "Valor a reembolsar",
+      "max": "Máx",
+      "successMessage": "Reembolso processado com sucesso",
+      "errorLoadingItems": "Erro ao carregar os itens da transação",
+      "invalidAmountError": "Insira um valor de reembolso válido.",
+      "processingError": "Falha ao processar o reembolso. Tente novamente.",
+      "back": "Voltar"
+    },
+    "actions": {
+      "editColumns": "Editar Colunas",
+      "toggleColumns": "Alternar Colunas",
+      "initiateRefund": "Iniciar Reembolso",
+      "clear": "Limpar",
+      "filter": "Filtrar",
+      "filters": "Filtros",
+      "close": "Fechar",
+      "cancel": "Cancelar",
+      "selectDateRange": "Selecionar Período",
+      "buildReport": "Criar Relatório",
+      "downloadInvoice": "Fatura"
+    },
+    "breakdown": {
+      "title": "Detalhamento do pagamento",
+      "payment": "Pagamento",
+      "refund": "Reembolso",
+      "tax": "Imposto",
+      "taxReversal": "Estorno de Imposto",
+      "fees": "Taxas",
+      "paymentFees": "Taxas de Pagamento",
+      "refundFees": "Taxas de Reembolso",
+      "netAmount": "Valor líquido",
+      "serviceFees": "Taxas de serviço",
+      "paymentProcessing": "Taxa de processamento de pagamento",
+      "applicationFee": "Taxa de aplicação",
+      "processingPlatform": "Taxas de processamento e plataforma",
+      "crossBorder": "Taxa de transação internacional",
+      "orchestration": "Taxa de orquestração",
+      "billing": "Taxa de faturamento",
+      "fixedCard": "Taxa fixa de processamento de cartão",
+      "radarFee": "Taxa do Radar",
+      "fraudScreening": "Taxa de análise de fraude"
+    },
+    "sidebar": {
+      "transactionDetails": "Detalhes da transação",
+      "cardInformation": "Informações do Cartão",
+      "customerDetails": "Detalhes do cliente",
+      "products": "Produtos",
+      "businessDetails": "Detalhes da Empresa",
+      "paymentId": "ID do pagamento",
+      "paymentDate": "Data do pagamento",
+      "paymentMethod": "Método de pagamento",
+      "paymentType": "Tipo de pagamento",
+      "settlementAmount": "Valor do repasse",
+      "settlementTax": "Imposto sobre repasse",
+      "paymentMethodType": "Tipo de Método de Pagamento",
+      "cardLastFour": "Quatro Últimos Dígitos do Cartão",
+      "cardNetwork": "Bandeira do Cartão",
+      "cardType": "Tipo de Cartão",
+      "customerId": "ID do Cliente",
+      "membershipId": "ID de Assinatura",
+      "customerName": "Nome do cliente",
+      "customerEmail": "E-mail do cliente",
+      "billingInfo": "Informações de cobrança",
+      "businessId": "ID da Empresa",
+      "businessName": "Nome da Empresa",
+      "product": "Produto",
+      "qty": "Qtd",
+      "price": "Preço",
+      "oneTime": "Pagamento único",
+      "subscription": "Assinatura",
+      "usage": "Uso"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "Linhas por página",
+      "viewing": "Visualizando"
+    },
+    "reports": {
+      "title": "Criar um Relatório de Pagamentos",
+      "subtitle": "Personalize os dados que você deseja incluir em seu relatório abaixo.",
+      "presets": {
+        "last30Days": "Últimos 30 dias",
+        "monthToDate": "Mês atual até a data",
+        "weekToDate": "Semana atual até a data",
+        "thisMonth": "Este mês",
+        "lastMonth": "Mês passado",
+        "yearToDate": "Ano atual até a data",
+        "lastYear": "Ano passado"
+      },
+      "download": "Baixar Relatório",
+      "presetsTitle": "Predefinições",
+      "actions": {
+        "clear": "Limpar",
+        "applyRange": "Aplicar Período",
+        "generateReport": "Gerar Relatório",
+        "cancel": "Cancelar"
+      },
+      "days": {
+        "su": "Do",
+        "mo": "Se",
+        "tu": "Te",
+        "we": "Qu",
+        "th": "Qi",
+        "fr": "Se",
+        "sa": "Sá"
+      },
+      "sections": {
+        "paymentMethod": "Método de Pagamento:",
+        "status": "Status:",
+        "country": "Filtrar por País:",
+        "dateRange": "Selecionar Período:",
+        "period": "Período do Relatório",
+        "periodDesc": "Selecione o período para o relatório gerado.",
+        "refinement": "Refinamento de Dados",
+        "refinementDesc": "Aplique filtros granulares para restringir os dados do seu relatório."
+      },
+      "methods": {
+        "all": "Todos",
+        "card": "Cartão",
+        "wallets": "Carteiras Digitais / PIX",
+        "bnpl": "BNPL (Crediário)",
+        "other": "Outro"
+      }
+    },
+    "Entitlements": {
+      "title": "Acessos e Direitos",
+      "digitalDelivery": "Entrega Digital",
+      "licenseKey": "Chave de Licença",
+      "availableDownload": "Disponível para download",
+      "readyActivation": "Pronto para ativação",
+      "filesCount": "{count} {count, plural, one {arquivo} other {arquivos}}",
+      "view": "Visualizar",
+      "modal": {
+        "filesTitle": "Ativos Digitais",
+        "licenseTitle": "Detalhes da Licença",
+        "downloadAsset": "Baixar Ativo",
+        "activeKey": "Chave Ativa",
+        "copyToClipboard": "Copiar para a Área de Transferência",
+        "securelyStored": "Esta chave de licença foi armazenada com segurança. Você pode compartilhar esta chave com o cliente caso ele não a tenha recebido.",
+        "copied": "Copiado!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "Reembolsos",
+    "subtitle": "Acompanhe e gerencie reembolsos de clientes",
+    "stats": {
+      "totalRefunded": "Total Reembolsado (Mês)",
+      "successRate": "Taxa de Sucesso",
+      "pendingReviews": "Análises Pendentes",
+      "needsAction": "Necessita de Ação",
+      "allClear": "Tudo Regularizado"
+    },
+    "table": {
+      "refundId": "ID do Reembolso",
+      "paymentId": "ID do Pagamento",
+      "amount": "Valor",
+      "status": "Status",
+      "date": "Data"
+    },
+    "filters": {
+      "search": "Buscar por ID...",
+      "status": "Status",
+      "allStatuses": "Todos os Statuses",
+      "dateRange": "Período",
+      "filterBy": "Filtrar por",
+      "apply": "Aplicar",
+      "clear": "Limpar",
+      "loading": "Carregando Reembolsos...",
+      "empty": "Nenhum reembolso encontrado para este cliente",
+      "succeeded": "Sucedido",
+      "pending": "Pendente",
+      "failed": "Falhou",
+      "review": "Em Análise"
+    },
+    "actions": {
+      "buildReport": "Criar Relatório",
+      "downloadReceipt": "Baixar Recibo (PDF)",
+      "officialReceipt": "Recibo Oficial",
+      "editColumns": "Editar Colunas",
+      "toggleColumns": "Alternar Colunas"
+    },
+    "syncing": "Sincronizando dados...",
+    "noRefunds": "Nenhum reembolso encontrado",
+    "details": {
+      "title": "Detalhes do Reembolso",
+      "amount": "Valor",
+      "paymentId": "ID do Pagamento",
+      "createdAt": "Criado Em",
+      "reason": "Motivo / Nota",
+      "partial": "Parcial",
+      "full": "Integral",
+      "refundType": "Tipo de Reembolso",
+      "identity": "Identidade da Transação",
+      "timeline": "Cronograma de Execução",
+      "initiated": "Reembolso Iniciado",
+      "processed": "Reembolso Processado",
+      "completed": "Reembolso Concluído",
+      "finalized": "Reembolso Finalizado"
+    },
+    "reports": {
+      "title": "Relatório de Reembolsos",
+      "subtitle": "Crie un relatório personalizado para seus dados de reembolsos.",
+      "presets": {
+        "last30Days": "Últimos 30 dias",
+        "monthToDate": "Mês atual até a data",
+        "weekToDate": "Semana atual até a data",
+        "thisMonth": "Este mês",
+        "lastMonth": "Mês passado",
+        "yearToDate": "Ano atual até a data",
+        "lastYear": "Ano passado"
+      },
+      "download": "Baixar Relatório",
+      "presetsTitle": "Predefinições",
+      "actions": {
+        "clear": "Limpar",
+        "applyRange": "Aplicar Período",
+        "generateReport": "Gerar Relatório",
+        "cancel": "Cancelar"
+      },
+      "days": {
+        "su": "Do",
+        "mo": "Se",
+        "tu": "Te",
+        "we": "Qu",
+        "th": "Qi",
+        "fr": "Se",
+        "sa": "Sá"
+      },
+      "sections": {
+        "paymentMethod": "Método de Pagamento:",
+        "status": "Status:",
+        "country": "Filtrer por País:",
+        "dateRange": "Selecionar Período:",
+        "period": "Período do Relatório",
+        "periodDesc": "Selecione o período para o relatório gerado.",
+        "refinement": "Refinamento de Dados",
+        "refinementDesc": "Aplique filtros granulares para restringir os dados do seu relatório."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "Disputas",
+    "subtitle": "Acompanhe e gerencie transações atualmente sob disputa ou contestação (chargeback).",
+    "syncing": "Sincronizando dados...",
+    "empty": "Nenhuma disputa ou alerta encontrado",
+    "stats": {
+      "totalDisputed": "Total em Disputa",
+      "resolutionRate": "Taxa de Resolução",
+      "activeDisputes": "Disputas Ativas",
+      "totalAlerted": "Total de Alertas Gerados",
+      "totalAlerts": "Total de Alertas",
+      "needsMonitoring": "Necessita Monitoramento",
+      "allResolved": "Tudo Resolvido",
+      "earlyWarnings": "Avisos Prévios",
+      "noAlerts": "Nenhum Alerta"
+    },
+    "tabs": {
+      "disputes": "Disputas",
+      "alerts": "Alertas"
+    },
+    "messages": {
+      "draftSaved": "Rascunho salvo com sucesso!",
+      "evidenceSubmitted": "Evidências enviadas com sucesso!"
+    },
+    "table": {
+      "disputeId": "ID da Disputa",
+      "alertId": "ID do Alerta",
+      "paymentId": "ID do Pagamento",
+      "amount": "Valor",
+      "status": "Status",
+      "stage": "Fase",
+      "type": "Tipo",
+      "needsResponseBy": "Prazo de Resposta",
+      "date": "Data"
+    },
+    "details": {
+      "title": "Detalhes da Disputa",
+      "context": "Contexto da Disputa",
+      "originalPayment": "Pagamento Original",
+      "createdDate": "Data de Criação",
+      "responseDeadline": "Prazo de Resposta",
+      "resolutionEvidence": "Evidência de Resolução",
+      "claimReason": "Motivo da Contestação",
+      "updateEvidence": "Atualizar Evidência",
+      "closeDetails": "Fechar Detalhes"
+    },
+    "filters": {
+      "search": "Buscar por ID da Disputa ou Pagamento...",
+      "status": "Filtrar Status",
+      "stage": "Filtrar Fase",
+      "all": "Todos"
+    },
+    "status": {
+      "dispute_opened": "Aberta",
+      "dispute_expired": "Expirada",
+      "dispute_accepted": "Aceita",
+      "dispute_cancelled": "Cancelada",
+      "dispute_challenged": "Defendida",
+      "dispute_won": "Ganha",
+      "dispute_lost": "Perdida",
+      "needs_response": "Requer Resposta",
+      "under_review": "Em Análise",
+      "won": "Ganha",
+      "lost": "Perdida",
+      "closed": "Encerrada",
+      "warning_needs_response": "Aviso: Requer Resposta",
+      "warning_under_review": "Aviso: Em Análise",
+      "warning_closed": "Aviso: Encerrada",
+      "unknown": "Desconhecido"
+    },
+    "stage": {
+      "pre_dispute": "Pré-Disputa",
+      "dispute": "Disputa",
+      "pre_arbitration": "Pré-Arbitragem"
+    },
+    "actions": {
+      "editColumns": "Editar Colunas",
+      "toggleColumns": "Alternar Colunas",
+      "buildReport": "Criar Relatório"
+    },
+    "reports": {
+      "title": "Criar um Relatório de Disputas",
+      "subtitle": "Personalize os dados que você deseja incluir em seu relatório abaixo.",
+      "presets": {
+        "last30Days": "Últimos 30 dias",
+        "monthToDate": "Mês atual até a data",
+        "weekToDate": "Semana atual até a data",
+        "thisMonth": "Este mês",
+        "lastMonth": "Mês passado",
+        "yearToDate": "Ano atual até a data",
+        "lastYear": "Ano passado"
+      },
+      "download": "Baixar Relatório",
+      "presetsTitle": "Predefinições",
+      "actions": {
+        "clear": "Limpar",
+        "applyRange": "Aplicar Período",
+        "generateReport": "Gerar Relatório",
+        "cancel": "Cancelar"
+      },
+      "days": {
+        "su": "Do",
+        "mo": "Se",
+        "tu": "Te",
+        "we": "Qu",
+        "th": "Qi",
+        "fr": "Se",
+        "sa": "Sá"
+      },
+      "sections": {
+        "paymentMethod": "Método de Pagamento:",
+        "status": "Status:",
+        "country": "Filtrar por País:",
+        "dateRange": "Selecionar Período:",
+        "period": "Período do Relatório",
+        "periodDesc": "Selecione o período para o relatório gerado.",
+        "refinement": "Refinamento de Dados",
+        "refinementDesc": "Aplique filtros granulares para restringir os dados do seu relatório."
+      },
+      "methods": {
+        "all": "Todos"
+      }
+    },
+    "evidenceModal": {
+      "title": "Enviar Evidências da Disputa",
+      "description": "Forneça informações detalhadas para contestar e defender esta disputa.",
+      "customerDetails": "Detalhes do Cliente",
+      "fullName": "Nome Completo",
+      "emailAddress": "Endereço de E-mail",
+      "billingAddress": "Endereço de Cobrança",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "cliente@example.com",
+      "billingPlaceholder": "Av. Paulista, 1000, São Paulo, SP, 01310-100",
+      "serviceInformation": "Informações do Serviço",
+      "productDescription": "Descrição do Produto",
+      "serviceDeliveryDate": "Data de Entrega do Serviço",
+      "productDescriptionPlaceholder": "Assinatura mensal de análise premium...",
+      "evidencePolicies": "Evidências e Políticas",
+      "accessActivityLog": "Log de Atividade de Acesso (IP/Timestamp)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "Comunicação com o Cliente (JPEG/PDF)",
+      "refundPolicyDisclosure": "Divulgação da Política de Reembolso",
+      "refundPolicyPlaceholder": "Reembolsos disponíveis em até 14 dias...",
+      "refundPolicyDocument": "Documento da Política de Reembolso",
+      "cancellationPolicyDisclosure": "Divulgação da Política de Cancelamento",
+      "cancellationPolicyPlaceholder": "Todas as vendas são finais...",
+      "cancellationPolicyDocument": "Documento da Política de Cancelamento",
+      "additionalContext": "Contexto Adicional",
+      "notesPlaceholder": "Quaisquer notas adicionais para ajudar a vencer a disputa...",
+      "otherEvidence": "Outras Evidências (Recibos, Faturas, etc.)",
+      "accuracyWarning": "Certifique-se de que todos os dados estão corretos antes do envio final.",
+      "saveDraft": "Salvar Rascunho",
+      "saving": "Salvando...",
+      "submitProcessor": "Enviar para o Processador",
+      "submitting": "Enviando...",
+      "required": "Obrigatório",
+      "failedToUpdate": "Falha ao atualizar evidências",
+      "failedToSubmit": "Falha ao enviar evidências",
+      "confirmSubmitTitle": "Enviar Evidências?",
+      "confirmSubmit": "Tem certeza? Uma vez enviadas, você não poderá fazer mais edições."
+    }
+  },
+  "RefundRequests": {
+    "title": "Solicitações de Reembolso",
+    "subtitle": "Revise e gerencie os pedidos de reembolso enviados pelos clientes para suas transações comerciais.",
+    "searchPlaceholder": "Buscar por ID da Solicitação, Pagamento, E-mail...",
+    "table": {
+      "requestId": "ID da Solicitação",
+      "paymentId": "ID do Pagamento",
+      "customer": "Cliente",
+      "amount": "Valor",
+      "reason": "Motivo",
+      "status": "Status",
+      "submittedDate": "Data de Envio",
+      "noResults": "Nenhuma solicitação de reembolso encontrada"
+    },
+    "filter": {
+      "title": "Filtrar Status",
+      "all": "Todas as Solicitações",
+      "pending": "Pendente de Análise",
+      "moreInfoNeeded": "Mais Informações Necessárias",
+      "underReview": "Em Análise",
+      "approved": "Aprovado",
+      "rejected": "Rejeitado",
+      "closed": "Encerrado",
+      "clear": "Limpar",
+      "apply": "Aplicar"
+    },
+    "status": {
+      "PENDING": "Pendente de Análise",
+      "MORE_INFO_NEEDED": "Mais Informações Necessárias",
+      "UNDER_REVIEW": "Em Análise",
+      "APPROVED": "Aprovado",
+      "REJECTED": "Rejeitado",
+      "CLOSED": "Encerrado"
+    },
+    "details": {
+      "title": "Detalhes da Solicitação de Reembolso",
+      "claimedAmount": "Valor pleiteado",
+      "customerContext": "Contexto do Cliente",
+      "name": "Nome",
+      "email": "E-mail",
+      "paymentId": "ID do Pagamento",
+      "claimDetails": "Detalhes do Pedido de Reembolso",
+      "reasonCategory": "Categoria do motivo",
+      "fullStory": "Explicação detalhada",
+      "claimDate": "Data da solicitação",
+      "uploadedEvidence": "Evidência Carregada",
+      "noEvidence": "Nenhum arquivo de evidência fornecido.",
+      "thread": "Histórico de Discussão da Resolução",
+      "noMessages": "Ainda não há mensagens nesta disputa. Escreva uma resposta abaixo para começar.",
+      "you": "Você",
+      "customer": "Cliente",
+      "replyLabel": "Responder com detalhes ou evidências",
+      "replyPlaceholder": "Envie uma resposta ou carregue arquivos para apoiar sua contestação de vendedor...",
+      "uploadEvidence": "Carregar Prova da Disputa",
+      "sendResponse": "Enviar Resposta",
+      "templates": "Modelos:",
+      "deliveryProof": "Prova de Entrega",
+      "requestDetail": "Detalhe da Solicitação",
+      "deliveryProofText": "Verificamos sua compra e logs do sistema. Nossos registros mostram que o conteúdo digital foi acessado e baixado com sucesso em [date]. De acordo com os nossos termos de compra não reembolsável, não podemos autorizar este reembolso.",
+      "requestDetailText": "Você poderia fornecer mais detalhes ou capturas de tela explicando por que considerou o produto inaceitável? Isso nos ajudará a avaliar seu pedido de reembolso."
+    },
+    "actions": {
+      "rejectClaim": "Rejeitar Solicitação",
+      "approveRefund": "Aprovar Reembolso",
+      "requestInfo": "Solicitar Info",
+      "underReview": "Em Análise",
+      "closeCase": "Fechar Caso",
+      "updateSuccess": "Status da solicitação de reembolso atualizado para {status}!",
+      "updateFailed": "Falha ao atualizar o status da solicitação de reembolso.",
+      "loadFailed": "Falha ao carregar o histórico de resolução.",
+      "sendSuccess": "Resposta enviada com sucesso!",
+      "sendFailed": "Falha ao enviar a mensagem.",
+      "uploadWait": "Aguarde até que o upload dos arquivos seja concluído."
+    }
+  },
+  "Balances": {
+    "title": "Livro Razão de Saldos",
+    "subtitle": "Visualize os lançamentos do seu livro razão de saldos e a atividade financeira.",
+    "loading": "Sincronizando Livro Razão...",
+    "empty": "Nenhum lançamento encontrado no livro razão",
+    "actions": {
+      "editColumns": "Editar Colunas",
+      "toggleColumns": "Alternar Colunas"
+    },
+    "stats": {
+      "totalCredits": "Total de Créditos",
+      "totalDebits": "Total de Débitos",
+      "totalBalance": "Saldo Total",
+      "netBalance": "Saldo Líquido"
+    },
+    "table": {
+      "id": "ID do Lançamento",
+      "referenceId": "ID de Referência",
+      "eventType": "Tipo de Evento",
+      "amount": "Valor",
+      "currency": "Moeda",
+      "type": "Tipo",
+      "date": "Data",
+      "credit": "Crédito",
+      "debit": "Débito"
+    },
+    "details": {
+      "title": "Detalhes do Lançamento do Razão",
+      "currency": "Moeda",
+      "createdAt": "Criado Em",
+      "beforeBalance": "Saldo Anterior",
+      "afterBalance": "Saldo Posterior",
+      "usdEquivalent": "Equivalente em USD",
+      "referenceId": "ID do Objeto de Referência",
+      "description": "Descrição"
+    },
+    "filters": {
+      "search": "Buscar por ID, Referência ou Tipo de Evento...",
+      "eventType": "Tipo de Evento",
+      "currency": "Moeda",
+      "all": "Todos"
+    },
+    "reports": {
+      "title": "Relatório do Livro Razão de Saldos",
+      "subtitle": "Crie um relatório personalizado a partir dos dados do seu livro razão de saldos.",
+      "download": "Baixar Relatório"
+    },
+    "breakdown": {
+      "view": "Ver Detalhamento",
+      "hide": "Ocultar Detalhamento",
+      "currency": "Moeda",
+      "value": "Valor",
+      "empty": "Nenhum dado de moeda disponível"
+    }
+  },
+  "Payouts": {
+    "title": "Saques & Transferências",
+    "description": "Gerencie seus ganhos, conecte contas bancárias e acompanhe seu histórico de retiradas.",
+    "liveModeOnlyHeader": "A funcionalidade de saques está disponível apenas no Modo Live",
+    "recentActivity": "Atividade Recente",
+    "liveModeOnlyData": "Apenas dados do Modo Live",
+    "balanceOverview": "Visão Geral do Saldo",
+    "balanceOverviewDescription": "Visualize e gerencie seus ganhos. Os valores em 'Disponível' estão prontos para saque.",
+    "overviewTooltip": "Visão geral dos seus ganhos e valores disponíveis",
+    "available": {
+      "label": "Disponível",
+      "tooltip": "Valores que podem ser transferidos imediatamente para a sua conta bancária."
+    },
+    "pending": {
+      "label": "Pendente",
+      "tooltip": "Ganhos recentes que estão atualmente sendo processados. Esses fundos serão movidos para 'Disponível' assim que liquidados (geralmente de 3 a 7 dias)."
+    },
+    "reserve": {
+      "label": "Reserva de Garantia",
+      "tooltip": "Valores retidos como medida de segurança para cobrir eventuais reembolsos ou disputas."
+    },
+    "treasury": "Tesouraria",
+    "actions": {
+      "refresh": "Atualizar",
+      "withdraw": "Sacar Fundos"
+    },
+    "withdrawFunds": "Sacar Fundos",
+    "availableBalance": "Saldo Disponível",
+    "pendingPayouts": "Saques Pendentes",
+    "totalWithdrawn": "Total Sacado",
+    "tabs": {
+      "withdrawals": "Retiradas",
+      "methods": "Métodos de Saque",
+      "verification": "Verificação de Identidade"
+    },
+    "payoutMethods": "Métodos de Saque",
+    "payoutMethodsDesc": "Conecte sua conta bancária ou carteira para receber seus fundos.",
+    "addMethod": "Adicionar Método de Saque",
+    "noMethods": "Nenhum método de saque conectado.",
+    "identityVerification": "Verificação de Identidade",
+    "verificationDesc": "Verifique sua identidade para cumprir com as exigências regulatórias e habilitar limites de saque maiores.",
+    "accountStatus": "Status da Conta",
+    "kycStatus": "Status do KYC",
+    "statusMessages": {
+      "connected": "Sua conta de repasse está totalmente conectada e ativa.",
+      "pending": "Sua conta está pendente de verificação ou configuração.",
+      "notStarted": "Você ainda não iniciou o processo de verificação de identidade."
+    },
+    "updateRequiredTitle": "Ação Requerida",
+    "updateRequiredDesc": "Por favor, conclua sua verificação de identidade ou adicione um método de saque no Whop para continuar recebendo seus repasses.",
+    "completeVerification": "Verificar no Whop",
+    "eligibleAmount": "Valor elegível para saque",
+    "threshold": "Valor mínimo para transferência automática",
+    "cycle": "Ciclo de repasse",
+    "nextInitiation": "Próximo Envio de Repasse",
+    "frequency": "Frequência de repasse",
+    "viewDetails": "ver detalhes",
+    "edit": "editar",
+    "searchPlaceholder": "Buscar retiradas...",
+    "export": "Exportar",
+    "emptyTitle": "Nenhum Saque Realizado",
+    "emptyDesc": "Seu histórico de saques aparecerá aqui assim que você iniciar sua primeira transferência.",
+    "table": {
+      "id": "ID",
+      "date": "Data",
+      "amount": "Valor",
+      "fee": "Taxa",
+      "status": "Status"
+    },
+    "tooltips": {
+      "threshold": "Saldo mínimo exigido para iniciar um repasse automático. Quaisquer alterações serão aplicadas a partir do próximo ciclo.",
+      "nextInitiation": "Os repasses podem sofrer atrasos de 1 a 2 dias úteis devido a feriados bancários.",
+      "exchangeRate": "O valor final pode diferir com base na taxa de câmbio exata no momento do fechamento do repasse",
+      "eligibleAmount": "O valor total atualmente disponível em seu saldo para retirada.",
+      "pending": "Valores que estão sendo processados ou estão em trânsito para a sua conta.",
+      "totalWithdrawn": "O valor total que você retirou com sucesso até a data atual."
+    },
+    "modal": {
+      "title": "Editar Valor Mínimo para Repasse",
+      "hint": "Insira qualquer valor ≥ $50",
+      "label": "Inserir Valor (USD)",
+      "cancel": "Cancelar",
+      "save": "Salvar Alterações",
+      "thresholdRedirect": "Para alterar o valor mínimo de repasse, visite o Solifyn:",
+      "accessDodo": "acessar Solifyn"
+    },
+    "verifyAccount": "Verificar Conta para Sacar",
+    "setupAutoWithdraw": "Configurar saque automático",
+    "changeCountry": "Alterar País",
+    "changeAccountDetails": "Alterar Dados da Conta"
+  },
+  "Metadata": {
+    "login": {
+      "title": "Login | Solifyn Payments",
+      "description": "Acesse seu painel do Solifyn Payments."
+    },
+    "register": {
+      "title": "Criar Conta | Solifyn Payments",
+      "description": "Comece a vender produtos digitais em poucos minutos."
+    },
+    "onboarding": {
+      "title": "Bem-vindo à Solifyn | Configure sua Loja",
+      "description": "Configure sua conta de vendedor e vitrine."
+    },
+    "dashboard": {
+      "title": "Painel de Controle | Solifyn Payments",
+      "description": "Visão geral do desempenho da sua loja."
+    },
+    "products": {
+      "title": "Produtos | Solifyn Payments",
+      "description": "Gerencie seu catálogo de produtos digitais."
+    },
+    "collections": {
+      "title": "Coleções | Solifyn Payments",
+      "description": "Gerencie seus pacotes de produtos."
+    },
+    "licenses": {
+      "title": "Chaves de Licença | Solifyn Payments",
+      "description": "Emita e gerencie chaves de licença digitais."
+    },
+    "payments": {
+      "title": "Pagamentos | Solifyn Payments",
+      "description": "Monitore e gerencie suas transações."
+    },
+    "refunds": {
+      "title": "Reembolsos | Solifyn Payments",
+      "description": "Gerencie reembolsos e devoluções de clientes."
+    },
+    "disputes": {
+      "title": "Disputas | Solifyn Payments",
+      "description": "Acompanhe e trate disputas de pagamento."
+    },
+    "balances": {
+      "title": "Livro Razão de Saldos | Solifyn Payments",
+      "description": "Visualize os lançamentos do seu livro razão de saldos e a atividade financeira."
+    },
+    "settings": {
+      "title": "Configurações da Conta | Solifyn Payments",
+      "description": "Gerencie seu perfil e segurança."
+    },
+    "trash": {
+      "title": "Lixeira | Solifyn Payments",
+      "description": "Recupere itens excluídos."
+    },
+    "discounts": {
+      "title": "Descontos | Solifyn Payments",
+      "description": "Crie e gerencie descontos promocionais."
+    },
+    "customers": {
+      "title": "Clientes | Solifyn Payments",
+      "description": "Gerencie sua base de clientes e carteiras."
+    },
+    "orders": {
+      "title": "Pedidos | Solifyn Payments",
+      "description": "Monitore e gerencie os pedidos da sua loja."
+    },
+    "subscriptions": {
+      "title": "Assinaturas | Solifyn Payments",
+      "description": "Gerencie e acompanhe as assinaturas recorrentes dos clientes."
+    },
+    "entitlements": {
+      "title": "Direitos de Acesso | Solifyn Payments",
+      "description": "Gerenciar concessões de integração de produtos e status de entrega."
+    }
+  }
+}

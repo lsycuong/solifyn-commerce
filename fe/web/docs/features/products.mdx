@@ -1,0 +1,112 @@
+---
+title: "Products"
+description: "Create digital and physical products on Solifyn in minutes"
+---
+
+<Info>
+**Everything is a product**
+
+Whether you sell a one‑time physical shipment, a recurring SaaS subscription, digital files, or usage‑based API access, everything in Solifyn is modeled as a Product. You configure the pricing, currencies, and delivery logic up‑front, which you can manage via the dashboard or API.
+</Info>
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/products/create.light.png"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/products/create.dark.png"
+/>
+
+## Create a product
+
+You can create new products in your Solifyn dashboard or via our REST API.
+
+### Name & Description
+Provide a name and description for your product.
+* **Markdown Support**: The description field supports Markdown.
+* **Checkout Visibility**: The first line of your description appears on the checkout page.
+
+### Product and Pricing Type
+Determine how you want to charge your customers. The pricing type and billing cycle cannot be changed once the product is created.
+
+<Steps>
+  <Step title="Select Billing Model">
+    * **One-Time Purchase**: Customer is charged once for software, digital files, or physical goods.
+    * **Recurring Subscriptions**: Bill on a schedule with support for trial phases, automatic renewals, and add‑ons.
+    * **Usage-Based (Metered)**: Bill dynamically based on actual resource consumption, compute metrics, or API throughput.
+  </Step>
+  <Step title="Determine Pricing Type">
+    * **Fixed Price**: Set a fixed price in your selected currency.
+    * **Pay What You Want**: Let customers choose what they pay, with optional minimum and default prices.
+    * **Free**: Offer products at no cost to grow your audience or track free users.
+  </Step>
+  <Step title="Map Inventory Parameters (Physical Commerce)">
+    For physical products, you can add details to the product record:
+    - **SKU Mapping**: Assign unique Stock Keeping Units (SKUs) for inventory sync.
+    - **Weight & Dimensions**: Enter weight and dimensions to calculate shipping rates at checkout.
+  </Step>
+  <Step title="Configure Currencies">
+    Solifyn shows localized pricing based on your customer's location.
+    - **Fallback Currency**: Set a default currency (e.g., USD).
+    - **Additional Currencies**: Enable local currencies. Prices remain aligned across all active options.
+
+    <Accordion title="Supported Payment Currencies Matrix">
+      | Currency Code | Currency Name |
+      |---------------|---------------|
+      | USD | US Dollar |
+      | EUR | Euro |
+      | GBP | British Pound |
+      | CAD | Canadian Dollar |
+      | AUD | Australian Dollar |
+      | JPY | Japanese Yen |
+      | CHF | Swiss Franc |
+      | INR | Indian Rupee |
+      | BRL | Brazilian Real |
+    </Accordion>
+  </Step>
+</Steps>
+
+### Trial Periods
+For subscription products, you can add a free trial. Toggle **Enable trial period** and set the duration in days, weeks, months, or years.
+
+### Product Media Management
+* Upload product images or banners up to **10MB** each.
+* We support PNG, JPG, and WebP files.
+* Re-order or replace images at any time.
+
+### Checkout Custom Fields
+Collect custom information from customers at checkout. This is useful for shipping details, phone numbers, or agreeing to terms.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/products/checkout_fields.light.png"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/products/checkout_fields.dark.png"
+/>
+
+Manage custom fields in your workspace settings and assign them to specific products. Supported field types include:
+* Text Inputs & Numeric Values
+* Calendar Dates
+* Dropdown Select Menus
+* Checkboxes (you can make them required, which is useful for terms of service)
+
+---
+---
+
+## Best Practices
+
+* **Start with Clarity**: Separate distinct products for each individual pricing option (e.g., Monthly vs Yearly).
+* **Use Trials Thoughtfully**: Pair subscription trials with structured user onboarding pipelines to drive feature activation.
+* **Automate Fulfillment**: Always leverage native benefits and real-time webhooks to deliver value instantly post-purchase.
+* **Tag with Metadata**: Store your internal database IDs in the metadata object to easily link transactions to your database.
+
+You’re ready to create products and start selling — one‑time, recurring, or by usage.
+
+---
+
+## Related Pipelines
+
+* [Product Analytics](/analytics/products): Track revenue, customer growth, active subscriptions, and MRR for each product.

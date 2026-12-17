@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "搜尋目錄...",
+    "allTypes": "所有類型",
+    "noProducts": "未找到產品",
+    "hint": "所選產品將對您的客戶顯示。",
+    "title": {
+      "add": "添加產品",
+      "edit": "編輯產品",
+      "list": "產品管理",
+      "listDesc": "管理您的產品、授權、計劃和定價層級。"
+    },
+    "documentation": "開發人員文檔",
+    "sections": {
+      "details": "產品詳情",
+      "detailsDesc": "定義產品名稱、稅務分類以及與產品關聯的品牌。",
+      "media": "媒體與描述",
+      "mediaDesc": "添加視覺素材和面向客戶的描述以展示您的產品。",
+      "pricing": "定價方案",
+      "pricingDesc": "產品的一次性付款設定。",
+      "entitlements": "產品交付",
+      "entitlementsDesc": "配置產品訪問連結及可選的訪問限制設定。",
+      "advanced": "高級設定",
+      "advancedDesc": "微調可選設定，如彈性定價模型、稅務模型和鍵值元數據。"
+    },
+    "fields": {
+      "searchPlaceholder": "在回收站中搜尋...",
+      "productName": "產品名稱",
+      "productNameDesc": "輸入產品/訂閱的名稱。",
+      "brand": "品牌",
+      "brandPlaceholder": "選擇品牌...",
+      "brandDesc": "選擇將與該產品關聯的品牌。",
+      "taxCategory": "稅務類別",
+      "taxCategoryDesc": "選擇最能準確描述您產品/訂閱的稅務類別。",
+      "description": "產品描述",
+      "descriptionDesc": "輸入產品的簡短描述。",
+      "image": "產品圖片",
+      "imageUpload": "點擊上傳或將文件拖拽至此",
+      "imageSpec": "PNG、JPG 或 WebP (最大 10MB)",
+      "imageDesc": "此圖片將用作店面外觀、結帳頁面和發票中的產品圖片。",
+      "pricingType": "計費類型",
+      "price": "價格",
+      "priceDesc": "輸入產品/訂閱的價格。",
+      "discount": "適用折扣 (%)",
+      "discountDesc": "輸入適用於該產品/訂閱的折扣比例。",
+      "currency": "結算貨幣",
+      "currencyDesc": "選擇該產品的主貨幣。",
+      "category": "產品品類",
+      "licenseKey": "下載限制與訪問控制",
+      "licenseKeyDesc": "設定下載次數限制或訪問有效期。",
+      "hours": "小時",
+      "days": "天",
+      "months": "月",
+      "years": "年",
+      "neverExpire": "永久有效",
+      "activationLimit": "激活次數上限",
+      "activationLimitTooltip": "限制此金鑰允許激活的最高次數。",
+      "unlimited": "無限制",
+      "activationMessage": "激活成功提示",
+      "activationMessagePlaceholder": "客戶激活後顯示的消息...",
+      "activationMessageDesc": "當客戶激活通過郵件發送給他們的授權金鑰時，將向其顯示此消息。",
+      "unlimitedActivations": "無限次激活",
+      "activations": "{count} 次激活",
+      "expiresIn": "到期時間: {value} {unit}",
+      "enterNumber": "輸入數字",
+      "enterActivationLimit": "輸入激活次數限制",
+      "limitAccess": "啟用訪問限制",
+      "limitAccessDesc": "限制客戶訪問該產品的次數或時長。",
+      "accessExpiry": "訪問有效期",
+      "digitalDelivery": "產品交付連結",
+      "digitalDeliveryDesc": "在購買成功後提供數位資產的下載或訪問連結。",
+      "digitalLink": "產品訪問連結",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "下載次數限制 (留空表示不限制)",
+      "expiryHours": "過期時間 (留空表示永久有效)",
+      "taxInclusive": "含稅定價",
+      "taxInclusiveDesc": "啟用此選項後，顯示的產品價格將包含適用稅費。",
+      "taxCategories": {
+        "digital": "數位產品 (設計文件、軟件、數位資產)",
+        "ebook": "電子書 / 數位化書籍 (PDF 書籍、手冊、課程大綱)",
+        "edtech": "線上教育 / 線上課程 (影片教程、學習路線、培訓課程)"
+      },
+      "taxCategoryGuide": {
+        "title": "稅務分類指南",
+        "description": "選擇正確的分類至關重要。Solifyn Payments (名義商家) 將根據您客戶的地理位置計算精確的增值稅 (VAT)/消費税 (Sales Tax)。",
+        "digitalProducts": {
+          "label": "數位產品",
+          "desc": "適用於可下載一次性購買的通用類別，如預設、圖形、音樂或代碼示例。"
+        },
+        "ebook": {
+          "label": "電子書",
+          "desc": "數位化書籍 (PDF、EPUB、MOBI)。歐盟等許多地區對該品類提供較低的稅率優惠。"
+        },
+        "edtech": {
+          "label": "線上教育",
+          "desc": "系統化線上培訓、帶有階段路線/測試的結構化課程或互動式學習平台。"
+        }
+      },
+      "taxConfirmTitle": "是否啟用含稅定價？",
+      "taxConfirmDesc": "您確定要啟用含稅定價嗎？啟用此選項後，顯示的產品價格將包含適用稅費。稅費將根據客戶所在地區動態變動。",
+      "emailConfirmTitle": "是否啟用郵件交付？",
+      "emailConfirmDesc": "您確定要啟用郵件交付嗎？購買成功後，您的客戶將通過電子郵件收到數位產品。"
+    },
+    "placeholders": {
+      "productName": "例如：Framer 網站範本",
+      "description": "例如：為您下一個項目量身打造的 Framer 範本",
+      "category": "新分類 (例如：3D Blender 建模課)"
+    },
+    "units": {
+      "hours": "小時",
+      "days": "天",
+      "months": "月",
+      "years": "年"
+    },
+    "pricingTypes": {
+      "single": "一次性付款",
+      "singleDesc": "收取一次性費用",
+      "one_time": "一次性",
+      "subscription": "週期訂閱",
+      "subscriptionDesc": "定期收取續費",
+      "renewal": "訂閱",
+      "usage": "按量計費",
+      "usageDesc": "根據資源消耗量進行計費"
+    },
+    "product": "產品",
+    "price": "價格",
+    "createdAt": "建立於",
+    "taxCategory": "稅務分類",
+    "actions": "操作",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "文件體積過大 (最大 10MB)",
+      "nameRequired": "產品名稱為必填項",
+      "taxCategoryRequired": "請選擇稅務分類",
+      "minPrice": "最低價格為 1",
+      "required": "必填",
+      "metersRequired": "必須至少關聯一個使用量計量器。"
+    }
+  },
+  "Discounts": {
+    "loading": "正在獲取優惠數據...",
+    "title": {
+      "list": "折扣券與優惠碼",
+      "listDesc": "管理您產品的促銷代碼和特別優惠。",
+      "create": "建立促銷碼",
+      "edit": "編輯促銷碼",
+      "editDesc": "更新您的促銷代碼詳情。"
+    },
+    "searchPlaceholder": "按優惠碼或名稱搜尋...",
+    "table": {
+      "discount": "優惠",
+      "code": "券碼",
+      "type": "折扣類型",
+      "amount": "面值",
+      "name": "優惠名稱",
+      "usage": "使用情況",
+      "status": "狀態",
+      "timesUsed": "已用次數",
+      "expiresAt": "過期時間",
+      "actions": "操作"
+    },
+    "fields": {
+      "name": "優惠券名稱",
+      "nameDesc": "為您的促銷代碼提供一個識別標籤。例如：早鳥專屬優惠",
+      "code": "優惠碼",
+      "codeDesc": "最多 32 個字元，僅限字母和數字。留空將自動生成。",
+      "type": "折扣計算方式",
+      "amount": "折扣額度",
+      "amountPercentage": "折扣百分比",
+      "amountDescPercentage": "該優惠券將提供的百分比折扣比例。例如：10%",
+      "amountDescFixed": "固定的美元金額 (例如：輸入 5.00 表示減免 $5.00)",
+      "usageLimit": "限制兌換總次數",
+      "usageLimitDesc": "限制此折扣碼可被重複使用的最高總次數。",
+      "subscriptionCycles": "訂閱週期限制",
+      "subscriptionCyclesDesc": "設定折扣適用於特定的訂閱扣款週期數。",
+      "expiresAt": "截止有效期",
+      "expiresAtDesc": "為該折扣設定一個過期失效日期。",
+      "restrictedTo": "僅限指定產品使用",
+      "restrictedToDesc": "不希望此折扣應用到所有產品和價格？在此處挑選適用範圍。",
+      "preserveOnPlanChange": "變更方案時保留折扣",
+      "preserveOnPlanChangeDesc": "當訂閱升級或切換變更套餐方案時，繼續保持此折扣活躍狀態。"
+    },
+    "sections": {
+      "details": "優惠碼基本資料",
+      "detailsDesc": "配置折扣碼 get 基礎屬性。",
+      "usage": "使用情況與到期限制",
+      "usageDesc": "管控折扣碼的使用路徑和時效限制。"
+    },
+    "placeholders": {
+      "name": "例如：早鳥特惠方案",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "無限期"
+    },
+    "filters": {
+      "allStatus": "所有狀態",
+      "active": "活躍",
+      "expired": "已過期",
+      "allTypes": "所有類型",
+      "flat": "固定金額立減",
+      "fixed_amount": "固定金額立減",
+      "label": "篩選器",
+      "search": "搜尋",
+      "type": "類型",
+      "status": "狀態"
+    },
+    "status": {
+      "active": "活躍",
+      "expired": "已過期",
+      "unknown": "未知"
+    },
+    "types": {
+      "percentage": "百分比折扣",
+      "flat": "固定金額立減",
+      "fixed_amount": "固定金額立减"
+    },
+    "actions": {
+      "create": "建立促銷碼",
+      "save": "儲存修改",
+      "cancel": "取消",
+      "processing": "處理中...",
+      "documentation": "開發人員文檔",
+      "generateCode": "生成隨機券碼",
+      "delete": "刪除促銷碼",
+      "deleteConfirm": "您確定要刪除此折扣嗎？該操作將無法撤銷。",
+      "deletePermanently": "永久刪除",
+      "noDiscounts": "未找到折扣數據。建立您的首個優惠碼來刺激推廣銷售吧！",
+      "selectDateRange": "選擇日期範圍",
+      "editColumns": "自訂顯示欄",
+      "toggleColumns": "切換顯示欄"
+    },
+    "errors": {
+      "amountRequired": "折扣額度為必填项",
+      "amountMin": "折扣金額必須大於或等於 0",
+      "percentageMax": "折扣百分比不能超過 100%",
+      "codeMin": "促銷碼長度必須至少為 3 個字元",
+      "global": "發生未知錯誤"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "合集名稱為必填項"
+    },
+    "title": {
+      "list": "產品合集 (Collections)"
+    },
+    "subtitle": "將多個產品打包組合，方便客戶一次性合併購買。",
+    "createTitle": "建立新產品合集",
+    "editTitle": "編輯產品合集",
+    "empty": "暫無合集。立即建立一個吧！",
+    "errors": {
+      "brandMismatch": "品牌不匹配",
+      "brandMismatchDesc": "在生產環境下，合集內的所有產品必須屬於同一個品牌，以確保統一一致的結帳視覺體驗。",
+      "taxIncompatible": "稅務狀態不兼容",
+      "taxIncompatibleDesc": "單個合集內的所有產品必須具備相同的「含稅」或「不含稅」狀態。請選擇與您選定的第一個產品稅務狀態相匹配的後續產品。",
+      "understand": "我知道了"
+    },
+    "table": {
+      "name": "合集名稱",
+      "price": "打包總價值",
+      "products": "包含產品數",
+      "status": "狀態",
+      "archivedAt": "歸檔時間",
+      "actions": "操作",
+      "productCollection": "產品/合集"
+    },
+    "sections": {
+      "details": "合集詳情配置",
+      "detailsDesc": "定義合集名稱、展示描述及其他基本資料",
+      "products": "精選組合產品",
+      "image": "合集封面圖"
+    },
+    "checkoutLink": "一鍵結帳連結",
+    "checkoutLinkDesc": "將此快捷連結分享給您的客戶，允許他們直接一次性購買整個組合捆綁包。",
+    "fields": {
+      "name": "合集名稱",
+      "namePlaceholder": "例如：全家桶起步套裝",
+      "description": "簡短描述",
+      "descriptionPlaceholder": "輸入該捆綁包的精煉簡短介紹。",
+      "image": "封面圖片",
+      "imageUpload": "上傳封面主圖",
+      "products": "捆綁包內的產品清單",
+      "searchProducts": "搜尋產品...",
+      "productsDesc": "搜尋並至少選擇一款產品加入到該捆綁合集中",
+      "checkoutUrl": "結帳 URL",
+      "searchPlaceholder": "搜尋產品合集...",
+      "noDescription": "暫無描述",
+      "selectBrand": "選擇品牌範圍",
+      "addProduct": "添加產品到合集",
+      "addedProducts": "已添加產品 ({count})",
+      "noProducts": "尚未添加任何產品。請在上方檢索並勾選產品以開始組裝您的組合合集。",
+      "count_simple": "該合集已加入 {count} 件產品",
+      "basicInfo": "合集的基础展示資料",
+      "chooseBrand": "歸屬品牌",
+      "searchProduct": "搜尋特定產品..."
+    },
+    "tabs": {
+      "exclusive": "價格不含稅",
+      "inclusive": "價格已含稅"
+    },
+    "stats": {
+      "count": "捆綁包內產品數",
+      "count_simple": "{count} 件產品",
+      "value": "估算總價值",
+      "selected": "已選中 {count} 項"
+    },
+    "actions": {
+      "create": "建立合集",
+      "edit": "編輯",
+      "creating": "正在建立...",
+      "save": "儲存修改",
+      "editColumns": "自訂顯示欄",
+      "toggleColumns": "切換列顯示",
+      "saving": "正在儲存...",
+      "generating": "正在生成...",
+      "archive": "移至歸檔",
+      "unarchive": "取消歸檔",
+      "duplicate": "克隆副本",
+      "copyToLive": "複製到生產模式",
+      "cancel": "取消",
+      "delete": "刪除",
+      "search": "搜尋項...",
+      "copyLink": "複製連結",
+      "copied": "已複製！",
+      "uploadImage": "上傳圖片"
+    },
+    "messages": {
+      "confirmArchive": "您確定要歸檔此產品合集嗎？您可以在以後隨時取消歸檔恢復它。",
+      "confirmUnarchive": "您確定要取消歸檔此產品合集嗎？它將被移回活躍合集列表中。",
+      "archiveCollection": "歸檔產品合集",
+      "confirmDelete": "您確定要永久刪除此合集嗎？此操作將無法撤銷恢復。",
+      "selectAtLeastOne": "請至少挑選一件產品。",
+      "created": "合集建立成功",
+      "updated": "合集更新成功",
+      "unarchiveSuccess": "合集已成功撤銷歸檔恢復！",
+      "unarchiveError": "撤銷歸檔失敗，請稍後重試。",
+      "copied": "已複製到剪貼簿！",
+      "taxMismatch": "稅務衝突：同一個合集包內只能包含純含稅產品或純不含稅產品，無法混合打包搭配。"
+    },
+    "archived": {
+      "title": "已歸檔合集歷史",
+      "subtitle": "管理您已封存歸檔的產品合集。",
+      "backToCollections": "返回活躍合集",
+      "emptyState": "未發現已歸檔的產品合集。",
+      "loading": "正在載入歸档合集..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "結帳快捷連結",
+    "subtitle": "管理可重複使用的快捷收銀連結，支援預填客戶基礎資料。",
+    "createLink": "建立結帳連結",
+    "archivedLinks": "已歸檔失效連結",
+    "emptyState": "未發現已歸檔的結帳連結。",
+    "itemType": "類目類型",
+    "allTypes": "所有類目",
+    "product": "獨立產品",
+    "collection": "打包合集",
+    "productCollection": "產品/合集",
+    "actions": {
+      "edit": "編輯",
+      "archive": "移至歸檔",
+      "delete": "永久刪除",
+      "copyLink": "複製連結"
+    },
+    "messages": {
+      "confirmDelete": "您確定要永久刪除此結帳連結嗎？此操作將無法撤銷。",
+      "confirmArchive": "您確定要歸檔此結帳連結嗎？歸檔後您可以隨時取消歸檔找回。",
+      "deleteTitle": "刪除結帳收銀連結",
+      "deleteConfirm": "確認刪除連結",
+      "archiveTitle": "歸檔結帳連結",
+      "archiveConfirm": "確認歸檔連結",
+      "unarchiveTitle": "恢復被歸檔連結",
+      "unarchiveConfirm": "確認取消歸檔",
+      "confirmUnarchive": "確定要取消此結帳連結的歸檔嗎？它將重新變為活躍可用狀態。",
+      "unarchiveSuccess": "結帳連結已成功激活恢復！",
+      "unarchiveError": "恢復結帳連結失敗，請稍後重試。"
+    }
+  },
+  "Orders": {
+    "title": "訂單流轉中心",
+    "subtitle": "即時追蹤並處理您的客戶訂單流水。",
+    "stats": {
+      "totalOrders": "累計總訂單數",
+      "successfulOrders": "成功支付訂單",
+      "pendingOrders": "待處理/未付訂單"
+    },
+    "table": {
+      "id": "訂單交易 ID",
+      "customer": "客戶",
+      "email": "電子郵件",
+      "amount": "訂單金額",
+      "status": "交易狀態",
+      "date": "下單時間",
+      "product": "對應產品",
+      "deliveryStatus": "交付發貨狀態",
+      "license": "發配授權金鑰"
+    },
+    "status": {
+      "pending": "付款中/待定",
+      "succeeded": "成功結帳",
+      "failed": "交易失敗",
+      "cancelled": "已取消"
+    },
+    "actions": {
+      "viewDetails": "查看訂單明細",
+      "filters": "複合篩選",
+      "editColumns": "配置顯示欄",
+      "toggleColumns": "切換顯示欄"
+    },
+    "filters": {
+      "search": "按客戶電子郵件檢索...",
+      "status": "按訂單狀態過濾",
+      "all": "所有交易狀態"
+    }
+  },
+  "OrderDetail": {
+    "title": "訂單明細詳情",
+    "back": "返回訂單流水",
+    "sections": {
+      "overview": "訂單摘要流水",
+      "payment": "財務帳款與收銀數據",
+      "customer": "買家聯絡人資料",
+      "product": "交付產品與卡券授權"
+    },
+    "fields": {
+      "id": "訂單 ID",
+      "status": "當前狀態",
+      "date": "建立時間",
+      "amount": "實付總金額",
+      "customer": "客戶姓名",
+      "email": "郵箱地址",
+      "product": "所購產品",
+      "license": "卡券授權金鑰",
+      "noLicense": "該訂單無對應授權金鑰",
+      "deliveryStatus": "貨品交付狀態",
+      "customerId": "客戶統一 ID"
+    }
+  },
+  "ProductDetail": {
+    "title": "產品深度看板",
+    "backToProducts": "返回產品目錄",
+    "metrics": {
+      "totalRevenue": "累計總流水額 (Revenue)",
+      "successfulPayments": "成功計費筆數",
+      "revenueLast30Days": "近 30 天營收額"
+    },
+    "transactions": {
+      "title": "底層財務流水 (Transactions)",
+      "amount": "流水金額",
+      "status": "帳款狀態",
+      "paymentId": "網關支付 ID",
+      "paymentMethod": "渠道工具方式",
+      "discount": "減免抵扣",
+      "date": "入帳時間 (UTC)",
+      "refund": "觸發退款",
+      "actions": "動作",
+      "noData": "該產品暫無財務底層流轉帳目"
+    },
+    "discounts": {
+      "title": "渠道營銷券效能",
+      "noData": "该產品尚未使用任何折扣碼",
+      "code": "營銷碼名稱",
+      "timesUsed": "轉化核銷次數",
+      "totalSavings": "累計為客戶減免額",
+      "searchPlaceholder": "檢索營銷碼..."
+    },
+    "actions": {
+      "editColumns": "自訂指標欄",
+      "toggleColumns": "隱藏/顯示選取欄",
+      "done": "完成配置"
+    }
+  }
+}

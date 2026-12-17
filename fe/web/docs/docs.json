@@ -1,0 +1,822 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "appearance": {
+    "default": "system"
+  },
+  "name": "Solifyn",
+  "openapi": "openapi.yaml",
+  "api": {
+    "baseUrl": [
+      "https://api.solifyn.com",
+      "https://sandbox-api.solifyn.com"
+    ],
+    "url": "full",
+    "playground": {
+      "proxy": false
+    },
+    "languages": [
+      "typescript",
+      "javascript",
+      "python",
+      "php",
+      "go",
+      "java",
+      "ruby",
+      "csharp",
+      "kotlin",
+      "curl"
+    ]
+  },
+  "description": "Payments & Billing with 6 lines of code. Secure & Global Business Infrastructure.",
+  "colors": {
+    "primary": "#000",
+    "light": "#fff",
+    "dark": "#000"
+  },
+  "background": {
+    "color": {
+      "dark": "#131316"
+    }
+  },
+  "favicon": {
+    "light": "./logo/light.svg",
+    "dark": "./logo/dark.svg"
+  },
+  "integrations": {
+    "ga4": {
+      "measurementId": "G-MBYW1QZFHE"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Bootup",
+            "pages": [
+              "introduction"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/products",
+              "features/add-ons",
+              {
+                "group": "Usage Based Billing",
+                "pages": [
+                  "features/usage-based-billing/introduction",
+                  "features/usage-based-billing/event-ingestion",
+                  "features/usage-based-billing/meters",
+                  "features/usage-based-billing/billing"
+                ]
+              },
+              {
+                "group": "Entitlements",
+                "pages": [
+                  "features/entitlements/file-downloads",
+                  "features/entitlements/license-keys",
+                  "features/entitlements/github-access",
+                  "features/entitlements/discord-access",
+                  "features/entitlements/framer-templates"
+                ]
+              },
+              {
+                "group": "Checkout",
+                "pages": [
+                  "features/checkout/embed",
+                  "features/checkout/links",
+                  "features/checkout/session"
+                ]
+              },
+              "features/seat-based-pricing",
+              "features/custom-fields",
+              "features/discounts",
+              "features/orders",
+              "features/refunds",
+              "features/analytics",
+              "features/customer-management",
+              "features/customer-portal",
+              {
+                "group": "Finance & Payouts",
+                "pages": [
+                  "features/finance/accounts",
+                  "features/finance/balance",
+                  "features/finance/payouts"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Integrate",
+            "pages": [
+              {
+                "group": "Sandbox",
+                "pages": [
+                  "integrate/sandbox"
+                ]
+              },
+              {
+                "group": "SDKs",
+                "pages": [
+                  "integrate/sdk/typescript",
+                  "integrate/sdk/python",
+                  "integrate/sdk/go",
+                  "integrate/sdk/php",
+                  "integrate/sdk/java",
+                  "integrate/sdk/ruby",
+                  "integrate/sdk/csharp",
+                  "integrate/sdk/kotlin"
+                ]
+              },
+              {
+                "group": "Webhooks",
+                "pages": [
+                  "integrate/webhooks/endpoints"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Merchant of Record",
+            "pages": [
+              "merchant-of-record/introduction",
+              "merchant-of-record/fees",
+              "merchant-of-record/supported-countries",
+              "merchant-of-record/acceptable-use",
+              "merchant-of-record/account-reviews"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "General",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          },
+          {
+            "group": "Core API",
+            "pages": [
+              {
+                "group": "Checkout",
+                "pages": [
+                  "api-reference/checkouts/create-session",
+                  "api-reference/checkouts/get-session",
+                  "api-reference/checkouts/supported-currencies"
+                ]
+              },
+              {
+                "group": "Checkout Links",
+                "pages": [
+                  "api-reference/checkout-links/create",
+                  "api-reference/checkout-links/get",
+                  "api-reference/checkout-links/list",
+                  "api-reference/checkout-links/update",
+                  "api-reference/checkout-links/delete"
+                ]
+              },
+              {
+                "group": "Customers",
+                "pages": [
+                  "api-reference/customers/list",
+                  "api-reference/customers/create",
+                  "api-reference/customers/get",
+                  "api-reference/customers/update",
+                  "api-reference/customers/generate-invite"
+                ]
+              },
+              {
+                "group": "Subscriptions",
+                "pages": [
+                  "api-reference/subscriptions/list",
+                  "api-reference/subscriptions/get",
+                  "api-reference/subscriptions/action"
+                ]
+              },
+              {
+                "group": "Payments",
+                "pages": [
+                  "api-reference/payments/get",
+                  "api-reference/payments/patch",
+                  "api-reference/payments/list"
+                ]
+              },
+              {
+                "group": "Discounts",
+                "pages": [
+                  "api-reference/discounts/get",
+                  "api-reference/discounts/list",
+                  "api-reference/discounts/create",
+                  "api-reference/discounts/update",
+                  "api-reference/discounts/delete",
+                  "api-reference/discounts/validate"
+                ]
+              },
+              {
+                "group": "Refunds",
+                "pages": [
+                  "api-reference/refunds/list",
+                  "api-reference/refunds/get"
+                ]
+              },
+              {
+                "group": "Products",
+                "pages": [
+                  "api-reference/products/get",
+                  "api-reference/products/list",
+                  "api-reference/products/create",
+                  "api-reference/products/update",
+                  "api-reference/products/archive",
+                  "api-reference/products/unarchive"
+                ]
+              },
+              {
+                "group": "Add-ons",
+                "pages": [
+                  "api-reference/addons/list",
+                  "api-reference/addons/create",
+                  "api-reference/addons/get",
+                  "api-reference/addons/update",
+                  "api-reference/addons/delete"
+                ]
+              },
+              {
+                "group": "Brands",
+                "pages": [
+                  "api-reference/brands/get",
+                  "api-reference/brands/list",
+                  "api-reference/brands/create",
+                  "api-reference/brands/update"
+                ]
+              },
+              {
+                "group": "Meters",
+                "pages": [
+                  "api-reference/meters/create",
+                  "api-reference/meters/get",
+                  "api-reference/meters/list",
+                  "api-reference/meters/update",
+                  "api-reference/meters/get-quantities",
+                  "api-reference/meters/get-events"
+                ]
+              },
+              {
+                "group": "License Keys",
+                "pages": [
+                  "api-reference/license-keys/list",
+                  "api-reference/license-keys/get",
+                  "api-reference/license-keys/create",
+                  "api-reference/license-keys/update-key",
+                  "api-reference/license-keys/update",
+                  "api-reference/license-keys/instances",
+                  "api-reference/license-keys/get-instance",
+                  "api-reference/license-keys/update-instance",
+                  "api-reference/license-keys/delete-instance",
+                  "api-reference/license-keys/validate",
+                  "api-reference/license-keys/activate",
+                  "api-reference/license-keys/deactivate",
+                  "api-reference/license-keys/get-activation"
+                ]
+              },
+              {
+                "group": "Collections",
+                "pages": [
+                  "api-reference/collections/list",
+                  "api-reference/collections/list-archived",
+                  "api-reference/collections/get",
+                  "api-reference/collections/create",
+                  "api-reference/collections/update",
+                  "api-reference/collections/archive",
+                  "api-reference/collections/unarchive",
+                  "api-reference/collections/add-products",
+                  "api-reference/collections/update-product",
+                  "api-reference/collections/delete-product"
+                ]
+              },
+              {
+                "group": "Entitlement Grants",
+                "pages": [
+                  "api-reference/entitlement-grants/list",
+                  "api-reference/entitlement-grants/get",
+                  "api-reference/entitlement-grants/retry",
+                  "api-reference/entitlement-grants/revoke"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              {
+                "group": "Webhook Events",
+                "pages": [
+                  "api-reference/webhooks/verifying-payloads",
+                  "api-reference/webhooks/payment.created",
+                  "api-reference/webhooks/payment.succeeded",
+                  "api-reference/webhooks/payment.failed",
+                  "api-reference/webhooks/refund.succeeded",
+                  "api-reference/webhooks/refund.failed",
+                  "api-reference/webhooks/dispute.created",
+                  "api-reference/webhooks/dispute.won",
+                  "api-reference/webhooks/dispute.lost",
+                  "api-reference/webhooks/subscription.created",
+                  "api-reference/webhooks/subscription.updated",
+                  "api-reference/webhooks/subscription.deactivated",
+                  "api-reference/webhooks/license.created",
+                  "api-reference/webhooks/license.revoked",
+                  "api-reference/webhooks/entitlement_grant.created",
+                  "api-reference/webhooks/entitlement_grant.delivered",
+                  "api-reference/webhooks/entitlement_grant.failed",
+                  "api-reference/webhooks/entitlement_grant.revoked"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              {
+                "group": "Webhooks API",
+                "pages": [
+                  "api-reference/operational-webhooks/create",
+                  "api-reference/operational-webhooks/get",
+                  "api-reference/operational-webhooks/list",
+                  "api-reference/operational-webhooks/update",
+                  "api-reference/operational-webhooks/delete",
+                  "api-reference/operational-webhooks/get-headers",
+                  "api-reference/operational-webhooks/update-headers",
+                  "api-reference/operational-webhooks/get-secret",
+                  "api-reference/operational-webhooks/rotate-secret"
+                ]
+              },
+              {
+                "group": "GitHub Integration",
+                "pages": [
+                  "api-reference/github/install",
+                  "api-reference/github/repos"
+                ]
+              },
+              {
+                "group": "Discord Integration",
+                "pages": [
+                  "api-reference/discord/install",
+                  "api-reference/discord/roles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/introduction",
+              "guides/create-checkout-session",
+              "guides/create-multiple-organizations"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "pages": [
+          "changelog/recent",
+          "changelog/api"
+        ]
+      },
+      {
+        "tab": "Support",
+        "pages": [
+          "support"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "./logo/light.svg",
+    "dark": "./logo/dark.svg",
+    "href": "https://solifyn.com"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "llms-full.txt",
+        "href": "/llms-full.txt"
+      },
+      {
+        "label": "Contact support",
+        "href": "/support"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://app.solifyn.com"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/solifyn",
+      "github": "https://github.com/solifyn"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/api",
+      "destination": "/api-reference"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api-reference"
+    },
+    {
+      "source": "/docs/api",
+      "destination": "/api-reference"
+    },
+    {
+      "source": "/docs/api/:path*",
+      "destination": "/api-reference"
+    },
+    {
+      "source": "/developers/sandbox",
+      "destination": "/integrate/sandbox"
+    },
+    {
+      "source": "/developers/:path*",
+      "destination": "/integrate/authentication"
+    },
+    {
+      "source": "/docs/developers/sandbox",
+      "destination": "/integrate/sandbox"
+    },
+    {
+      "source": "/docs/developers/:path*",
+      "destination": "/integrate/authentication"
+    },
+    {
+      "source": "/docs/support",
+      "destination": "/suppport"
+    },
+    {
+      "source": "/documentation/welcome-to-polar",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/documentation/tools/polar-migrate",
+      "destination": "/migrate"
+    },
+    {
+      "source": "/documentation/tools/polar-init",
+      "destination": "/introduction#quickstart-from-cli"
+    },
+    {
+      "source": "/documentation/basics/getting-started",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/documentation/basics/create-product",
+      "destination": "/features/products"
+    },
+    {
+      "source": "/documentation/basics/create-checkout-link",
+      "destination": "/features/checkout/links"
+    },
+    {
+      "source": "/documentation/basics/withdraw-money",
+      "destination": "/features/finance/payouts"
+    },
+    {
+      "source": "/documentation/features/products",
+      "destination": "/features/products"
+    },
+    {
+      "source": "/documentation/support",
+      "destination": "/support"
+    },
+    {
+      "source": "/documentation/features/benefits",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/documentation/features/benefits/license-keys",
+      "destination": "/features/entitlements/license-keys"
+    },
+    {
+      "source": "/documentation/features/benefits/discord-server-roles",
+      "destination": "/features/entitlements/discord-access"
+    },
+    {
+      "source": "/documentation/features/benefits/github-repository-access",
+      "destination": "/features/entitlements/github-access"
+    },
+    {
+      "source": "/documentation/features/benefits/file-downloads",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/documentation/features/benefits/custom-benefit",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/documentation/features/checkouts/checkout-links",
+      "destination": "/features/checkout/links"
+    },
+    {
+      "source": "/documentation/tools/checkout-link",
+      "destination": "/features/checkout/links#checkout-links-cli"
+    },
+    {
+      "source": "/documentation/features/checkouts/checkout-embed",
+      "destination": "/features/checkout/embed"
+    },
+    {
+      "source": "/documentation/features/checkouts/checkout-sessions",
+      "destination": "/features/checkout/session"
+    },
+    {
+      "source": "/documentation/features/products/discounts",
+      "destination": "/features/discounts"
+    },
+    {
+      "source": "/documentation/features/orders-subscriptions",
+      "destination": "/features/orders"
+    },
+    {
+      "source": "/documentation/features/refunds",
+      "destination": "/features/refunds"
+    },
+    {
+      "source": "/documentation/features/analytics",
+      "destination": "/features/analytics"
+    },
+    {
+      "source": "/documentation/features/customer-management",
+      "destination": "/features/customer-management"
+    },
+    {
+      "source": "/documentation/features/customer-portal",
+      "destination": "/features/customer-portal"
+    },
+    {
+      "source": "/documentation/features/finance/accounts",
+      "destination": "/features/finance/accounts"
+    },
+    {
+      "source": "/documentation/features/finance/balance",
+      "destination": "/features/finance/balance"
+    },
+    {
+      "source": "/documentation/features/finance/payouts",
+      "destination": "/features/finance/payouts"
+    },
+    {
+      "source": "/documentation/integrations/polar-for-raycast",
+      "destination": "/features/integrations/raycast"
+    },
+    {
+      "source": "/documentation/integrations/polar-for-framer",
+      "destination": "/features/integrations/framer"
+    },
+    {
+      "source": "/documentation/integrations/polar-for-zapier",
+      "destination": "/features/integrations/zapier"
+    },
+    {
+      "source": "/documentation/features/products/purchasing-power-parity",
+      "destination": "/features/integrations/paritydeals"
+    },
+    {
+      "source": "/documentation/integration-guides/webhooks",
+      "destination": "/integrate/webhooks/intro"
+    },
+    {
+      "source": "/documentation/features/sandbox",
+      "destination": "/integrate/sandbox"
+    },
+    {
+      "source": "/documentation/integration-guides/authenticating-with-polar",
+      "destination": "/integrate/authentication"
+    },
+    {
+      "source": "/documentation/integration-guides/nextjs",
+      "destination": "/guides/nextjs"
+    },
+    {
+      "source": "/documentation/integration-guides/laravel",
+      "destination": "/guides/laravel"
+    },
+    {
+      "source": "/documentation/sdks/typescript-sdk",
+      "destination": "/integrate/sdk/typescript"
+    },
+    {
+      "source": "/documentation/sdks/python-sdk",
+      "destination": "/integrate/sdk/python"
+    },
+    {
+      "source": "/documentation/sdks/php-sdk",
+      "destination": "/integrate/sdk/php"
+    },
+    {
+      "source": "/documentation/sdks/go-sdk",
+      "destination": "/integrate/sdk/go"
+    },
+    {
+      "source": "/documentation/adapters/polar-shnextjs",
+      "destination": "/integrate/sdk/adapters/nextjs"
+    },
+    {
+      "source": "/documentation/adapters/polar-shastro",
+      "destination": "/integrate/sdk/adapters/astro"
+    },
+    {
+      "source": "/documentation/adapters/polar-shremix",
+      "destination": "/integrate/sdk/adapters/remix"
+    },
+    {
+      "source": "/documentation/adapters/polar-shsveltekit",
+      "destination": "/integrate/sdk/adapters/sveltekit"
+    },
+    {
+      "source": "/documentation/adapters/polar-shdeno",
+      "destination": "/integrate/sdk/adapters/deno"
+    },
+    {
+      "source": "/documentation/adapters/polar-shelysia",
+      "destination": "/integrate/sdk/adapters/elysia"
+    },
+    {
+      "source": "/documentation/adapters/polar-shexpress",
+      "destination": "/integrate/sdk/adapters/express"
+    },
+    {
+      "source": "/documentation/adapters/polar-shfastify",
+      "destination": "/integrate/sdk/adapters/fastify"
+    },
+    {
+      "source": "/documentation/adapters/polar-shhono",
+      "destination": "/integrate/sdk/adapters/hono"
+    },
+    {
+      "source": "/documentation/polar-as-merchant-of-record/tax",
+      "destination": "/merchant-of-record/introduction"
+    },
+    {
+      "source": "/documentation/polar-as-merchant-of-record/fees",
+      "destination": "/merchant-of-record/fees"
+    },
+    {
+      "source": "/documentation/polar-as-merchant-of-record/supported-countries",
+      "destination": "/merchant-of-record/supported-countries"
+    },
+    {
+      "source": "/documentation/polar-as-merchant-of-record/acceptable-products-use",
+      "destination": "/merchant-of-record/acceptable-use"
+    },
+    {
+      "source": "/documentation/polar-as-merchant-of-record/account-reviews",
+      "destination": "/merchant-of-record/account-reviews"
+    },
+    {
+      "source": "/developers/webhooks",
+      "destination": "/integrate/webhooks/endpoints"
+    },
+    {
+      "source": "/docs/developers/webhooks",
+      "destination": "/integrate/webhooks/endpoints"
+    },
+    {
+      "source": "/finance/accounts",
+      "destination": "/features/finance/accounts"
+    },
+    {
+      "source": "/docs/finance/accounts",
+      "destination": "/features/finance/accounts"
+    },
+    {
+      "source": "/finance/balance",
+      "destination": "/features/finance/balance"
+    },
+    {
+      "source": "/docs/finance/balance",
+      "destination": "/features/finance/balance"
+    },
+    {
+      "source": "/merchant-of-record/tax",
+      "destination": "/merchant-of-record/introduction"
+    },
+    {
+      "source": "/docs/merchant-of-record/tax",
+      "destination": "/merchant-of-record/introduction"
+    },
+    {
+      "source": "/fees",
+      "destination": "/merchant-of-record/fees"
+    },
+    {
+      "source": "/docs/fees",
+      "destination": "/merchant-of-record/fees"
+    },
+    {
+      "source": "/developers/sdk",
+      "destination": "/integrate/sdk/typescript"
+    },
+    {
+      "source": "/docs/developers/sdk",
+      "destination": "/integrate/sdk/typescript"
+    },
+    {
+      "source": "/products",
+      "destination": "/features/products"
+    },
+    {
+      "source": "/docs/products",
+      "destination": "/features/products"
+    },
+    {
+      "source": "/subscriptions",
+      "destination": "/features/orders"
+    },
+    {
+      "source": "/docs/subscriptions",
+      "destination": "/features/orders"
+    },
+    {
+      "source": "/onboarding",
+      "destination": "/introduction#quickstart"
+    },
+    {
+      "source": "/docs/onboarding",
+      "destination": "/introduction#quickstart"
+    },
+    {
+      "source": "/benefits",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/benefits/discord",
+      "destination": "/features/entitlements/discord-access"
+    },
+    {
+      "source": "/benefits/license-keys",
+      "destination": "/features/entitlements/license-keys"
+    },
+    {
+      "source": "/benefits/github-repositories",
+      "destination": "/features/entitlements/github-access"
+    },
+    {
+      "source": "/benefits/file-downloads",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/benefits/custom",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/docs/benefits",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/docs/benefits/discord",
+      "destination": "/features/entitlements/discord-access"
+    },
+    {
+      "source": "/docs/benefits/license-keys",
+      "destination": "/features/entitlements/license-keys"
+    },
+    {
+      "source": "/docs/benefits/github-repositories",
+      "destination": "/features/entitlements/github-access"
+    },
+    {
+      "source": "/docs/benefits/file-downloads",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/docs/benefits/custom",
+      "destination": "/features/entitlements/file-downloads"
+    },
+    {
+      "source": "/docs/features/customers",
+      "destination": "/features/customer-management"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+title: "Customer Portal"
+sidebarTitle: "Customer Portal"
+description: "Enable customers to securely view and manage orders and subscriptions"
+---
+
+The Customer Portal is a secure, self-service dashboard where your customers can view their payment history, download receipts, manage active subscriptions, and see refund statuses.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/customer-portal/overview.light.png"
+  alt="Customer Portal Overview"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/customer-portal/overview.dark.png"
+  alt="Customer Portal Overview in Dark Mode"
+/>
+
+---
+
+## How it works
+
+Solifyn uses a secure, passwordless **Self-Service Shared Portal** architecture:
+
+1. **Access Link**: Instead of requiring customers to register passwords, they access their portal via a unique, tokenized URL:
+   `https://app.solifyn.com/shared/{token}`
+2. **Dashboard Generation**: As a merchant, you can generate this link directly from the customer details card in your dashboard.
+3. **Self-Service Actions**: Once the customer opens their portal link, they can:
+   * View transaction history.
+   * Manage active subscriptions (cancel, renew, or adjust seat counts).
+   * Review refund timelines.
+   * Download PDF invoice receipts.
+
+---
+
+## Generating Portal Links programmatically (API)
+
+For a seamless user experience, you can generate these shared portal URLs from your primary backend application and redirect customers directly to their self-service portal.
+
+### Endpoint
+`POST /customers/:id/share`
+
+### API Request Example
+
+```bash
+curl -X POST https://api.solifyn.com/customers/cus_8n7m6l5k4j3h2g1f0e9d8c/share \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "x-business-id: biz_..."
+```
+
+### API Response
+
+```json
+{
+  "token": "tok_9A8b7C6d5E4f...",
+  "url": "https://app.solifyn.com/shared/tok_9A8b7C6d5E4f..."
+}
+```
+
+Simply redirect the customer to the returned `url` to grant them immediate, secure access to their billing portal.

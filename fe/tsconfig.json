@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@fyntech/dashboard/*": ["dashboard/src/*"],
+      "@fyntech/subdomain/*": ["sub-domain/src/*"]
+    }
+  },
+  "exclude": ["node_modules"]
+}

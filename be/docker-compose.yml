@@ -1,0 +1,74 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: solifyn-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-solifyn_secure_pass}
+      POSTGRES_DB: ${DB_NAME:-solifyn}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Tăng max_connections để hỗ trợ nhiều instances
+    command: postgres -c max_connections=200 -c shared_buffers=256MB
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: solifyn-redis
+    restart: always
+    ports:
+      - "6380:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    environment:
+      # connection_limit=7 mỗi instance × 4 instances = 28 connections (an toàn với max_connections=200)
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-solifyn_secure_pass}@db:5432/${DB_NAME:-solifyn}?schema=public&connection_limit=7&pool_timeout=20
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_URL: redis://redis:6379
+      NODE_ENV: production
+
+  nginx:
+    image: nginx:alpine
+    container_name: solifyn-nginx
+    restart: always
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  redisdata:

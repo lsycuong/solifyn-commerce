@@ -1,0 +1,25 @@
+{
+  "name": "solifyn-frontend-mono",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:d": "pnpm --filter dashboard dev",
+    "dev:s": "pnpm --filter sub-domain dev",
+    "dev:m": "pnpm --filter solifyn-marketing dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.8.0",
+    "next-themes": "^0.4.6",
+    "postcss": "^8.5.10",
+    "react-doctor": "^0.2.11",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.0.0"
+  }
+}

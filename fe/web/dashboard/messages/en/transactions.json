@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "Payments",
+    "subtitle": "Track and manage revenue from your transactions.",
+    "stats": {
+      "volume": "Total Volume",
+      "successRate": "Success Rate",
+      "avgAmount": "Avg Amount"
+    },
+    "table": {
+      "id": "Payment ID",
+      "customer": "Customer",
+      "amount": "Amount",
+      "status": "Status",
+      "date": "Created Date",
+      "method": "Method",
+      "refund": "Refund",
+      "pricingType": "Pricing Type"
+    },
+    "filters": {
+      "search": "Search by ID or Email...",
+      "status": "Status",
+      "allStatuses": "All Statuses",
+      "dateRange": "Date Range",
+      "filterBy": "Filter by :",
+      "loading": "Loading transactions...",
+      "noData": "No transactions found for this customer"
+    },
+    "loading": "Loading Transactions...",
+    "empty": "No transactions found",
+    "status": {
+      "succeeded": "Successful",
+      "failed": "Failed",
+      "pending": "Pending",
+      "created": "Created",
+      "processing": "In Progress",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "requires_payment_method": "Requires Payment Method",
+      "requires_customer_action": "Requires Customer Action",
+      "requires_merchant_action": "Requires Merchant Action",
+      "requires_confirmation": "Requires Confirmation",
+      "requires_capture": "Requires Capture",
+      "partially_refunded": "Partially Refunded",
+      "unknown": "Unknown"
+    },
+    "details": {
+      "title": "Payment Details",
+      "customerInfo": "Customer Information",
+      "paymentInfo": "Payment Information",
+      "metadata": "Metadata",
+      "noMetadata": "No additional metadata provided",
+      "downloadInvoice": "Download Invoice",
+      "payments": "Payment History",
+      "refunds": "Refunds"
+    },
+    "refund": {
+      "modalTitle": "Refund Transaction",
+      "issueRefund": "Issue Refund",
+      "issueRefundSubtitle": "Specify the amount to refund. Default is the full total.",
+      "chooseType": "Choose refund type",
+      "fullRefund": "Full Refund",
+      "fullRefundDesc": "Refund the entire amount to the customer.",
+      "partialRefund": "Partial Refund",
+      "partialRefundDesc": "Select specific products and amounts to refund.",
+      "refundAmount": "Refund Amount",
+      "originalTotal": "Original Total",
+      "reasonLabel": "Refund Reason (Optional)",
+      "reasonPlaceholder": "E.g. Customer changed their mind",
+      "confirmBtn": "Confirm Refund",
+      "itemsTitle": "Select items to refund",
+      "amountToRefund": "Amount to refund",
+      "max": "Max",
+      "successMessage": "Refund processed successfully",
+      "errorLoadingItems": "Error loading transaction items",
+      "invalidAmountError": "Please enter a valid refund amount.",
+      "processingError": "Failed to process refund. Please try again.",
+      "back": "Back"
+    },
+    "actions": {
+      "editColumns": "Edit Columns",
+      "toggleColumns": "Toggle Columns",
+      "initiateRefund": "Initiate Refund",
+      "clear": "Clear",
+      "filter": "Filter",
+      "filters": "Filters",
+      "close": "Close",
+      "cancel": "Cancel",
+      "selectDateRange": "Select Date Range",
+      "buildReport": "Build Report",
+      "downloadInvoice": "Invoice"
+    },
+    "breakdown": {
+      "title": "Payment breakdown",
+      "payment": "Payment",
+      "refund": "Refund",
+      "tax": "Tax",
+      "taxReversal": "Tax Reversal",
+      "fees": "Fees",
+      "paymentFees": "Payment Fees",
+      "refundFees": "Refund Fees",
+      "netAmount": "Net amount",
+      "serviceFees": "Service fees",
+      "paymentProcessing": "Payment processing fee",
+      "applicationFee": "Application fee",
+      "processingPlatform": "Processing & platform fees",
+      "crossBorder": "Cross-border transaction fee",
+      "orchestration": "Orchestration fee",
+      "billing": "Billing fee",
+      "fixedCard": "Fixed card processing fee",
+      "radarFee": "Radar fee",
+      "fraudScreening": "Fraud screening fee"
+    },
+    "sidebar": {
+      "transactionDetails": "Transaction details",
+      "cardInformation": "Card Information",
+      "customerDetails": "Customer details",
+      "products": "Products",
+      "businessDetails": "Business Details",
+      "paymentId": "Payment ID",
+      "paymentDate": "Payment date",
+      "paymentMethod": "Payment method",
+      "paymentType": "Payment type",
+      "settlementAmount": "Settlement amount",
+      "settlementTax": "Settlement tax",
+      "paymentMethodType": "Payment Method Type",
+      "cardLastFour": "Card Last Four",
+      "cardNetwork": "Card Network",
+      "cardType": "Card Type",
+      "customerId": "Customer ID",
+      "membershipId": "Membership ID",
+      "customerName": "Customer name",
+      "customerEmail": "Customer email",
+      "billingInfo": "Billing info",
+      "businessId": "Business ID",
+      "businessName": "Business Name",
+      "product": "Product",
+      "qty": "Qty",
+      "price": "Price",
+      "oneTime": "One time",
+      "subscription": "Subscription",
+      "usage": "Usage"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "Rows per page",
+      "viewing": "Viewing"
+    },
+    "reports": {
+      "title": "Create a Payment Report",
+      "subtitle": "Customize the data you want to include in your report below.",
+      "presets": {
+        "last30Days": "Last 30 days",
+        "monthToDate": "Month to date",
+        "weekToDate": "Week to date",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "yearToDate": "Year to date",
+        "lastYear": "Last year"
+      },
+      "download": "Download Report",
+      "presetsTitle": "Presets",
+      "actions": {
+        "clear": "Clear",
+        "applyRange": "Apply Range",
+        "generateReport": "Generate Report",
+        "cancel": "Cancel"
+      },
+      "days": {
+        "su": "Su",
+        "mo": "Mo",
+        "tu": "Tu",
+        "we": "We",
+        "th": "Th",
+        "fr": "Fr",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Payment Method:",
+        "status": "Status:",
+        "country": "Filter by Country:",
+        "dateRange": "Select Date Range:",
+        "period": "Reporting Period",
+        "periodDesc": "Select the date range for your generated report.",
+        "refinement": "Data Refinement",
+        "refinementDesc": "Apply granular filters to narrow down your report data."
+      },
+      "methods": {
+        "all": "All",
+        "card": "Card",
+        "wallets": "Wallets",
+        "bnpl": "BNPL",
+        "other": "Other"
+      }
+    },
+    "Entitlements": {
+      "title": "Entitlements",
+      "digitalDelivery": "Digital Delivery",
+      "licenseKey": "License Key",
+      "availableDownload": "Available for download",
+      "readyActivation": "Ready for activation",
+      "filesCount": "{count} {count, plural, one {file} other {files}}",
+      "view": "View",
+      "modal": {
+        "filesTitle": "Digital Assets",
+        "licenseTitle": "License Details",
+        "downloadAsset": "Download Asset",
+        "activeKey": "Active Key",
+        "copyToClipboard": "Copy to Clipboard",
+        "securelyStored": "This license key has been securely stored. You can share this key with the customer if they haven't received it.",
+        "copied": "Copied!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "Refunds",
+    "subtitle": "Track and manage customer refunds",
+    "stats": {
+      "totalRefunded": "Total Refunded (Month)",
+      "successRate": "Success Rate",
+      "pendingReviews": "Pending Reviews",
+      "needsAction": "Needs Action",
+      "allClear": "All Clear"
+    },
+    "table": {
+      "refundId": "Refund ID",
+      "paymentId": "Payment ID",
+      "amount": "Amount",
+      "status": "Status",
+      "date": "Date"
+    },
+    "filters": {
+      "search": "Search by ID...",
+      "status": "Status",
+      "allStatuses": "All Statuses",
+      "dateRange": "Date Range",
+      "filterBy": "Filter by",
+      "apply": "Apply",
+      "clear": "Clear",
+      "loading": "Loading Refunds...",
+      "empty": "No refunds found for this customer",
+      "succeeded": "Succeeded",
+      "pending": "Pending",
+      "failed": "Failed",
+      "review": "In Review"
+    },
+    "actions": {
+      "buildReport": "Build Report",
+      "downloadReceipt": "Download Receipt (PDF)",
+      "officialReceipt": "Official Receipt",
+      "editColumns": "Edit Columns",
+      "toggleColumns": "Toggle Columns"
+    },
+    "syncing": "Syncing data...",
+    "noRefunds": "No refunds found",
+    "details": {
+      "title": "Refund Details",
+      "amount": "Amount",
+      "paymentId": "Payment ID",
+      "createdAt": "Created At",
+      "reason": "Reason / Note",
+      "partial": "Partial",
+      "full": "Full",
+      "refundType": "Refund Type",
+      "identity": "Transaction Identity",
+      "timeline": "Execution Timeline",
+      "initiated": "Refund Initiated",
+      "processed": "Refund Processed",
+      "completed": "Refund Completed",
+      "finalized": "Refund Finalized"
+    },
+    "reports": {
+      "title": "Refunds Report",
+      "subtitle": "Build a customized report for your refunds data.",
+      "presets": {
+        "last30Days": "Last 30 days",
+        "monthToDate": "Month to date",
+        "weekToDate": "Week to date",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "yearToDate": "Year to date",
+        "lastYear": "Last year"
+      },
+      "download": "Download Report",
+      "presetsTitle": "Presets",
+      "actions": {
+        "clear": "Clear",
+        "applyRange": "Apply Range",
+        "generateReport": "Generate Report",
+        "cancel": "Cancel"
+      },
+      "days": {
+        "su": "Su",
+        "mo": "Mo",
+        "tu": "Tu",
+        "we": "We",
+        "th": "Th",
+        "fr": "Fr",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Payment Method:",
+        "status": "Status:",
+        "country": "Filter by Country:",
+        "dateRange": "Select Date Range:",
+        "period": "Reporting Period",
+        "periodDesc": "Select the date range for your generated report.",
+        "refinement": "Data Refinement",
+        "refinementDesc": "Apply granular filters to narrow down your report data."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "Disputes",
+    "subtitle": "Track and manage transactions currently under dispute or claim.",
+    "syncing": "Syncing data...",
+    "empty": "No disputes or alerts found",
+    "stats": {
+      "totalDisputed": "Total Disputed",
+      "resolutionRate": "Resolution Rate",
+      "activeDisputes": "Active Disputes",
+      "totalAlerted": "Total Alerted",
+      "totalAlerts": "Total Alerts",
+      "needsMonitoring": "Needs Monitoring",
+      "allResolved": "All Resolved",
+      "earlyWarnings": "Early Warnings",
+      "noAlerts": "No Alerts"
+    },
+    "tabs": {
+      "disputes": "Disputes",
+      "alerts": "Alerts"
+    },
+    "messages": {
+      "draftSaved": "Draft saved successfully!",
+      "evidenceSubmitted": "Evidence submitted successfully!"
+    },
+    "table": {
+      "disputeId": "Dispute ID",
+      "alertId": "Alert ID",
+      "paymentId": "Payment ID",
+      "amount": "Amount",
+      "status": "Status",
+      "stage": "Stage",
+      "type": "Type",
+      "needsResponseBy": "Response Deadline",
+      "date": "Date"
+    },
+    "details": {
+      "title": "Dispute Details",
+      "context": "Dispute Context",
+      "originalPayment": "Original Payment",
+      "createdDate": "Created Date",
+      "responseDeadline": "Response Deadline",
+      "resolutionEvidence": "Resolution Evidence",
+      "claimReason": "Claim Reason",
+      "updateEvidence": "Update Evidence",
+      "closeDetails": "Close Details"
+    },
+    "filters": {
+      "search": "Search by Dispute or Payment ID...",
+      "status": "Filter Status",
+      "stage": "Filter Stage",
+      "all": "All"
+    },
+    "status": {
+      "dispute_opened": "Opened",
+      "dispute_expired": "Expired",
+      "dispute_accepted": "Accepted",
+      "dispute_cancelled": "Cancelled",
+      "dispute_challenged": "Challenged",
+      "dispute_won": "Won",
+      "dispute_lost": "Lost",
+      "needs_response": "Needs Response",
+      "under_review": "Under Review",
+      "won": "Won",
+      "lost": "Lost",
+      "closed": "Closed",
+      "warning_needs_response": "Warning: Needs Response",
+      "warning_under_review": "Warning: Under Review",
+      "warning_closed": "Warning: Closed",
+      "unknown": "Unknown"
+    },
+    "stage": {
+      "pre_dispute": "Pre-Dispute",
+      "dispute": "Dispute",
+      "pre_arbitration": "Pre-Arbitration"
+    },
+    "actions": {
+      "editColumns": "Edit Columns",
+      "toggleColumns": "Toggle Columns",
+      "buildReport": "Build Report"
+    },
+    "reports": {
+      "title": "Create a Dispute Report",
+      "subtitle": "Customize the data you want to include in your report below.",
+      "presets": {
+        "last30Days": "Last 30 days",
+        "monthToDate": "Month to date",
+        "weekToDate": "Week to date",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "yearToDate": "Year to date",
+        "lastYear": "Last year"
+      },
+      "download": "Download Report",
+      "presetsTitle": "Presets",
+      "actions": {
+        "clear": "Clear",
+        "applyRange": "Apply Range",
+        "generateReport": "Generate Report",
+        "cancel": "Cancel"
+      },
+      "days": {
+        "su": "Su",
+        "mo": "Mo",
+        "tu": "Tu",
+        "we": "We",
+        "th": "Th",
+        "fr": "Fr",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Payment Method:",
+        "status": "Status:",
+        "country": "Filter by Country:",
+        "dateRange": "Select Date Range:",
+        "period": "Reporting Period",
+        "periodDesc": "Select the date range for your generated report.",
+        "refinement": "Data Refinement",
+        "refinementDesc": "Apply granular filters to narrow down your report data."
+      },
+      "methods": {
+        "all": "All"
+      }
+    },
+    "evidenceModal": {
+      "title": "Submit Dispute Evidence",
+      "description": "Provide detailed information to challenge this dispute.",
+      "customerDetails": "Customer Details",
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "billingAddress": "Billing Address",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "customer@example.com",
+      "billingPlaceholder": "123 Main St, New York, NY 10001",
+      "serviceInformation": "Service Information",
+      "productDescription": "Product Description",
+      "serviceDeliveryDate": "Service Delivery Date",
+      "productDescriptionPlaceholder": "Monthly subscription to premium analytics...",
+      "evidencePolicies": "Evidence & Policies",
+      "accessActivityLog": "Access Activity Log (IP/Timestamp)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "Customer Communication (JPEG/PDF)",
+      "refundPolicyDisclosure": "Refund Policy Disclosure",
+      "refundPolicyPlaceholder": "Refunds available within 14 days...",
+      "refundPolicyDocument": "Refund Policy Document",
+      "cancellationPolicyDisclosure": "Cancellation Policy Disclosure",
+      "cancellationPolicyPlaceholder": "All sales are final...",
+      "cancellationPolicyDocument": "Cancellation Policy Document",
+      "additionalContext": "Additional Context",
+      "notesPlaceholder": "Any additional notes to help win the dispute...",
+      "otherEvidence": "Other Evidence (Receipts, Invoices, etc.)",
+      "accuracyWarning": "Make sure all data is accurate before final submission.",
+      "saveDraft": "Save Draft",
+      "saving": "Saving...",
+      "submitProcessor": "Submit to Processor",
+      "submitting": "Submitting...",
+      "required": "Required",
+      "failedToUpdate": "Failed to update evidence",
+      "failedToSubmit": "Failed to submit evidence",
+      "confirmSubmitTitle": "Submit Evidence?",
+      "confirmSubmit": "Are you sure? Once submitted, you cannot make further edits."
+    }
+  },
+  "RefundRequests": {
+    "title": "Refund Requests",
+    "subtitle": "Review and action customer refund claims for your business transactions.",
+    "searchPlaceholder": "Search by Request ID, Payment, Email...",
+    "table": {
+      "requestId": "Request ID",
+      "paymentId": "Payment ID",
+      "customer": "Customer",
+      "amount": "Amount",
+      "reason": "Reason",
+      "status": "Status",
+      "submittedDate": "Submitted Date",
+      "noResults": "No refund requests found"
+    },
+    "filter": {
+      "title": "Filter Status",
+      "all": "All Requests",
+      "pending": "Pending Review",
+      "moreInfoNeeded": "More Info Needed",
+      "underReview": "Under Review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "closed": "Closed",
+      "clear": "Clear",
+      "apply": "Apply"
+    },
+    "status": {
+      "PENDING": "Pending Review",
+      "MORE_INFO_NEEDED": "More Info Needed",
+      "UNDER_REVIEW": "Under Review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CLOSED": "Closed"
+    },
+    "details": {
+      "title": "Refund Request Details",
+      "claimedAmount": "Claimed amount",
+      "customerContext": "Customer Context",
+      "name": "Name",
+      "email": "Email",
+      "paymentId": "Payment ID",
+      "claimDetails": "Refund Claim Details",
+      "reasonCategory": "Reason category",
+      "fullStory": "Full story explanation",
+      "claimDate": "Claim date",
+      "uploadedEvidence": "Uploaded Evidence",
+      "noEvidence": "No evidence files provided.",
+      "thread": "Resolution Discussion Thread",
+      "noMessages": "No messages in this case thread yet. Write a response below to begin.",
+      "you": "You",
+      "customer": "Customer",
+      "replyLabel": "Reply with details or evidence",
+      "replyPlaceholder": "Send a response or upload files to support your merchant dispute claim...",
+      "uploadEvidence": "Upload Dispute Proof",
+      "sendResponse": "Send Response",
+      "templates": "Templates:",
+      "deliveryProof": "Delivery Proof",
+      "requestDetail": "Request Detail",
+      "deliveryProofText": "We have verified your purchase and logs. Our records show the digital content was successfully accessed and downloaded on [date]. As per our non-refundable purchase agreement, we cannot authorize this refund.",
+      "requestDetailText": "Could you please provide further details or screenshots regarding why you found the product unacceptable? This will help us evaluate your refund request."
+    },
+    "actions": {
+      "rejectClaim": "Reject Claim",
+      "approveRefund": "Approve Refund",
+      "requestInfo": "Request Info",
+      "underReview": "Under Review",
+      "closeCase": "Close Case",
+      "updateSuccess": "Refund request status updated to {status}!",
+      "updateFailed": "Failed to update refund request status.",
+      "loadFailed": "Failed to load resolution thread.",
+      "sendSuccess": "Response sent successfully!",
+      "sendFailed": "Failed to send message.",
+      "uploadWait": "Please wait for files to finish uploading."
+    }
+  },
+  "Balances": {
+    "title": "Balance Ledger",
+    "subtitle": "View your balance ledger entries and financial activity.",
+    "loading": "Syncing Ledger...",
+    "empty": "No ledger entries found",
+    "actions": {
+      "editColumns": "Edit Columns",
+      "toggleColumns": "Toggle Columns"
+    },
+    "stats": {
+      "totalCredits": "Total Credits",
+      "totalDebits": "Total Debits",
+      "totalBalance": "Total Balance",
+      "netBalance": "Net Balance"
+    },
+    "table": {
+      "id": "Entry ID",
+      "referenceId": "Reference ID",
+      "eventType": "Event Type",
+      "amount": "Amount",
+      "currency": "Currency",
+      "type": "Type",
+      "date": "Date",
+      "credit": "Credit",
+      "debit": "Debit"
+    },
+    "details": {
+      "title": "Ledger Entry Details",
+      "currency": "Currency",
+      "createdAt": "Created At",
+      "beforeBalance": "Before Balance",
+      "afterBalance": "After Balance",
+      "usdEquivalent": "USD Equivalent",
+      "referenceId": "Reference Object ID",
+      "description": "Description"
+    },
+    "filters": {
+      "search": "Search by ID, Reference, or Event Type...",
+      "eventType": "Event Type",
+      "currency": "Currency",
+      "all": "All"
+    },
+    "reports": {
+      "title": "Balance Ledger Report",
+      "subtitle": "Build a customized report from your balance ledger data.",
+      "download": "Download Report"
+    },
+    "breakdown": {
+      "view": "View Breakdown",
+      "hide": "Hide Breakdown",
+      "currency": "Currency",
+      "value": "Value",
+      "empty": "No currency data available"
+    }
+  },
+  "Payouts": {
+    "title": "Payouts & Transfers",
+    "description": "Manage your earnings, connect bank accounts, and track withdrawal history.",
+    "liveModeOnlyHeader": "Payouts functionality is only available in Live Mode",
+    "recentActivity": "Recent Activity",
+    "liveModeOnlyData": "This data is only available in Live Mode",
+    "balanceOverview": "Balance Overview",
+    "balanceOverviewDescription": "View and manage your earnings. Funds in 'Available' are ready for withdrawal.",
+    "overviewTooltip": "Overview of your earnings and availability",
+    "available": {
+      "label": "Available",
+      "tooltip": "Funds that can be withdrawn to your bank account immediately."
+    },
+    "pending": {
+      "label": "Pending",
+      "tooltip": "Recent earnings that are currently being processed. These funds will be moved to 'Available' once cleared (usually within 3-7 days)."
+    },
+    "reserve": {
+      "label": "Reserve",
+      "tooltip": "Funds held as a security measure to cover potential refunds or disputes."
+    },
+    "treasury": "Treasury",
+    "actions": {
+      "refresh": "Refresh",
+      "withdraw": "Withdraw Funds"
+    },
+    "withdrawFunds": "Withdraw Funds",
+    "availableBalance": "Available Balance",
+    "pendingPayouts": "Pending Payouts",
+    "totalWithdrawn": "Total Withdrawn",
+    "tabs": {
+      "withdrawals": "Withdrawals",
+      "methods": "Payout Methods",
+      "verification": "Identity Verification"
+    },
+    "payoutMethods": "Payout Methods",
+    "payoutMethodsDesc": "Connect your bank account or wallet to receive funds.",
+    "addMethod": "Add Payout Method",
+    "noMethods": "No payout methods connected.",
+    "identityVerification": "Identity Verification",
+    "verificationDesc": "Verify your identity to comply with regulations and enable higher payout limits.",
+    "accountStatus": "Account Status",
+    "kycStatus": "KYC Status",
+    "statusMessages": {
+      "connected": "Your payout account is fully connected and active.",
+      "pending": "Your account is pending verification or setup.",
+      "notStarted": "You haven't started the identity verification process yet."
+    },
+    "updateRequiredTitle": "Action Required",
+    "updateRequiredDesc": "Please complete your identity verification or add a payout method on Whop to continue receiving payouts.",
+    "completeVerification": "Verify on Whop",
+    "eligibleAmount": "Amount eligible for payout",
+    "threshold": "Minimum payout threshold",
+    "cycle": "Payout cycle",
+    "nextInitiation": "Next Payout Initiation",
+    "frequency": "Payout frequency",
+    "viewDetails": "view details",
+    "edit": "edit",
+    "searchPlaceholder": "Search withdrawals...",
+    "export": "Export",
+    "emptyTitle": "No Withdrawals Yet",
+    "emptyDesc": "Your withdrawal history will appear here once you initiate your first transfer.",
+    "table": {
+      "id": "ID",
+      "date": "Date",
+      "amount": "Amount",
+      "fee": "Fee",
+      "status": "Status"
+    },
+    "tooltips": {
+      "threshold": "Minimum balance required to initiate a payout. Any changes will be applied starting from the next payout.",
+      "nextInitiation": "Payouts may be delayed by 1-2 business days due to public holidays.",
+      "exchangeRate": "Final amount may differ based on exact exchange rate at the time of payout",
+      "eligibleAmount": "The total amount currently available in your balance for withdrawal.",
+      "pending": "Funds that are currently being processed or are in transit to your account.",
+      "totalWithdrawn": "The total amount you have successfully withdrawn to date."
+    },
+    "modal": {
+      "title": "Edit Minimum Payout Threshold",
+      "hint": "Input any value ≥ $50",
+      "label": "Enter Amount (USD)",
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "thresholdRedirect": "To change the minimum payout threshold, please visit Solifyn:",
+      "accessDodo": "access Solifyn"
+    },
+    "verifyAccount": "Verify Account to Withdraw",
+    "setupAutoWithdraw": "Setup auto withdraw",
+    "changeCountry": "Change Country",
+    "changeAccountDetails": "Change Account Details"
+  },
+  "Metadata": {
+    "login": {
+      "title": "Login | Solifyn Payments",
+      "description": "Access your Solifyn Payments dashboard."
+    },
+    "register": {
+      "title": "Create Account | Solifyn Payments",
+      "description": "Start selling digital products in minutes."
+    },
+    "onboarding": {
+      "title": "Welcome to Solifyn | Set Up Your Store",
+      "description": "Configure your merchant account and storefront."
+    },
+    "dashboard": {
+      "title": "Dashboard | Solifyn Payments",
+      "description": "Overview of your store performance."
+    },
+    "products": {
+      "title": "Products | Solifyn Payments",
+      "description": "Manage your digital product catalog."
+    },
+    "collections": {
+      "title": "Collections | Solifyn Payments",
+      "description": "Manage your product bundles."
+    },
+    "licenses": {
+      "title": "License Keys | Solifyn Payments",
+      "description": "Issue and manage digital license keys."
+    },
+    "payments": {
+      "title": "Payments | Solifyn Payments",
+      "description": "Monitor and manage your transactions."
+    },
+    "refunds": {
+      "title": "Refunds | Solifyn Payments",
+      "description": "Manage customer refunds and returns."
+    },
+    "disputes": {
+      "title": "Disputes | Solifyn Payments",
+      "description": "Track and handle payment disputes."
+    },
+    "balances": {
+      "title": "Balance Ledger | Solifyn Payments",
+      "description": "View your balance ledger entries and financial activity."
+    },
+    "settings": {
+      "title": "Account Settings | Solifyn Payments",
+      "description": "Manage your profile and security."
+    },
+    "trash": {
+      "title": "Trash | Solifyn Payments",
+      "description": "Recover deleted items."
+    },
+    "discounts": {
+      "title": "Discounts | Solifyn Payments",
+      "description": "Create and manage promotional discounts."
+    },
+    "customers": {
+      "title": "Customers | Solifyn Payments",
+      "description": "Manage your customer base and wallets."
+    },
+    "orders": {
+      "title": "Orders | Solifyn Payments",
+      "description": "Monitor and manage your store orders."
+    },
+    "subscriptions": {
+      "title": "Subscriptions | Solifyn Payments",
+      "description": "Manage and track recurring customer subscriptions."
+    },
+    "entitlements": {
+      "title": "Access Entitlements | Solifyn Payments",
+      "description": "Manage product integration grants and delivery status."
+    }
+  }
+}

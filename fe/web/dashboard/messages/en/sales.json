@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "Search catalog...",
+    "allTypes": "All Types",
+    "noProducts": "No products found",
+    "hint": "Selected products will be visible to your customers.",
+    "title": {
+      "add": "Add Product",
+      "edit": "Edit Product",
+      "list": "Products",
+      "listDesc": "Manage your products, licenses, plans, and pricing tiers."
+    },
+    "documentation": "Documentation",
+    "sections": {
+      "details": "Product Details",
+      "detailsDesc": "Define the product name, tax classification, and brand associated with the product.",
+      "media": "Media and Description",
+      "mediaDesc": "Add visuals and a customer-facing description to showcase your product.",
+      "pricing": "Pricing",
+      "pricingDesc": "One-time payment for your product.",
+      "entitlements": "Product Delivery",
+      "entitlementsDesc": "Configure the product link and optional access limitation settings.",
+      "advanced": "Advanced Settings",
+      "advancedDesc": "Fine-tune optional settings like flexible pricing models, tax models, and key-value metadata."
+    },
+    "fields": {
+      "searchPlaceholder": "Search in trash...",
+      "productName": "Product Name",
+      "productNameDesc": "Enter the name of the product/subscription.",
+      "brand": "Brand",
+      "brandPlaceholder": "Select a brand...",
+      "brandDesc": "Select the brand that will be associated with the product.",
+      "taxCategory": "Tax Category",
+      "taxCategoryDesc": "Provide the category which best describes your product/subscription.",
+      "description": "Product Description",
+      "descriptionDesc": "Enter a short description for your product.",
+      "image": "Product Image",
+      "imageUpload": "Click to upload or drag and drop",
+      "imageSpec": "PNG, JPG, or WebP (Max. 10MB)",
+      "imageDesc": "This image will be used as the product image in the storefront, checkout page, and invoices.",
+      "pricingType": "Pricing Type",
+      "price": "Price",
+      "priceDesc": "Enter the price of the product/subscription.",
+      "discount": "Discount Applicable (%)",
+      "discountDesc": "Enter the discount applicable to the product/subscription.",
+      "currency": "Currency",
+      "currencyDesc": "Select the primary currency for this product.",
+      "category": "Product Category",
+      "licenseKey": "Download Limits & Access Control",
+      "licenseKeyDesc": "Set limits on number of downloads or access duration.",
+      "hours": "Hours",
+      "days": "Days",
+      "months": "Months",
+      "years": "Years",
+      "neverExpire": "Never expires",
+      "activationLimit": "Activation Limit",
+      "activationLimitTooltip": "Limit how many times this key can be activated.",
+      "unlimited": "Unlimited",
+      "activationMessage": "Activation Message",
+      "activationMessagePlaceholder": "Message shown to customer after activation...",
+      "activationMessageDesc": "This message will be shown to customers when they activate their license key sent via email.",
+      "unlimitedActivations": "Unlimited activations",
+      "activations": "{count} activations",
+      "expiresIn": "Expires: {value} {unit}",
+      "enterNumber": "Enter number",
+      "enterActivationLimit": "Enter activation limit",
+      "limitAccess": "Enable Access Limits",
+      "limitAccessDesc": "Restrict how many times or how long a customer can access this product.",
+      "accessExpiry": "Access Duration",
+      "digitalDelivery": "Link to Product",
+      "digitalDeliveryDesc": "Provide an access link to digital assets after a successful purchase.",
+      "digitalLink": "Product Access Link",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "Download Limit (leave empty for unlimited)",
+      "expiryHours": "Expiration (leave empty for permanent)",
+      "taxInclusive": "Tax Inclusive Pricing",
+      "taxInclusiveDesc": "Enable this option to include applicable taxes in the displayed product price.",
+      "taxCategories": {
+        "digital": "Digital Products (Design files, software, digital assets)",
+        "ebook": "E-Book / Digital Book (PDF books, manuals, curriculum)",
+        "edtech": "EdTech / Online Courses (Video lectures, learning paths, training)"
+      },
+      "taxCategoryGuide": {
+        "title": "Tax Category Guide",
+        "description": "Choosing the correct category is critical. Solifyn Payments (the Merchant of Record) uses this to calculate precise VAT/Sales Tax based on your customer's location.",
+        "digitalProducts": {
+          "label": "Digital Products",
+          "desc": "Universal category for downloadable one-time purchases like presets, graphics, music, or code samples."
+        },
+        "ebook": {
+          "label": "E-Book",
+          "desc": "Digital books (PDF, EPUB, MOBI). Many regions like the EU offer lower tax rates for this category."
+        },
+        "edtech": {
+          "label": "Edtech",
+          "desc": "Systemic online training, structured courses with paths, tests, or interactive learning platforms."
+        }
+      },
+      "taxConfirmTitle": "Enable Tax Inclusive Pricing?",
+      "taxConfirmDesc": "Are you sure you want to enable tax inclusive pricing? Enabling this option will include applicable taxes in the displayed product price. Taxes will vary based on customer location.",
+      "emailConfirmTitle": "Enable Email Delivery?",
+      "emailConfirmDesc": "Are you sure you want to enable email delivery? Your customers will receive the product digitally via email after a successful purchase."
+    },
+    "placeholders": {
+      "productName": "e.g., Framer Template",
+      "description": "e.g., A Framer Template for your next project",
+      "category": "New Category (e.g., 3D Blender Course)"
+    },
+    "units": {
+      "hours": "Hours",
+      "days": "Days",
+      "months": "Months",
+      "years": "Years"
+    },
+    "pricingTypes": {
+      "single": "Single Payment",
+      "singleDesc": "Charge a one-time fee",
+      "one_time": "One-time",
+      "subscription": "Subscription",
+      "subscriptionDesc": "Charge an ongoing fee",
+      "renewal": "Subscription",
+      "usage": "Usage-Based Billing",
+      "usageDesc": "Charge based on resource consumption"
+    },
+    "product": "Product",
+    "price": "Price",
+    "createdAt": "Created On",
+    "taxCategory": "Tax Category",
+    "actions": "Actions",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "File size too large (Max. 10MB)",
+      "nameRequired": "Product name is required",
+      "taxCategoryRequired": "Please select a tax category",
+      "minPrice": "Minimum price is 1",
+      "required": "Required",
+      "metersRequired": "At least one usage meter must be associated."
+    }
+  },
+  "Discounts": {
+    "loading": "Fetching discounts...",
+    "title": {
+      "list": "Discounts",
+      "listDesc": "Manage promotional codes and special offers for your products.",
+      "create": "Create Discount",
+      "edit": "Edit Discount",
+      "editDesc": "Update your promotional code details."
+    },
+    "searchPlaceholder": "Search by code or name...",
+    "table": {
+      "discount": "Discount",
+      "code": "Code",
+      "type": "Type",
+      "amount": "Value",
+      "name": "Name",
+      "usage": "Usage",
+      "status": "Status",
+      "timesUsed": "Times Used",
+      "expiresAt": "Expires At",
+      "actions": "Actions"
+    },
+    "fields": {
+      "name": "Discount Name",
+      "nameDesc": "Provide an identifier for your discount code. e.g., Early Bird Offer",
+      "code": "Discount Code",
+      "codeDesc": "Up to 32 characters, alphanumeric only. Leave blank to auto-generate.",
+      "type": "Discount Type",
+      "amount": "Discount Amount",
+      "amountPercentage": "Discount Percentage",
+      "amountDescPercentage": "This will be the percentage discount the coupon will provide. e.g., 10%",
+      "amountDescFixed": "Fixed amount in USD (e.g., 5.00 for $5.00)",
+      "usageLimit": "Limit number of redemptions",
+      "usageLimitDesc": "Limit the number of times this discount can be redeemed.",
+      "subscriptionCycles": "Subscription cycles",
+      "subscriptionCyclesDesc": "Set discount for specific subscription payment cycles.",
+      "expiresAt": "Expiration date",
+      "expiresAtDesc": "Set an expiration date for the discount.",
+      "restrictedTo": "Limit to selected products",
+      "restrictedToDesc": "Don't want this discount to apply to all products and prices? Choose which you do here.",
+      "preserveOnPlanChange": "Preserve discount on plan change",
+      "preserveOnPlanChangeDesc": "Keep this discount active when a subscription changes plans."
+    },
+    "sections": {
+      "details": "Discount Code Details",
+      "detailsDesc": "Configure basic discount properties.",
+      "usage": "Usage and Expiry Limits",
+      "usageDesc": "Control how and when the discount is used."
+    },
+    "placeholders": {
+      "name": "e.g., Early Bird Offer",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "Indefinite"
+    },
+    "filters": {
+      "allStatus": "All Statuses",
+      "active": "Active",
+      "expired": "Expired",
+      "allTypes": "All Types",
+      "flat": "Fixed Amount",
+      "fixed_amount": "Fixed Amount",
+      "label": "Filters",
+      "search": "Search",
+      "type": "Type",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "expired": "Expired",
+      "unknown": "Unknown"
+    },
+    "types": {
+      "percentage": "Percentage",
+      "flat": "Fixed Amount",
+      "fixed_amount": "Fixed Amount"
+    },
+    "actions": {
+      "create": "Create Discount",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "processing": "Processing...",
+      "documentation": "Documentation",
+      "generateCode": "Generate Random Code",
+      "delete": "Delete Discount",
+      "deleteConfirm": "Are you sure you want to delete this discount? This action cannot be undone.",
+      "deletePermanently": "Delete Permanently",
+      "noDiscounts": "No discounts found. Create your first one to start promoting!",
+      "selectDateRange": "Select Date Range",
+      "editColumns": "Configure Columns",
+      "toggleColumns": "Toggle Column Visibility"
+    },
+    "errors": {
+      "amountRequired": "Amount is required",
+      "amountMin": "Amount must be at least 0",
+      "percentageMax": "Percentage cannot exceed 100%",
+      "codeMin": "Code must be at least 3 characters",
+      "global": "Something went wrong"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "Name is required"
+    },
+    "title": {
+      "list": "Collections"
+    },
+    "subtitle": "Bundle multiple products into a single purchase.",
+    "createTitle": "Create New Collection",
+    "editTitle": "Edit Collection",
+    "empty": "No collections yet. Create one now!",
+    "errors": {
+      "brandMismatch": "Brand Mismatch",
+      "brandMismatchDesc": "In Live Mode, all products in a collection must belong to the same brand to ensure a consistent checkout experience.",
+      "taxIncompatible": "Incompatible Tax Status",
+      "taxIncompatibleDesc": "All products in a single collection must have the same Tax Inclusive/Exclusive status. Please select products that match the tax status of your first selected product.",
+      "understand": "Understand"
+    },
+    "table": {
+      "name": "Collection Name",
+      "price": "Total Value",
+      "products": "Products Count",
+      "status": "Status",
+      "archivedAt": "Archived On",
+      "actions": "Actions",
+      "productCollection": "Product/Collection"
+    },
+    "sections": {
+      "details": "Collection Details",
+      "detailsDesc": "Define the collection name, description, and other details.",
+      "products": "Product Selection",
+      "image": "Collection Image"
+    },
+    "checkoutLink": "Checkout Link",
+    "checkoutLinkDesc": "Share this link with your customers to let them purchase this entire collection at once.",
+    "fields": {
+      "name": "Collection Name",
+      "namePlaceholder": "e.g., Starter Bundle",
+      "description": "Short Description",
+      "descriptionPlaceholder": "Enter a concise description for this bundle.",
+      "image": "Cover Image",
+      "imageUpload": "Upload Cover Image",
+      "products": "Products in Bundle",
+      "searchProducts": "Search products...",
+      "productsDesc": "Search and select at least one product to add to this bundle.",
+      "checkoutUrl": "Checkout URL",
+      "searchPlaceholder": "Search collections...",
+      "noDescription": "No description",
+      "selectBrand": "Select brand",
+      "addProduct": "Add product to collection",
+      "addedProducts": "Added Products ({count})",
+      "noProducts": "No products added yet. Select a product above to start building your collection.",
+      "count_simple": "{count} products added to this collection",
+      "basicInfo": "Basic information about your collection",
+      "chooseBrand": "Choose a brand",
+      "searchProduct": "Search for a product..."
+    },
+    "tabs": {
+      "exclusive": "Tax Exclusive",
+      "inclusive": "Tax Inclusive"
+    },
+    "stats": {
+      "count": "Products in bundle",
+      "count_simple": "{count} products",
+      "value": "Estimated value",
+      "selected": "{count} selected"
+    },
+    "actions": {
+      "create": "Create Collection",
+      "edit": "Edit",
+      "creating": "Creating...",
+      "save": "Save Changes",
+      "editColumns": "Configure Columns",
+      "toggleColumns": "Toggle Column Visibility",
+      "saving": "Saving...",
+      "generating": "Generating...",
+      "archive": "Archive",
+      "unarchive": "Unarchive",
+      "duplicate": "Duplicate",
+      "copyToLive": "Copy to Live Mode",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "search": "Search items...",
+      "copyLink": "Copy Link",
+      "copied": "Copied!",
+      "uploadImage": "Upload Image"
+    },
+    "messages": {
+      "confirmArchive": "Are you sure you want to archive this collection? You can unarchive it later.",
+      "confirmUnarchive": "Are you sure you want to unarchive this collection? It will be moved back to the active collections list.",
+      "archiveCollection": "Archive Collection",
+      "confirmDelete": "Are you sure you want to permanently delete this collection? This action cannot be undone.",
+      "selectAtLeastOne": "Please select at least one product.",
+      "created": "Collection created successfully",
+      "updated": "Collection updated successfully",
+      "unarchiveSuccess": "Collection unarchived successfully!",
+      "unarchiveError": "Failed to unarchive collection. Please try again later.",
+      "copied": "Copied!",
+      "taxMismatch": "Tax Incompatibility: A collection can only contain products that are all Tax Inclusive or all Tax Exclusive. You cannot mix them in the same bundle."
+    },
+    "archived": {
+      "title": "Archived Collections",
+      "subtitle": "Manage your archived collections.",
+      "backToCollections": "Back to Collections",
+      "emptyState": "No archived collections found.",
+      "loading": "Loading archived collections..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "Checkout Links",
+    "subtitle": "Manage reusable payment links with pre-filled customer information.",
+    "createLink": "Create Link",
+    "archivedLinks": "Archived Links",
+    "emptyState": "No archived checkout links found.",
+    "itemType": "Item Type",
+    "allTypes": "All Items",
+    "product": "Product",
+    "collection": "Collection",
+    "productCollection": "Product/Collection",
+    "actions": {
+      "edit": "Edit",
+      "archive": "Archive",
+      "delete": "Delete",
+      "copyLink": "Copy Link"
+    },
+    "messages": {
+      "confirmDelete": "Are you sure you want to permanently delete this checkout link? This action cannot be undone.",
+      "confirmArchive": "Are you sure you want to archive this checkout link? You can unarchive it later.",
+      "deleteTitle": "Delete Checkout Link",
+      "deleteConfirm": "Delete Link",
+      "archiveTitle": "Archive Checkout Link",
+      "archiveConfirm": "Archive Link",
+      "unarchiveTitle": "Unarchive Checkout Link",
+      "unarchiveConfirm": "Unarchive Link",
+      "confirmUnarchive": "Are you sure you want to unarchive this checkout link? It will be moved back to the active links list.",
+      "unarchiveSuccess": "Checkout link unarchived successfully!",
+      "unarchiveError": "Failed to unarchive checkout link. Please try again later."
+    }
+  },
+  "Orders": {
+    "title": "Orders",
+    "subtitle": "Track and manage your customer orders.",
+    "stats": {
+      "totalOrders": "Total Orders",
+      "successfulOrders": "Successful Orders",
+      "pendingOrders": "Pending Orders"
+    },
+    "table": {
+      "id": "Order ID",
+      "customer": "Customer",
+      "email": "Email",
+      "amount": "Amount",
+      "status": "Status",
+      "date": "Date",
+      "product": "Product",
+      "deliveryStatus": "Delivery Status",
+      "license": "License Key"
+    },
+    "status": {
+      "pending": "Pending",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "cancelled": "Canceled"
+    },
+    "actions": {
+      "viewDetails": "View Details",
+      "filters": "Filters",
+      "editColumns": "Configure Columns",
+      "toggleColumns": "Toggle Column Visibility"
+    },
+    "filters": {
+      "search": "Search by email...",
+      "status": "Filter by Status",
+      "all": "All Statuses"
+    }
+  },
+  "OrderDetail": {
+    "title": "Order Details",
+    "back": "Back to list",
+    "sections": {
+      "overview": "Order Overview",
+      "payment": "Payment Information",
+      "customer": "Customer Information",
+      "product": "Product & License"
+    },
+    "fields": {
+      "id": "Order ID",
+      "status": "Status",
+      "date": "Created Date",
+      "amount": "Total Amount",
+      "customer": "Customer",
+      "email": "Email",
+      "product": "Product",
+      "license": "License Key",
+      "noLicense": "No license key",
+      "deliveryStatus": "Delivery Status",
+      "customerId": "Customer ID"
+    }
+  },
+  "ProductDetail": {
+    "title": "Product Details",
+    "backToProducts": "Back to Products",
+    "metrics": {
+      "totalRevenue": "Total Revenue",
+      "successfulPayments": "Successful Payments",
+      "revenueLast30Days": "Revenue (Last 30 days)"
+    },
+    "transactions": {
+      "title": "Transactions",
+      "amount": "Amount",
+      "status": "Status",
+      "paymentId": "Payment ID",
+      "paymentMethod": "Payment Method",
+      "discount": "Discount",
+      "date": "Date (UTC)",
+      "refund": "Refund",
+      "actions": "Actions",
+      "noData": "No transactions available"
+    },
+    "discounts": {
+      "title": "Discounts",
+      "noData": "No discounts available",
+      "code": "Discount Code",
+      "timesUsed": "Usage Count",
+      "totalSavings": "Total Savings",
+      "searchPlaceholder": "Search discount code..."
+    },
+    "actions": {
+      "editColumns": "Configure Columns",
+      "toggleColumns": "Toggle Column Visibility",
+      "done": "Done"
+    }
+  }
+}

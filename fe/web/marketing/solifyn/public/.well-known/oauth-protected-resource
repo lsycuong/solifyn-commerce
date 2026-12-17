@@ -1,0 +1,17 @@
+{
+  "resource": "https://solifyn.com",
+  "authorization_servers": [
+    "https://api.solifyn.com"
+  ],
+  "scopes_supported": [
+    "products:read",
+    "products:write",
+    "licenses:read",
+    "licenses:write",
+    "customers:read",
+    "customers:write"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ]
+}

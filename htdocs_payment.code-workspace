@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "be"
+		},
+		{
+			"path": "fe/web/sub-domain"
+		},
+		{
+			"path": "fe/web/dashboard"
+		},
+		{
+			"path": "fe/web/docs"
+		},
+		{
+			"path": "fe/web/marketing/solifyn"
+		}
+	],
+	"settings": {
+		"git.autoRepositoryDetection": "all"
+	}
+}

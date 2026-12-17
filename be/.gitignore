@@ -1,0 +1,28 @@
+# compiled output
+/dist
+/node_modules
+/logs
+
+# Nest CLI
+/nest-cli.json.user
+
+# env files
+.env
+.env.development
+.env.test
+.env.production
+.env.local
+.env.*.local
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db

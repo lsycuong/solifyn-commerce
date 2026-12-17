@@ -1,0 +1,10 @@
+import { Module } from '@nestjs/common';
+import { AffiliateController } from './affiliate.controller';
+import { AffiliateService } from './affiliate.service';
+import { PrismaService } from '../prisma.service';
+
+@Module({
+  controllers: [AffiliateController],
+  providers: [AffiliateService, PrismaService],
+})
+export class AffiliateModule {}

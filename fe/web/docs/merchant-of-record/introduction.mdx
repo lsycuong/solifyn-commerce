@@ -1,0 +1,117 @@
+---
+title: "Platform Infrastructure"
+sidebarTitle: "Introduction"
+description: "A secure and transparent business infrastructure for developers"
+---
+
+### What is Solifyn?
+
+Solifyn is a platform that helps software developers and digital creators sell products globally.
+
+We handle the customer-facing parts of your store—like storefronts, products, and licensing—while routing payments through our compliance partner network. This lets you start selling internationally in minutes without worrying about complex billing code, global sales tax, or compliance audits.
+
+
+---
+
+### Payment Service Providers vs. Business Platforms
+
+Choosing the right level of abstraction for your business infrastructure is a critical architectural decision. Let's deep-dive into how raw payment rails compare to the Solifyn ecosystem.
+
+#### Payment Service Providers (PSPs)
+
+<img src="/assets/merchant-of-record/introduction/psp.jpeg" alt="Payment Service Providers Model" />
+
+Stripe, Adyen, and other raw Payment Service Providers (PSPs) offer an accessible and convenient transactional abstraction to move money on top of underlying credit card networks and global banks.
+
+* **Pros**: Powerful, highly flexible, low-level operational APIs; raw baseline processing costs.
+* **Cons**: **You absorb 100% of the liabilities associated with transactions.** You must design, scale, and maintain your own billing UI, subscription dunning logic, multi-tenant synchronization states, and localized invoice generation. More importantly, you are solely responsible for registering, filing, and legally remitting sales taxes in every international jurisdiction where your customers reside.
+
+#### The Solifyn Platform Model
+
+<img src="/assets/merchant-of-record/introduction/mor.jpeg" alt="Solifyn Decoupled Infrastructure Model" />
+
+Solifyn bridges this gap by delivering a developer-first distribution layer on top of **our partner Merchant of Record (MoR) infrastructure**. 
+
+Instead of acting as the Merchant of Record directly, Solifyn acts as a reseller layer that routes payments through our partner MoR network. Our partner serves as the legal Merchant of Record, handling compliance, tax filing, and payment liability, while Solifyn provides your dashboard, API, subscriptions, and product logic.
+
+* **Pros**: Higher-level Developer Dashboards, APIs, and SDKs to seamlessly facilitate digital products, keys, subscriptions, and physical orders beyond the underlying raw transactions.
+* **Cons**: Reduced raw control over the underlying banking micro-configurations in exchange for maximum speed, security, and immediate global compliance.
+
+---
+
+### What should you choose?
+
+**Ship with what you feel comfortable with vs. what others tell you to.**
+
+Just like in programming, abstractions are super helpful to ship faster with fewer low-level concerns, but in exchange for reduced low-level flexibility. So what's the right level of abstraction for your stack?
+
+**Go with raw Stripe (PSP) if...**
+* You've already integrated it? Just ship already — we salute builders however they deploy their products.
+* You are deeply comfortable with the raw Stripe API and prefer absolute manual control over low-level banking primitives.
+* You are looking for the absolute lowest raw processing fees and have the extensive engineering time, legal resources, and accounting staff to build and maintain the rest.
+
+**Go with Solifyn (Platform) if...**
+* You want intuitive, product, customer, order, and subscription management via an instant, beautiful dashboard.
+* You want to offer file downloads, license keys, Discord roles, or private GitHub repository invites out-of-the-box with zero custom code.
+* You prefer high-level APIs optimized for making global monetization dead simple.
+* You want the absolute compliance power of a professional billing and Merchant of Record engine without sacrificing your product margins to old-school monolithic resellers.
+
+---
+
+### The Solifyn Platform Model
+
+**We provide the infrastructure so you can focus on building your passion. We leave the billing complexity, multi-currency routing, and international tax headaches to our automated networks.**
+
+Solifyn removes the technical heavy lifting of modern global commerce. We believe in transparency and want to empower developers to scale internationally without fear of regulatory compliance traps.
+
+#### International Sales & Taxes
+
+Most countries and jurisdictions globally impose strict sales taxes on digital goods and physical merchandise (VAT, GST, US Sales Tax, etc.). Even for seasoned enterprises, handling this professionally is a massive burden.
+
+Merchants are typically responsible for 1) capturing & 2) remitting sales taxes.
+
+1. **Capturing**: Charging the consumer the correct tax rate based on their precise location. Solifyn handles this dynamically at checkout. Every checkout loop automatically analyzes the customer's geographic IP footprint and payment metadata, applying the correct local destination tax in real-time.
+2. **Remitting**: Filing & paying those taxes to authorities. **Since Solifyn utilizes a partner MoR infrastructure network, our partner acts as the legal reseller of record for your checkouts.** The partner automatically calculates, collects, and legally remits 100% of international VAT, GST, and sales taxes directly to global financial authorities. You receive clean funds in your account without ever filing a tax return.
+
+Many jurisdictions don't require registration until you reach certain high sales thresholds (e.g., $100k - $500k in some US states). Solifyn helps monitor your global sales volumes, ensuring you grow safely and compliantly.
+
+| Metric / Feature | Standard PSP (Stripe) | Solifyn Platform Model |
+| :--- | :--- | :--- |
+| **Variable Take-Rates** | Raw baseline processing costs | **Optimized Percentage Tiers** (Starter: 2.6%, Pro: 2.2%) |
+| **Global Tax Liabilities** | 100% Merchant responsibility | **Fully Automated & Absorbed** by our partner MoR Network |
+| **Fulfillment Engineering** | Custom code required for every benefit | **Instant Automations** (GitHub, Discord, License Keys, Storage Vault) |
+
+#### Solifyn Coverage
+
+**We support global payments and provide the technical compliance layer for your international distribution.**
+
+As your infrastructure partner, Solifyn ensures that your checkouts are compliant and your customers receive proper local documentation regardless of where they are in the world.
+
+**Expanding Your Business**
+
+Managing global taxes standing alone can be expensive. Professional international accounting firms often charge:
+* ~$500 upfront for registration per market.
+* ~$300 per filing (quarterly per region).
+
+Solifyn allows your business to scale safely without these heavy upfront costs. We monitor your global sales volume and alert you when you are expanding into specific markets (US, UK, EU, etc.), keeping you in the driver's seat of your own business growth.
+
+---
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Is Solifyn a Merchant of Record (MoR)?">
+    Solifyn is NOT a Merchant of Record itself. Solifyn is a distribution partner and reseller layer built on top of a Merchant of Record partner infrastructure. When you sell through Solifyn, our partner acts as the Merchant of Record (MoR). They legally process the payments, calculate and remit global sales tax (VAT/GST), and manage seller liability. Solifyn handles your product management, licenses, and API integrations.
+  </Accordion>
+  <Accordion title="How are fees calculated across different plans?">
+    Solifyn operates on a transparent, public pricing model designed to lower your variable costs as your operational scale grows. Our base pricing tiers consist of:
+    * **Starter**: Free flat monthly fee + 2.6% and 35¢ per checkout event.
+    * **Pro**: $20/month flat subscription + 2.2% and 30¢ per checkout event.
+    {/* * **Business**: $100/month flat subscription + 2.2% and 35¢ per checkout event. */}
+    
+    Any additional regional card processing (+1.5%), cross-border currency translation layers (+1.0%), or downstream optimization utilities are detailed transparently inside our comprehensive [Fees Manual](/fees).
+  </Accordion>
+  <Accordion title="Does Solifyn provide invoices for my customers?">
+    Yes. Solifyn and its underlying compliance network automatically generate professional, tax-compliant invoices for every transaction, perfectly reflecting the buyer's local tax requirements and destination regulations.
+  </Accordion>
+</AccordionGroup>

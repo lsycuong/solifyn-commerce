@@ -1,0 +1,27 @@
+name: Generate Speakeasy SDKs
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'fe/web/docs/openapi.yaml'
+  workflow_dispatch:
+
+jobs:
+  generate:
+    name: Generate Multi-Language SDKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Speakeasy SDK Generation
+        uses: speakeasy-api/sdk-generation-action/.github/workflows/workflow-executor.yaml@v15
+        with:
+          speakeasy_version: latest
+          mode: direct
+        secrets:
+          github_access_token: ${{ secrets.SDK_GITHUB_TOKEN }}
+          speakeasy_api_key: ${{ secrets.SPEAKEASY_API_KEY }}

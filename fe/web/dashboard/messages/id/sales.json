@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "Cari katalog...",
+    "allTypes": "Semua Jenis",
+    "noProducts": "Produk tidak ditemukan",
+    "hint": "Produk yang dipilih akan terlihat oleh pelanggan Anda.",
+    "title": {
+      "add": "Tambah Produk",
+      "edit": "Edit Produk",
+      "list": "Produk",
+      "listDesc": "Kelola produk, lisensi, paket, dan tingkatan harga Anda."
+    },
+    "documentation": "Dokumentasi",
+    "sections": {
+      "details": "Detail Produk",
+      "detailsDesc": "Tentukan nama produk, klasifikasi pajak, dan merek yang terkait dengan produk.",
+      "media": "Media dan Deskripsi",
+      "mediaDesc": "Tambahkan visual dan deskripsi yang menghadap ke pelanggan untuk memamerkan produk Anda.",
+      "pricing": "Harga",
+      "pricingDesc": "Pembayaran satu kali untuk produk Anda.",
+      "entitlements": "Pengiriman Produk",
+      "entitlementsDesc": "Konfigurasikan tautan produk dan pengaturan pembatasan akses opsional.",
+      "advanced": "Pengaturan Lanjutan",
+      "advancedDesc": "Sempurnakan pengaturan opsional seperti model harga fleksibel, model pajak, dan metadata kunci-nilai."
+    },
+    "fields": {
+      "searchPlaceholder": "Cari di tempat sampah...",
+      "productName": "Nama Produk",
+      "productNameDesc": "Masukkan nama produk/langganan.",
+      "brand": "Merek",
+      "brandPlaceholder": "Pilih Merek...",
+      "brandDesc": "Pilih merek yang akan dikaitkan dengan produk.",
+      "taxCategory": "Kategori Pajak",
+      "taxCategoryDesc": "Sediakan kategori yang paling menggambarkan produk/langganan Anda.",
+      "description": "Deskripsi Produk",
+      "descriptionDesc": "Masukkan deskripsi singkat untuk produk Anda.",
+      "image": "Gambar Produk",
+      "imageUpload": "Klik untuk Unggah atau seret och lepas",
+      "imageSpec": "PNG, JPG atau WebP (Maks. 10MB)",
+      "imageDesc": "Gambar ini akan digunakan sebagai gambar produk di etalage, halaman checkout, dan faktur.",
+      "pricingType": "Jenis Harga",
+      "price": "Harga",
+      "priceDesc": "Masukkan harga produk/langganan.",
+      "discount": "Diskon yang Berlaku (%)",
+      "discountDesc": "Masukkan diskon yang berlaku untuk produk/langganan.",
+      "currency": "Mata Uang",
+      "currencyDesc": "Pilih mata uang utama untuk produk ini.",
+      "category": "Kategori Produk",
+      "licenseKey": "Batas Unduhan & Kontrol Akses",
+      "licenseKeyDesc": "Atur batas jumlah unduhan atau durasi akses.",
+      "hours": "Jam",
+      "days": "Hari",
+      "months": "Bulan",
+      "years": "Tahun",
+      "neverExpire": "Tidak pernah kedaluwarsa",
+      "activationLimit": "Batas Aktivasi",
+      "activationLimitTooltip": "Batasi berapa kali kunci ini dapat diaktifkan.",
+      "unlimited": "Tanpa batas",
+      "activationMessage": "Pesan Aktivasi",
+      "activationMessagePlaceholder": "Pesan yang ditampilkan kepada pelanggan setelah aktivasi...",
+      "activationMessageDesc": "Pesan ini akan ditampilkan kepada pelanggan ketika mereka mengaktifkan kunci lisensi yang dikirim melalui email.",
+      "unlimitedActivations": "Aktivasi tanpa batas",
+      "activations": "{count} aktivasi",
+      "expiresIn": "Kedaluwarsa: {value} {unit}",
+      "enterNumber": "Masukkan angka",
+      "enterActivationLimit": "Masukkan batas aktivasi",
+      "limitAccess": "Aktifkan Batas Akses",
+      "limitAccessDesc": "Batasi berapa kali atau berapa lama pelanggan dapat mengakses produk ini.",
+      "accessExpiry": "Durasi Akses",
+      "digitalDelivery": "Tautan ke produk",
+      "digitalDeliveryDesc": "Sediakan tautan akses ke aset digital setelah pembelian berhasil.",
+      "digitalLink": "Tautan akses produk",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "Batas Unduhan (kosongkan jika tanpa batas)",
+      "expiryHours": "Kedaluwarsa (kosongkan untuk permanen)",
+      "taxInclusive": "Harga Termasuk Pajak",
+      "taxInclusiveDesc": "Aktifkan opsi ini untuk memasukkan pajak yang berlaku dalam harga produk yang ditampilkan.",
+      "taxCategories": {
+        "digital": "Produk digital (File desain, perangkat lunak, aset digital)",
+        "ebook": "E-Book / Buku Digital (Buku PDF, panduan, kurikulum)",
+        "edtech": "EdTech / Kursus Online (Kuliah video, jalur pembelajaran, pelatihan)"
+      },
+      "taxCategoryGuide": {
+        "title": "Panduan Kategori Pajak",
+        "description": "Memilih kategori yang benar sangatlah penting. Solifyn Payments (selaku Merchant of Record) menggunakan ini untuk menghitung PPN/Pajak Penjualan yang akurat berdasarkan lokasi pelanggan Anda.",
+        "digitalProducts": {
+          "label": "Produk Digital",
+          "desc": "Kategori universal untuk pembelian satu kali yang dapat diunduh seperti preset, grafis, musik, atau sampel kode."
+        },
+        "ebook": {
+          "label": "E-Book",
+          "desc": "Buku digital (PDF, EPUB, MOBI). Banyak wilayah seperti UE menawarkan tarif pajak yang lebih rendah untuk kategori ini."
+        },
+        "edtech": {
+          "label": "Edtech",
+          "desc": "Pelatihan online sistemik, kursus terstruktur dengan jalur, tes, atau platform pembelajaran interaktif."
+        }
+      },
+      "taxConfirmTitle": "Aktifkan Harga Termasuk Pajak?",
+      "taxConfirmDesc": "Apakah Anda yakin ingin mengaktifkan harga termasuk pajak? Mengaktifkan opsi ini akan memasukkan pajak yang berlaku dalam harga produk yang ditampilkan. Pajak akan bervariasi berdasarkan lokasi pelanggan.",
+      "emailConfirmTitle": "Aktifkan Pengiriman Email?",
+      "emailConfirmDesc": "Apakah Anda yakin ingin mengaktifkan pengiriman email? Pelanggan Anda akan menerima produk secara digital via email setelah pembelian berhasil."
+    },
+    "placeholders": {
+      "productName": "misal: Templat Framer",
+      "description": "misal: Templat Framer untuk proyek Anda berikutnya",
+      "category": "Kategori Baru (misal: Kursus 3D Blender)"
+    },
+    "units": {
+      "hours": "Jam",
+      "days": "Hari",
+      "months": "Bulan",
+      "years": "Tahun"
+    },
+    "pricingTypes": {
+      "single": "Pembayaran Sekali",
+      "singleDesc": "Kenakan biaya satu kali",
+      "one_time": "Sekali Bayar",
+      "subscription": "Langganan",
+      "subscriptionDesc": "Kenakan biaya berkelanjutan",
+      "renewal": "Langganan",
+      "usage": "Penagihan Berbasis Penggunaan",
+      "usageDesc": "Kenakan biaya berdasarkan konsumsi sumber daya"
+    },
+    "product": "Produk",
+    "price": "Harga",
+    "createdAt": "Dibuat Pada",
+    "taxCategory": "Kategori Pajak",
+    "actions": "Tindakan",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "Ukuran file terlalu besar (Maks 10MB)",
+      "nameRequired": "Nama produk wajib diisi",
+      "taxCategoryRequired": "Silakan pilih kategori pajak",
+      "minPrice": "Harga minimum adalah 1",
+      "required": "Wajib diisi",
+      "metersRequired": "Setidaknya satu meteran penggunaan harus dikaitkan."
+    }
+  },
+  "Discounts": {
+    "loading": "Mengambil diskon...",
+    "title": {
+      "list": "Diskon",
+      "listDesc": "Kelola kode promosi dan penawaran khusus untuk produk Anda.",
+      "create": "Buat Diskon",
+      "edit": "Edit Diskon",
+      "editDesc": "Perbarui detail kode promosi Anda."
+    },
+    "searchPlaceholder": "Cari berdasarkan kode atau nama...",
+    "table": {
+      "discount": "Diskon",
+      "code": "Kode",
+      "type": "Jenis",
+      "amount": "Nilai",
+      "name": "Nama",
+      "usage": "Penggunaan",
+      "status": "Status",
+      "timesUsed": "Jumlah Digunakan",
+      "expiresAt": "Kedaluwarsa Pada",
+      "actions": "Tindakan"
+    },
+    "fields": {
+      "name": "Nama Diskon",
+      "nameDesc": "Sediakan pengidentifikasi untuk kode diskon Anda. misal: Penawaran Early Bird",
+      "code": "Kode Diskon",
+      "codeDesc": "Hingga 32 karakter, Hanya angka dan huruf. Kosongkan untuk membuat otomatis.",
+      "type": "Jenis Diskon",
+      "amount": "Jumlah Diskon",
+      "amountPercentage": "Persentase Diskon",
+      "amountDescPercentage": "Ini akan menjadi persentase diskon yang akan diberikan oleh kupon. misal: 10%",
+      "amountDescFixed": "Jumlah tetap dalam USD (misal: 5.00 untuk $5.00)",
+      "usageLimit": "Batasi jumlah penukaran",
+      "usageLimitDesc": "Batasi berapa kali diskon ini dapat ditukarkan.",
+      "subscriptionCycles": "Siklus langganan",
+      "subscriptionCyclesDesc": "Atur diskon untuk siklus pembayaran langganan tertentu.",
+      "expiresAt": "Tanggal kedaluwarsa",
+      "expiresAtDesc": "Atur tanggal kedaluwarsa untuk diskon",
+      "restrictedTo": "Batasi pada produk terpilih",
+      "restrictedToDesc": "Tidak ingin diskon ini berlaku untuk semua produk dan harga? Pilih produk mana di sini.",
+      "preserveOnPlanChange": "Pertahankan diskon saat perubahan paket",
+      "preserveOnPlanChangeDesc": "Jaga agar diskon ini tetap aktif saat langganan mengubah paket."
+    },
+    "sections": {
+      "details": "Detail kode diskon",
+      "detailsDesc": "Konfigurasikan properti diskon dasar.",
+      "usage": "Batas penggunaan dan kedaluwarsa",
+      "usageDesc": "Kontrol bagaimana dan kapan diskon digunakan."
+    },
+    "placeholders": {
+      "name": "misal: Penawaran Early Bird",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "Tanpa Batas Waktu"
+    },
+    "filters": {
+      "allStatus": "Semua Status",
+      "active": "Aktif",
+      "expired": "Kedaluwarsa",
+      "allTypes": "Semua Jenis",
+      "flat": "Jumlah Tetap",
+      "fixed_amount": "Jumlah Tetap",
+      "label": "Filter",
+      "search": "Cari",
+      "type": "Jenis",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Aktif",
+      "expired": "Kedaluwarsa",
+      "unknown": "Tidak Diketahui"
+    },
+    "types": {
+      "percentage": "Persentase",
+      "flat": "Jumlah Tetap",
+      "fixed_amount": "Jumlah Tetap"
+    },
+    "actions": {
+      "create": "Buat Diskon",
+      "save": "Simpan Perubahan",
+      "cancel": "Batal",
+      "processing": "Memproses...",
+      "documentation": "Dokumentasi",
+      "generateCode": "Buat Kode Acak",
+      "delete": "Hapus Diskon",
+      "deleteConfirm": "Apakah Anda yakin ingin menghapus diskon ini? Tindakan ini tidak dapat dibatalkan.",
+      "deletePermanently": "Hapus Permanen",
+      "noDiscounts": "Diskon tidak ditemukan. Buat diskon pertama Anda untuk mulai berpromosi!",
+      "selectDateRange": "Pilih Rentang Tanggal",
+      "editColumns": "Konfigurasi Kolom",
+      "toggleColumns": "Alihkan Visibilitas Kolom"
+    },
+    "errors": {
+      "amountRequired": "Jumlah wajib diisi",
+      "amountMin": "Jumlah harus minimal 0",
+      "percentageMax": "Persentase tidak boleh melebihi 100%",
+      "codeMin": "Kode harus minimal 3 karakter",
+      "global": "Ada yang salah"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "Nama wajib diisi"
+    },
+    "title": {
+      "list": "Koleksi"
+    },
+    "subtitle": "Bundel beberapa produk ke dalam satu pembelian.",
+    "createTitle": "Buat Koleksi Baru",
+    "editTitle": "Edit Koleksi",
+    "empty": "Belum ada koleksi. Buat sekarang!",
+    "errors": {
+      "brandMismatch": "Ketidakcocokan Merek",
+      "brandMismatchDesc": "Dalam Mode Live, semua produk dalam suatu koleksi harus memiliki merek yang sama untuk memastikan pengalaman checkout yang konsisten.",
+      "taxIncompatible": "Status Pajak Tidak Kompatibel",
+      "taxIncompatibleDesc": "Semua produk dalam satu koleksi harus memiliki status Termasuk/Tidak Termasuk Pajak yang sama. Silakan pilih produk yang cocok dengan status pajak dari produk pertama yang Anda pilih.",
+      "understand": "Paham"
+    },
+    "table": {
+      "name": "Nama Koleksi",
+      "price": "Nilai Total",
+      "products": "Jumlah Produk",
+      "status": "Status",
+      "archivedAt": "Diarsipkan Pada",
+      "actions": "Tindakan",
+      "productCollection": "Produk/Koleksi"
+    },
+    "sections": {
+      "details": "Detail Koleksi",
+      "detailsDesc": "Tentukan nama koleksi, deskripsi, dan detail lainnya.",
+      "products": "Pilihan Produk",
+      "image": "Gambar Koleksi"
+    },
+    "checkoutLink": "Tautan Checkout",
+    "checkoutLinkDesc": "Bagikan tautan ini kepada pelanggan Anda agar mereka dapat membeli seluruh koleksi ini sekaligus.",
+    "fields": {
+      "name": "Nama Koleksi",
+      "namePlaceholder": "misal: Bundel Starter",
+      "description": "Deskripsi Singkat",
+      "descriptionPlaceholder": "Masukkan deskripsi singkat untuk bundel ini.",
+      "image": "Gambar Sampul",
+      "imageUpload": "Unggah Gambar Sampul",
+      "products": "Produk dalam bundel",
+      "searchProducts": "Cari produk...",
+      "productsDesc": "Cari dan pilih setidaknya satu produk untuk ditambahkan ke bundel ini.",
+      "checkoutUrl": "URL Checkout",
+      "searchPlaceholder": "Cari koleksi...",
+      "noDescription": "Tanpa deskripsi",
+      "selectBrand": "Pilih merek",
+      "addProduct": "Tambah produk ke koleksi",
+      "addedProducts": "Produk yang Ditambahkan ({count})",
+      "noProducts": "Belum ada produk yang ditambahkan. Pilih produk di atas untuk mulai membangun koleksi Anda.",
+      "count_simple": "{count} produk ditambahkan ke koleksi ini",
+      "basicInfo": "Informasi dasar tentang koleksi Anda",
+      "chooseBrand": "Pilih merek",
+      "searchProduct": "Cari produk..."
+    },
+    "tabs": {
+      "exclusive": "Belum Termasuk Pajak",
+      "inclusive": "Termasuk Pajak"
+    },
+    "stats": {
+      "count": "Produk dalam bundel",
+      "count_simple": "{count} produk",
+      "value": "Estimasi nilai",
+      "selected": "{count} terpilih"
+    },
+    "actions": {
+      "create": "Buat Koleksi",
+      "edit": "Edit",
+      "creating": "Membuat...",
+      "save": "Simpan Perubahan",
+      "editColumns": "Konfigurasi Kolom",
+      "toggleColumns": "Alihkan Visibilitas Kolom",
+      "saving": "Menyimpan...",
+      "generating": "Membuat...",
+      "archive": "Arsipkan",
+      "unarchive": "Batalkan Arsip",
+      "duplicate": "Duplikat",
+      "copyToLive": "Salin ke Mode Live",
+      "cancel": "Batal",
+      "delete": "Hapus",
+      "search": "Cari item...",
+      "copyLink": "Salin Tautan",
+      "copied": "Disalin!",
+      "uploadImage": "Unggah Gambar"
+    },
+    "messages": {
+      "confirmArchive": "Apakah Anda yakin ingin mengarsipkan koleksi ini? Anda dapat membatalkan pengarsipannya nanti.",
+      "confirmUnarchive": "Apakah Anda yakin ingin membatalkan pengarsipan koleksi ini? Koleksi akan dipindahkan kembali ke daftar koleksi aktif.",
+      "archiveCollection": "Arsipkan Koleksi",
+      "confirmDelete": "Apakah Anda yakin ingin menghapus koleksi ini secara permanen? Tindakan ini tidak dapat dibatalkan.",
+      "selectAtLeastOne": "Silakan pilih setidaknya satu produk",
+      "created": "Koleksi berhasil dibuat",
+      "updated": "Koleksi berhasil diperbarui",
+      "unarchiveSuccess": "Koleksi berhasil dibatalkan dari arsip!",
+      "unarchiveError": "Gagal membatalkan arsip koleksi. Silakan coba lagi nanti.",
+      "copied": "Disalin!",
+      "taxMismatch": "Ketidakcocokan Pajak: Sebuah koleksi hanya dapat berisi produk yang semuanya Termasuk Pajak atau semuanya Belum Termasuk Pajak. Anda tidak dapat mencampurnya dalam bundel yang sama."
+    },
+    "archived": {
+      "title": "Koleksi yang Diarsipkan",
+      "subtitle": "Kelola koleksi Anda yang diarsipkan.",
+      "backToCollections": "Kembali ke Koleksi",
+      "emptyState": "Koleksi yang diarsipkan tidak ditemukan.",
+      "loading": "Memuat koleksi yang diarsipkan..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "Tautan Checkout",
+    "subtitle": "Kelola tautan pembayaran yang dapat digunakan kembali dengan informasi pelanggan yang telah diisi sebelumnya.",
+    "createLink": "Buat Tautan",
+    "archivedLinks": "Tautan yang Diarsipkan",
+    "emptyState": "Tautan checkout yang diarsipkan tidak ditemukan.",
+    "itemType": "Jenis Item",
+    "allTypes": "Semua Item",
+    "product": "Produk",
+    "collection": "Koleksi",
+    "productCollection": "Produk/Koleksi",
+    "actions": {
+      "edit": "Edit",
+      "archive": "Arsipkan",
+      "delete": "Hapus",
+      "copyLink": "Salin Tautan"
+    },
+    "messages": {
+      "confirmDelete": "Apakah Anda yakin ingin menghapus tautan checkout ini secara permanen? Tindakan ini tidak dapat dibatalkan.",
+      "confirmArchive": "Apakah Anda yakin ingin mengarsipkan tautan checkout ini? Anda dapat membatalkan pengarsipannya nanti.",
+      "deleteTitle": "Hapus Tautan Checkout",
+      "deleteConfirm": "Hapus Tautan",
+      "archiveTitle": "Arsipkan Tautan Checkout",
+      "archiveConfirm": "Arsipkan Tautan",
+      "unarchiveTitle": "Batalkan Arsip Tautan Checkout",
+      "unarchiveConfirm": "Batalkan Arsip Tautan",
+      "confirmUnarchive": "Apakah Anda yakin ingin membatalkan pengarsipan tautan checkout ini? Tautan akan dipindahkan kembali ke daftar tautan aktif.",
+      "unarchiveSuccess": "Tautan checkout berhasil dibatalkan dari arsip!",
+      "unarchiveError": "Gagal membatalkan arsip tautan checkout. Silakan coba lagi nanti."
+    }
+  },
+  "Orders": {
+    "title": "Pesanan",
+    "subtitle": "Lacak dan kelola pesanan pelanggan Anda.",
+    "stats": {
+      "totalOrders": "Total Pesanan",
+      "successfulOrders": "Pesanan Berhasil",
+      "pendingOrders": "Pesanan Tertunda"
+    },
+    "table": {
+      "id": "ID Pesanan",
+      "customer": "Pelanggan",
+      "email": "Email",
+      "amount": "Jumlah",
+      "status": "Status",
+      "date": "Tanggal",
+      "product": "Produk",
+      "deliveryStatus": "Status Pengiriman",
+      "license": "Kunci Lisensi"
+    },
+    "status": {
+      "pending": "Tertunda",
+      "succeeded": "Berhasil",
+      "failed": "Gagal",
+      "cancelled": "Dibatalkan"
+    },
+    "actions": {
+      "viewDetails": "Lihat Detail",
+      "filters": "Filter",
+      "editColumns": "Konfigurasi Kolom",
+      "toggleColumns": "Alihkan Visibilitas Kolom"
+    },
+    "filters": {
+      "search": "Cari berdasarkan email...",
+      "status": "Filter berdasarkan Status",
+      "all": "Semua Status"
+    }
+  },
+  "OrderDetail": {
+    "title": "Detail Pesanan",
+    "back": "Kembali ke daftar",
+    "sections": {
+      "overview": "Ikhtisar Pesanan",
+      "payment": "Informasi Pembayaran",
+      "customer": "Informasi Pelanggan",
+      "product": "Produk & Lisensi"
+    },
+    "fields": {
+      "id": "ID Pesanan",
+      "status": "Status",
+      "date": "Tanggal Dibuat",
+      "amount": "Total Jumlah",
+      "customer": "Pelanggan",
+      "email": "Email",
+      "product": "Produk",
+      "license": "Kunci Lisensi",
+      "noLicense": "Tidak ada kunci lisensi",
+      "deliveryStatus": "Status Pengiriman",
+      "customerId": "ID Pelanggan"
+    }
+  },
+  "ProductDetail": {
+    "title": "Detail Produk",
+    "backToProducts": "Kembali ke Produk",
+    "metrics": {
+      "totalRevenue": "Total Pendapatan",
+      "successfulPayments": "Pembayaran Berhasil",
+      "revenueLast30Days": "Pendapatan (30 hari terakhir)"
+    },
+    "transactions": {
+      "title": "Transaksi",
+      "amount": "Jumlah",
+      "status": "Status",
+      "paymentId": "ID Pembayaran",
+      "paymentMethod": "Metode Pembayaran",
+      "discount": "Diskon",
+      "date": "Tanggal (UTC)",
+      "refund": "Pengembalian Dana",
+      "actions": "Tindakan",
+      "noData": "Transaksi tidak tersedia"
+    },
+    "discounts": {
+      "title": "Diskon",
+      "noData": "Diskon tidak tersedia",
+      "code": "Kode Diskon",
+      "timesUsed": "Jumlah Penggunaan",
+      "totalSavings": "Total Penghematan",
+      "searchPlaceholder": "Cari kode diskon..."
+    },
+    "actions": {
+      "editColumns": "Konfigurasi Kolom",
+      "toggleColumns": "Alihkan Visibilitas Kolom",
+      "done": "Selesai"
+    }
+  }
+}

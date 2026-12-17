@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "Sök i katalogen...",
+    "allTypes": "Alla typer",
+    "noProducts": "Inga produkter hittades",
+    "hint": "Valda produkter kommer att vara synliga för dina kunder.",
+    "title": {
+      "add": "Lägg till produkt",
+      "edit": "Redigera produkt",
+      "list": "Produkter",
+      "listDesc": "Hantera dina produkter, licenser, planer och prisnivåer."
+    },
+    "documentation": "Dokumentation",
+    "sections": {
+      "details": "Produktdetaljer",
+      "detailsDesc": "Definiera produktnamn, skatteklassificering och varumärke som är associerat med produkten.",
+      "media": "Media och beskrivning",
+      "mediaDesc": "Lägg till bildmaterial och en kundvänd beskrivning för att visa upp din produkt.",
+      "pricing": "Prissättning",
+      "pricingDesc": "Engångsbetalning för din produkt.",
+      "entitlements": "Produktleverans",
+      "entitlementsDesc": "Konfigurera produktlänken och valfria inställningar för åtkomstbegränsning.",
+      "advanced": "Avancerade inställningar",
+      "advancedDesc": "Finjustera valfria inställningar som flexibla prismodeller, skattemodeller och metadata med nyckel-värdepar."
+    },
+    "fields": {
+      "searchPlaceholder": "Sök i papperskorgen...",
+      "productName": "Produktnamn",
+      "productNameDesc": "Ange namnet på produkten/prenumerationen.",
+      "brand": "Varumärke",
+      "brandPlaceholder": "Välj ett varumärke...",
+      "brandDesc": "Välj det varumärke som ska associeras med produkten.",
+      "taxCategory": "Skattekategori",
+      "taxCategoryDesc": "Ange den kategori som bäst beskriver din produkt/prenumeration.",
+      "description": "Produktbeskrivning",
+      "descriptionDesc": "Ange en kort beskrivning av din produkt.",
+      "image": "Produktbild",
+      "imageUpload": "Klicka för att ladda upp eller dra och släpp",
+      "imageSpec": "PNG, JPG eller WebP (Max. 10MB)",
+      "imageDesc": "Denna bild kommer att användas som produktbild i butiken, på kassasidan och på fakturor.",
+      "pricingType": "Pristyp",
+      "price": "Pris",
+      "priceDesc": "Ange priset på produkten/prenumerationen.",
+      "discount": "Tillämplig rabatt (%)",
+      "discountDesc": "Ange den rabatt som gäller för produkten/prenumerationen.",
+      "currency": "Valuta",
+      "currencyDesc": "Välj den primära valutan för denna produkt.",
+      "category": "Produktkategori",
+      "licenseKey": "Nedladdningsgränser och åtkomstkontroll",
+      "licenseKeyDesc": "Ställ in gränser för antal nedladdningar eller åtkomsttid.",
+      "hours": "Timmar",
+      "days": "Dagar",
+      "months": "Månader",
+      "years": "År",
+      "neverExpire": "Upphör aldrig",
+      "activationLimit": "Aktiveringsgräns",
+      "activationLimitTooltip": "Begränsa hur många gånger denna nyckel kan aktiveras.",
+      "unlimited": "Obegränsad",
+      "activationMessage": "Aktiveringsmeddelande",
+      "activationMessagePlaceholder": "Meddelande som visas för kunden efter aktivering...",
+      "activationMessageDesc": "Detta meddelande visas för kunder när de aktiverar sin licensnyckel som skickats via e-post.",
+      "unlimitedActivations": "Obegränsade aktiveringar",
+      "activations": "{count} aktiveringar",
+      "expiresIn": "Utgår: {value} {unit}",
+      "enterNumber": "Ange nummer",
+      "enterActivationLimit": "Ange aktiveringsgräns",
+      "limitAccess": "Aktivera åtkomstgränser",
+      "limitAccessDesc": "Begränsa hur många gånger eller hur länge en kund kan komma åt denna produkt.",
+      "accessExpiry": "Åtkomsttid",
+      "digitalDelivery": "Länk till produkt",
+      "digitalDeliveryDesc": "Tillhandahåll en åtkomstlänk till digitala tillgångar efter ett slutfört köp.",
+      "digitalLink": "Produktlänk",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "Nedladdningsgräns (lämna tomt för obegränsat)",
+      "expiryHours": "Utgång (lämna tomt för permanent)",
+      "taxInclusive": "Prissättning inklusive skatt",
+      "taxInclusiveDesc": "Aktivera detta alternativ för att inkludera tillämpliga skatter i det visade produktpriset.",
+      "taxCategories": {
+        "digital": "Digitala produkter (Designfiler, programvara, digitala tillgångar)",
+        "ebook": "E-bok / Digital bok (PDF-böcker, manualer, läroplaner)",
+        "edtech": "EdTech / Onlinekurser (Videoföreläsningar, inlärningsvägar, utbildning)"
+      },
+      "taxCategoryGuide": {
+        "title": "Guide för skattekategorier",
+        "description": "Att välja rätt kategori är avgörande. Solifyn Payments (vår Merchant of Record) använder detta för att beräkna exakt moms/försäljningsskatt baserat på din kunds plats.",
+        "digitalProducts": {
+          "label": "Digitala produkter",
+          "desc": "Universell kategori för nedladdningsbara engångsköp som förinställningar, grafik, musik eller kodexempel."
+        },
+        "ebook": {
+          "label": "E-bok",
+          "desc": "Digitala böcker (PDF, EPUB, MOBI). Många regioner som EU erbjuder lägre skattesatser för denna kategori."
+        },
+        "edtech": {
+          "label": "Edtech",
+          "desc": "Systematisk onlineutbildning, strukturerade kurser med inlärningsvägar, tester eller interaktiva lärplattformar."
+        }
+      },
+      "taxConfirmTitle": "Aktivera prissättning inklusive skatt?",
+      "taxConfirmDesc": "Är du säker på att du vill aktivera prissättning inklusive skatt? Om du aktiverar detta alternativ inkluderas tillämpliga skatter i det visade produktpriset. Skatter varierar beroende på kundens plats.",
+      "emailConfirmTitle": "Aktivera e-postleverans?",
+      "emailConfirmDesc": "Är du säker på att du vill aktivera e-postleverans? Dina kunder kommer att få produkten digitalt via e-post efter ett slutfört köp."
+    },
+    "placeholders": {
+      "productName": "t.ex. Framer-mall",
+      "description": "t.ex. En Framer-mall för ditt nästa projekt",
+      "category": "Ny kategori (t.ex. 3D Blender-kurs)"
+    },
+    "units": {
+      "hours": "Timmar",
+      "days": "Dagar",
+      "months": "Månader",
+      "years": "År"
+    },
+    "pricingTypes": {
+      "single": "Engångsbetalning",
+      "singleDesc": "Ta ut en engångsavgift",
+      "one_time": "Engångs",
+      "subscription": "Prenumeration",
+      "subscriptionDesc": "Ta ut en löpande avgift",
+      "renewal": "Prenumeration",
+      "usage": "Användningsbaserad fakturering",
+      "usageDesc": "Debitera baserat på resursförbrukning"
+    },
+    "product": "Produkt",
+    "price": "Pris",
+    "createdAt": "Skapad den",
+    "taxCategory": "Skattekategori",
+    "actions": "Åtgärder",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "Filen är för stor (Max 10MB)",
+      "nameRequired": "Produktnamn krävs",
+      "taxCategoryRequired": "Välj en skattekategori",
+      "minPrice": "Minsta pris är 1",
+      "required": "Krävs",
+      "metersRequired": "Minst en användningsmätare måste vara kopplad."
+    }
+  },
+  "Discounts": {
+    "loading": "Hämtar rabatter...",
+    "title": {
+      "list": "Rabatter",
+      "listDesc": "Hantera kampanjkoder och specialerbjudanden för dina produkter.",
+      "create": "Skapa rabatt",
+      "edit": "Redigera rabatt",
+      "editDesc": "Uppdatera information om din kampanjkod."
+    },
+    "searchPlaceholder": "Sök efter kod eller namn...",
+    "table": {
+      "discount": "Rabatt",
+      "code": "Kod",
+      "type": "Typ",
+      "amount": "Värde",
+      "name": "Namn",
+      "usage": "Användning",
+      "status": "Status",
+      "timesUsed": "Antal gånger använd",
+      "expiresAt": "Utgår den",
+      "actions": "Åtgärder"
+    },
+    "fields": {
+      "name": "Rabattnamn",
+      "nameDesc": "Ange en identifierare för din rabattkod. t.ex. Early Bird-erbjudande",
+      "code": "Rabattkod",
+      "codeDesc": "Upp till 32 tecken, endast siffror och bokstäver. Lämna tomt för att generera automatiskt.",
+      "type": "Rabatttyp",
+      "amount": "Rabattbelopp",
+      "amountPercentage": "Rabatt i procent",
+      "amountDescPercentage": "Detta blir den procentuella rabatt som kupongen ger. t.ex. 10%",
+      "amountDescFixed": "Fast belopp i USD (t.ex. 5.00 för $5.00)",
+      "usageLimit": "Begränsa antal inlösen",
+      "usageLimitDesc": "Begränsa hur många gånger denna rabatt kan lösas in.",
+      "subscriptionCycles": "Prenumerationscykler",
+      "subscriptionCyclesDesc": "Ställ in rabatt för specifika betalningscykler för prenumerationer.",
+      "expiresAt": "Utgångsdatum",
+      "expiresAtDesc": "Ställ in ett utgångsdatum för rabatten.",
+      "restrictedTo": "Begränsa till valda produkter",
+      "restrictedToDesc": "Vill du inte att den här rabatten ska gälla alla produkter och priser? Välj vilka här.",
+      "preserveOnPlanChange": "Behåll rabatt vid byte av plan",
+      "preserveOnPlanChangeDesc": "Håll denna rabatt aktiv när en prenumeration byter plan."
+    },
+    "sections": {
+      "details": "Information om rabattkod",
+      "detailsDesc": "Konfigurera grundläggande rabattegenskaper.",
+      "usage": "Gränser för användning och utgång",
+      "usageDesc": "Styr hur och när rabatten används."
+    },
+    "placeholders": {
+      "name": "t.ex. Early Bird-erbjudande",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "Obestämd"
+    },
+    "filters": {
+      "allStatus": "Alla statusar",
+      "active": "Aktiv",
+      "expired": "Utgått",
+      "allTypes": "Alla typer",
+      "flat": "Fast belopp",
+      "fixed_amount": "Fast belopp",
+      "label": "Filter",
+      "search": "Sök",
+      "type": "Typ",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Aktiv",
+      "expired": "Utgått",
+      "unknown": "Okänd"
+    },
+    "types": {
+      "percentage": "Procent",
+      "flat": "Fast belopp",
+      "fixed_amount": "Fast belopp"
+    },
+    "actions": {
+      "create": "Skapa rabatt",
+      "save": "Spara ändringar",
+      "cancel": "Avbryt",
+      "processing": "Behandlar...",
+      "documentation": "Dokumentation",
+      "generateCode": "Generera slumpmässig kod",
+      "delete": "Ta bort rabatt",
+      "deleteConfirm": "Är du säker på att du vill ta bort denna rabatt? Denna åtgärd kan inte ångras.",
+      "deletePermanently": "Ta bort permanent",
+      "noDiscounts": "Inga rabatter hittades. Skapa din första för att börja marknadsföra!",
+      "selectDateRange": "Välj datumintervall",
+      "editColumns": "Konfigurera kolumner",
+      "toggleColumns": "Växla kolumnsynlighet"
+    },
+    "errors": {
+      "amountRequired": "Belopp krävs",
+      "amountMin": "Beloppet måste vara minst 0",
+      "percentageMax": "Procentsatsen får inte överstiga 100%",
+      "codeMin": "Koden måste vara minst 3 tecken",
+      "global": "Något gick fel"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "Namn krävs"
+    },
+    "title": {
+      "list": "Kollektioner"
+    },
+    "subtitle": "Bunta ihop flera produkter till ett enda köp.",
+    "createTitle": "Skapa ny kollektion",
+    "editTitle": "Redigera kollektion",
+    "empty": "Inga kollektioner än. Skapa en nu!",
+    "errors": {
+      "brandMismatch": "Varumärkeskonflikt",
+      "brandMismatchDesc": "I Live-läget måste alla produkter i en kollektion tillhöra samma varumärke för att säkerstänerställa en konsekvent kassaupplevelse.",
+      "taxIncompatible": "Inkompatibel skattestatus",
+      "taxIncompatibleDesc": "Alla produkter i en enskild kollektion måste ha samma status för om skatt är inkluderad/exkluderad. Välj produkter som matchar skattestatusen för din först valda produkt.",
+      "understand": "Jag förstår"
+    },
+    "table": {
+      "name": "Kollektionsnamn",
+      "price": "Totalt värde",
+      "products": "Antal produkter",
+      "status": "Status",
+      "archivedAt": "Arkiverad den",
+      "actions": "Åtgärder",
+      "productCollection": "Produkt/Kollektion"
+    },
+    "sections": {
+      "details": "Kollektionsdetaljer",
+      "detailsDesc": "Definiera kollektionens namn, beskrivning och andra detaljer.",
+      "products": "Produktauswahl",
+      "image": "Kollektionsbild"
+    },
+    "checkoutLink": "Kassalänk",
+    "checkoutLinkDesc": "Dela den här länken med dina kunder för att låta dem köpa hela kollektionen på en gång.",
+    "fields": {
+      "name": "Kollektionsnamn",
+      "namePlaceholder": "t.ex. Startpaket",
+      "description": "Kort beskrivning",
+      "descriptionPlaceholder": "Ange en kort beskrivning för detta paket.",
+      "image": "Omslagsbild",
+      "imageUpload": "Ladda upp omslagsbild",
+      "products": "Produkter i paketet",
+      "searchProducts": "Sök produkter...",
+      "productsDesc": "Sök och välj minst en produkt att lägga till i detta paket.",
+      "checkoutUrl": "Kassa-URL",
+      "searchPlaceholder": "Sök kollektioner...",
+      "noDescription": "Ingen beskrivning",
+      "selectBrand": "Välj varumärke",
+      "addProduct": "Lägg till produkt i kollektion",
+      "addedProducts": "Tillagda produkter ({count})",
+      "noProducts": "Inga produkter har lagts till än. Välj en produkt ovan för att börja bygga din kollektion.",
+      "count_simple": "{count} produkter har lagts till i denna kollektion",
+      "basicInfo": "Grundläggande information om din kollektion",
+      "chooseBrand": "Välj ett varumärke",
+      "searchProduct": "Sök efter en produkt..."
+    },
+    "tabs": {
+      "exclusive": "Exklusive skatt",
+      "inclusive": "Inklusive skatt"
+    },
+    "stats": {
+      "count": "Produkter i paketet",
+      "count_simple": "{count} produkter",
+      "value": "Uppskattat värde",
+      "selected": "{count} valda"
+    },
+    "actions": {
+      "create": "Skapa kollektion",
+      "edit": "Redigera",
+      "creating": "Skapar...",
+      "save": "Spara ändringar",
+      "editColumns": "Konfigurera kolumner",
+      "toggleColumns": "Växla kolumnsynlighet",
+      "saving": "Sparar...",
+      "generating": "Genererar...",
+      "archive": "Arkivera",
+      "unarchive": "Avarkivera",
+      "duplicate": "Duplicera",
+      "copyToLive": "Kopiera till Live-läge",
+      "cancel": "Avbryt",
+      "delete": "Ta bort",
+      "search": "Sök artiklar...",
+      "copyLink": "Kopiera länk",
+      "copied": "Kopierat!",
+      "uploadImage": "Ladda upp bild"
+    },
+    "messages": {
+      "confirmArchive": "Är du säker på att du vill arkivera denna kollektion? Du kan avarkivera den senare.",
+      "confirmUnarchive": "Är du säker på att du vill avarkivera denna kollektion? Den kommer att flyttas tillbaka till listan över aktiva kollektioner.",
+      "archiveCollection": "Arkivera kollektion",
+      "confirmDelete": "Är du säker på att du vill ta bort denna kollektion permanent? Denna åtgärd kan inte ångras.",
+      "selectAtLeastOne": "Välj minst en produkt",
+      "created": "Kollektionen har skapats",
+      "updated": "Kollektionen har uppdaterats",
+      "unarchiveSuccess": "Kollektionen har avarkiverats!",
+      "unarchiveError": "Det gick inte att avarkivera kollektionen. Försök igen senare.",
+      "copied": "Kopierat!",
+      "taxMismatch": "Skatteinkompatibilitet: En kollektion kan endast innehålla produkter som antingen alla är inklusive skatt eller alla exklusive skatt. Du kan inte blanda dem i samma paket."
+    },
+    "archived": {
+      "title": "Arkiverade kollektioner",
+      "subtitle": "Hantera dina arkiverade kollektioner.",
+      "backToCollections": "Tillbaka till kollektioner",
+      "emptyState": "Inga arkiverade kollektioner hittades.",
+      "loading": "Laddar arkiverade kollektioner..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "Kassalänkar",
+    "subtitle": "Hantera återanvändbara betalningslänkar med förifyylld kundinformation.",
+    "createLink": "Skapa länk",
+    "archivedLinks": "Arkiverade länkar",
+    "emptyState": "Inga arkiverade kassalänkar hittades.",
+    "itemType": "Artikeltyp",
+    "allTypes": "Alla artiklar",
+    "product": "Produkt",
+    "collection": "Kollektion",
+    "productCollection": "Produkt/Kollektion",
+    "actions": {
+      "edit": "Redigera",
+      "archive": "Arkivera",
+      "delete": "Ta bort",
+      "copyLink": "Kopiera länk"
+    },
+    "messages": {
+      "confirmDelete": "Är du säker på att du vill ta bort denna kassalänk permanent? Denna åtgärd kan inte ångras.",
+      "confirmArchive": "Är du säker på att du vill arkivera denna kassalänk? Du kan avarkivera den senare.",
+      "deleteTitle": "Ta bort kassalänk",
+      "deleteConfirm": "Ta bort länk",
+      "archiveTitle": "Arkivera kassalänk",
+      "archiveConfirm": "Arkivera länk",
+      "unarchiveTitle": "Avarkivera kassalänk",
+      "unarchiveConfirm": "Avarkivera länk",
+      "confirmUnarchive": "Är du säker på att du vill avarkivera denna kassalänk? Den kommer att flyttas tillbaka till listan över aktiva länkar.",
+      "unarchiveSuccess": "Kassalänken har avarkiverats!",
+      "unarchiveError": "Det gick inte avarkivera kassalänken. Försök igen senare."
+    }
+  },
+  "Orders": {
+    "title": "Beställningar",
+    "subtitle": "Spåra och hantera dina kundbeställningar.",
+    "stats": {
+      "totalOrders": "Totala beställningar",
+      "successfulOrders": "Lyckade beställningar",
+      "pendingOrders": "Väntande beställningar"
+    },
+    "table": {
+      "id": "Beställnings-ID",
+      "customer": "Kund",
+      "email": "E-post",
+      "amount": "Belopp",
+      "status": "Status",
+      "date": "Datum",
+      "product": "Produkt",
+      "deliveryStatus": "Leveransstatus",
+      "license": "Licensnyckel"
+    },
+    "status": {
+      "pending": "Väntande",
+      "succeeded": "Lyckades",
+      "failed": "Misslyckades",
+      "cancelled": "Avbruten"
+    },
+    "actions": {
+      "viewDetails": "Visa detaljer",
+      "filters": "Filter",
+      "editColumns": "Konfigurera kolumner",
+      "toggleColumns": "Växla kolumnsynlighet"
+    },
+    "filters": {
+      "search": "Sök efter e-post...",
+      "status": "Filtrera efter status",
+      "all": "Alla statusar"
+    }
+  },
+  "OrderDetail": {
+    "title": "Beställningsdetaljer",
+    "back": "Tillbaka till listan",
+    "sections": {
+      "overview": "Beställningsöversikt",
+      "payment": "Betalningsinformation",
+      "customer": "Kundinformation",
+      "product": "Produkt & Licens"
+    },
+    "fields": {
+      "id": "Beställnings-ID",
+      "status": "Status",
+      "date": "Skapad datum",
+      "amount": "Totalbelopp",
+      "customer": "Kund",
+      "email": "E-post",
+      "product": "Produkt",
+      "license": "Licensnyckel",
+      "noLicense": "Ingen licensnyckel",
+      "deliveryStatus": "Leveransstatus",
+      "customerId": "Kund-ID"
+    }
+  },
+  "ProductDetail": {
+    "title": "Produktdetaljer",
+    "backToProducts": "Tillbaka till produkter",
+    "metrics": {
+      "totalRevenue": "Totala intäkter",
+      "successfulPayments": "Lyckade betalningar",
+      "revenueLast30Days": "Intäkter (Senaste 30 dagarna)"
+    },
+    "transactions": {
+      "title": "Transaktioner",
+      "amount": "Belopp",
+      "status": "Status",
+      "paymentId": "Betalnings-ID",
+      "paymentMethod": "Betalningsmetod",
+      "discount": "Rabatt",
+      "date": "Datum (UTC)",
+      "refund": "Återbetalning",
+      "actions": "Åtgärder",
+      "noData": "Inga transaktioner tillgängliga"
+    },
+    "discounts": {
+      "title": "Rabatter",
+      "noData": "Inga rabatter tillgängliga",
+      "code": "Rabattkod",
+      "timesUsed": "Antal användningar",
+      "totalSavings": "Total besparing",
+      "searchPlaceholder": "Sök rabattkod..."
+    },
+    "actions": {
+      "editColumns": "Konfigurera kolumner",
+      "toggleColumns": "Växla kolumnsynlighet",
+      "done": "Klar"
+    }
+  }
+}

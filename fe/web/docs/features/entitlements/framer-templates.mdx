@@ -1,0 +1,44 @@
+---
+title: "Automate Framer Template Delivery"
+sidebarTitle: "Framer Access"
+description: "Sell access to single-use Framer Remix links as a product benefit"
+---
+
+With Solifyn, you can easily sell access to private Framer templates. When a customer purchases a product with Framer Access enabled, the system automatically creates a pending grant, prompts them to claim their access, and generates a secure, single-use Framer Remix link that allows them to copy the template into their own Framer dashboard.
+
+- **Single-Use Remix Links**: Customers receive a unique, single-use remix link to protect your Framer templates from unauthorized sharing.
+- **Granular Template Management**: Upload multiple Framer templates and map them to different products or configurations.
+- **Webhook Alerts**: Receive real-time events for every stage of the grant delivery lifecycle (created, delivered, failed, revoked).
+
+---
+
+## 1. Creating Framer Templates
+
+Before you can attach a Framer template to a product, you must register it in your Solifyn Merchant Dashboard:
+
+1. Navigate to **Entitlements** in your dashboard.
+2. Click **Create Entitlement** and select **Framer Template Remix** as the type.
+3. Click the **Create new Framer template** button.
+4. Fill in the **Template Name**, the official **Remix Link** (from your Framer project settings), and an optional description.
+5. Click **Create template** to save.
+
+---
+
+## 2. Configuring Products with Framer Access
+
+To link a Framer template to a product:
+
+1. When creating or editing a [Product](/features/products), look for the **Entitlements** section.
+2. Toggle **Framer Template Access** to enabled (`hasFramerAccess = true`).
+3. Select the target **Framer Template** you registered.
+4. Customize the **Framer Entitlement Name** (which is shown to customers upon checkout).
+5. Save the product.
+
+---
+
+## 3. Customer Claim Flow
+
+1. After completing a successful checkout, the customer is shown a **Claim Framer Template** button on the checkout success page.
+2. They are also sent an order confirmation email or can access their customer portal to claim access.
+3. When the customer clicks **Claim**, Solifyn generates a secure proxy redirect, marks the entitlement grant status as `DELIVERED`, and dispatches the `entitlement_grant.delivered` webhook event.
+4. The customer is redirected directly to Framer to copy the project template into their account.

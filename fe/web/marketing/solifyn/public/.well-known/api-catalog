@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.solifyn.com",
+      "service-desc": [
+        {
+          "href": "https://docs.solifyn.com/openapi.yaml",
+          "type": "application/yaml"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://docs.solifyn.com",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.solifyn.com/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

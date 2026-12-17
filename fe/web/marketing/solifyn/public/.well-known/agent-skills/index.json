@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "solifyn-payments",
+      "type": "skill-md",
+      "description": "Exposes functions to create checkout links, validate/activate/deactivate license keys, check customer details, manage subscription products and seat-based add-ons on the Solifyn platform.",
+      "url": "/.well-known/agent-skills/payments/SKILL.md",
+      "digest": "sha256:d1c25b8fce615d74b3753adb2f463a972ee8cc0b165c9d625963a034278286b5"
+    }
+  ]
+}

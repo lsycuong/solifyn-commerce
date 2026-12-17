@@ -1,0 +1,14 @@
+packages:
+  - 'web/*'
+  - 'packages/*'
+  - 'web/marketing/solifyn'
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  keytar: true
+  msgpackr-extract: true
+  msw: true
+  puppeteer: true
+  sharp: true
+  unrs-resolver: true

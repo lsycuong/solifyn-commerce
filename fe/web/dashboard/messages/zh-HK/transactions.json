@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "付款管理",
+    "subtitle": "追蹤和管理您交易中的收入。",
+    "stats": {
+      "volume": "總交易額",
+      "successRate": "成功率",
+      "avgAmount": "平均金額"
+    },
+    "table": {
+      "id": "付款 ID",
+      "customer": "客戶",
+      "amount": "金額",
+      "status": "狀態",
+      "date": "建立日期",
+      "method": "付款方式",
+      "refund": "退款",
+      "pricingType": "計費類型"
+    },
+    "filters": {
+      "search": "按 ID 或電郵搜尋...",
+      "status": "狀態",
+      "allStatuses": "所有狀態",
+      "dateRange": "日期範圍",
+      "filterBy": "篩選條件：",
+      "loading": "正在載入交易...",
+      "noData": "未尋找到該客戶的交易記錄"
+    },
+    "loading": "正在載入交易...",
+    "empty": "未尋找到交易記錄",
+    "status": {
+      "succeeded": "成功",
+      "failed": "失敗",
+      "pending": "處理中",
+      "created": "已建立",
+      "processing": "進行中",
+      "cancelled": "已取消",
+      "refunded": "已退款",
+      "requires_payment_method": "需要付款方式",
+      "requires_customer_action": "需要客戶操作",
+      "requires_merchant_action": "需要名義商家操作",
+      "requires_confirmation": "需要確認",
+      "requires_capture": "需要請款",
+      "partially_refunded": "部分退款",
+      "unknown": "未知"
+    },
+    "details": {
+      "title": "付款詳情",
+      "customerInfo": "客戶資訊",
+      "paymentInfo": "付款資訊",
+      "metadata": "元數據",
+      "noMetadata": "未提供附加元數據",
+      "downloadInvoice": "下載帳單",
+      "payments": "付款歷史",
+      "refunds": "退款記錄"
+    },
+    "refund": {
+      "modalTitle": "交易退款",
+      "issueRefund": "發起退款",
+      "issueRefundSubtitle": "指定退款金額。預設為全額退款。",
+      "chooseType": "選擇退款類型",
+      "fullRefund": "全額退款",
+      "fullRefundDesc": "將全部金額退還給客戶。",
+      "partialRefund": "部分退款",
+      "partialRefundDesc": "選擇要退款的特定產品和金額。",
+      "refundAmount": "退款金額",
+      "originalTotal": "原始總額",
+      "reasonLabel": "退款原因（選填）",
+      "reasonPlaceholder": "例如：客戶改變了主意",
+      "confirmBtn": "確認退款",
+      "itemsTitle": "選擇要退款的項目",
+      "amountToRefund": "待退款金額",
+      "max": "最大值",
+      "successMessage": "退款處理成功",
+      "errorLoadingItems": "載入交易項目時出錯",
+      "invalidAmountError": "請輸入有效的退款金額。",
+      "processingError": "處理退款失敗。請重試。",
+      "back": "返回"
+    },
+    "actions": {
+      "editColumns": "編輯欄位",
+      "toggleColumns": "切換欄位",
+      "initiateRefund": "發起退款",
+      "clear": "清除",
+      "filter": "篩選",
+      "filters": "篩選器",
+      "close": "關閉",
+      "cancel": "取消",
+      "selectDateRange": "選擇日期範圍",
+      "buildReport": "產生報告",
+      "downloadInvoice": "帳單"
+    },
+    "breakdown": {
+      "title": "費用明細",
+      "payment": "付款金額",
+      "refund": "退款金額",
+      "tax": "稅費",
+      "taxReversal": "退稅",
+      "fees": "手續費",
+      "paymentFees": "付款手續費",
+      "refundFees": "退款手續費",
+      "netAmount": "淨額",
+      "serviceFees": "服務費",
+      "paymentProcessing": "付款處理費",
+      "applicationFee": "應用程式費",
+      "processingPlatform": "處理與平台費",
+      "crossBorder": "跨境交易費",
+      "orchestration": "支付編排費",
+      "billing": "計費服務費",
+      "fixedCard": "固定刷卡手續費",
+      "radarFee": "Radar 風控費",
+      "fraudScreening": "欺詐篩查費"
+    },
+    "sidebar": {
+      "transactionDetails": "交易詳情",
+      "cardInformation": "卡片資訊",
+      "customerDetails": "客戶詳情",
+      "products": "產品",
+      "businessDetails": "業務詳情",
+      "paymentId": "付款 ID",
+      "paymentDate": "付款日期",
+      "paymentMethod": "付款方式",
+      "paymentType": "付款類型",
+      "settlementAmount": "結算金額",
+      "settlementTax": "結算稅費",
+      "paymentMethodType": "付款方式類型",
+      "cardLastFour": "卡號後四位",
+      "cardNetwork": "卡組織",
+      "cardType": "卡片類型",
+      "customerId": "客戶 ID",
+      "membershipId": "會員 ID",
+      "customerName": "客戶姓名",
+      "customerEmail": "客戶電郵",
+      "billingInfo": "帳單資訊",
+      "businessId": "商戶 ID",
+      "businessName": "商戶名稱",
+      "product": "產品",
+      "qty": "數量",
+      "price": "價格",
+      "oneTime": "一次性",
+      "subscription": "訂閱",
+      "usage": "按量計費"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "每頁行數",
+      "viewing": "正在檢視"
+    },
+    "reports": {
+      "title": "建立付款報告",
+      "subtitle": "在下方自訂您希望包含在報告中的數據。",
+      "presets": {
+        "last30Days": "最近 30 天",
+        "monthToDate": "本月至今",
+        "weekToDate": "本週至今",
+        "thisMonth": "本月",
+        "lastMonth": "上個月",
+        "yearToDate": "今年至今",
+        "lastYear": "去年"
+      },
+      "download": "下載報告",
+      "presetsTitle": "預設範圍",
+      "actions": {
+        "clear": "清除",
+        "applyRange": "套用範圍",
+        "generateReport": "產生報告",
+        "cancel": "取消"
+      },
+      "days": {
+        "su": "日",
+        "mo": "一",
+        "tu": "二",
+        "we": "三",
+        "th": "四",
+        "fr": "五",
+        "sa": "六"
+      },
+      "sections": {
+        "paymentMethod": "付款方式：",
+        "status": "狀態：",
+        "country": "按國家/地區篩選：",
+        "dateRange": "選擇日期範圍：",
+        "period": "報告週期",
+        "periodDesc": "選擇所產生報告的日期範圍。",
+        "refinement": "數據精細化",
+        "refinementDesc": "套用細粒度篩選器以縮小報告數據範圍。"
+      },
+      "methods": {
+        "all": "全部方式",
+        "card": "銀行卡",
+        "wallets": "電子錢包",
+        "bnpl": "先買後付 (BNPL)",
+        "other": "其他"
+      }
+    },
+    "Entitlements": {
+      "title": "權益配置",
+      "digitalDelivery": "數位化交付",
+      "licenseKey": "許可證密鑰",
+      "availableDownload": "可供下載",
+      "readyActivation": "可供激活",
+      "filesCount": "{count} 個檔案",
+      "view": "檢視",
+      "modal": {
+        "filesTitle": "數位資產",
+        "licenseTitle": "許可證詳情",
+        "downloadAsset": "下載資產",
+        "activeKey": "目前有效密鑰",
+        "copyToClipboard": "複製到剪貼簿",
+        "securelyStored": "此許可證密鑰已安全儲存。如果客戶尚未收到，您可以將此密鑰分享給客戶。",
+        "copied": "已複製！"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "退款管理",
+    "subtitle": "追蹤和管理客戶退款",
+    "stats": {
+      "totalRefunded": "總退款額 (本月)",
+      "successRate": "退款成功率",
+      "pendingReviews": "待審核退款",
+      "needsAction": "需採取行動",
+      "allClear": "無異常項"
+    },
+    "table": {
+      "refundId": "退款 ID",
+      "paymentId": "付款 ID",
+      "amount": "金額",
+      "status": "狀態",
+      "date": "日期"
+    },
+    "filters": {
+      "search": "按 ID 搜尋...",
+      "status": "狀態",
+      "allStatuses": "所有狀態",
+      "dateRange": "日期範圍",
+      "filterBy": "篩選條件",
+      "apply": "套用",
+      "clear": "清除",
+      "loading": "正在載入退款...",
+      "empty": "未尋找到該客戶的退款記錄",
+      "succeeded": "成功",
+      "pending": "處理中",
+      "failed": "失敗",
+      "review": "審核中"
+    },
+    "actions": {
+      "buildReport": "產生報告",
+      "downloadReceipt": "下載憑證 (PDF)",
+      "officialReceipt": "官方憑證",
+      "editColumns": "編輯欄位",
+      "toggleColumns": "切換欄位"
+    },
+    "syncing": "正在同步數據...",
+    "noRefunds": "未尋找到退款記錄",
+    "details": {
+      "title": "退款詳情",
+      "amount": "金額",
+      "paymentId": "付款 ID",
+      "createdAt": "建立時間",
+      "reason": "原因 / 備註",
+      "partial": "部分退款",
+      "full": "全額退款",
+      "refundType": "退款類型",
+      "identity": "交易標識",
+      "timeline": "執行時間線",
+      "initiated": "退款已發起",
+      "processed": "退款已處理",
+      "completed": "退款已完成",
+      "finalized": "退款已終結"
+    },
+    "reports": {
+      "title": "退款報告",
+      "subtitle": "為您退款數據建置自訂報告。",
+      "presets": {
+        "last30Days": "最近 30 天",
+        "monthToDate": "本月至今",
+        "weekToDate": "本週至今",
+        "thisMonth": "本月",
+        "lastMonth": "上個月",
+        "yearToDate": "今年至今",
+        "lastYear": "去年"
+      },
+      "download": "下載報告",
+      "presetsTitle": "預設範圍",
+      "actions": {
+        "clear": "清除",
+        "applyRange": "套用範圍",
+        "generateReport": "產生報告",
+        "cancel": "取消"
+      },
+      "days": {
+        "su": "日",
+        "mo": "一",
+        "tu": "二",
+        "we": "三",
+        "th": "四",
+        "fr": "五",
+        "sa": "六"
+      },
+      "sections": {
+        "paymentMethod": "付款方式：",
+        "status": "狀態：",
+        "country": "按國家/地區篩選：",
+        "dateRange": "選擇日期範圍：",
+        "period": "報告週期",
+        "periodDesc": "選擇所產生報告的日期範圍。",
+        "refinement": "數據精細化",
+        "refinementDesc": "套用細粒度篩選器以縮小報告數據範圍。"
+      }
+    }
+  },
+  "Disputes": {
+    "title": "爭議糾紛",
+    "subtitle": "追蹤和管理目前處於爭議或申訴狀態的交易。",
+    "syncing": "正在同步數據...",
+    "empty": "未尋找到爭議或預警記錄",
+    "stats": {
+      "totalDisputed": "總爭議金額",
+      "resolutionRate": "解決率",
+      "activeDisputes": "活躍的爭議",
+      "totalAlerted": "總預警金額",
+      "totalAlerts": "總預警數",
+      "needsMonitoring": "需要監控",
+      "allResolved": "全部已解決",
+      "earlyWarnings": "早期預警",
+      "noAlerts": "無預警"
+    },
+    "tabs": {
+      "disputes": "爭議糾紛",
+      "alerts": "風控預警"
+    },
+    "messages": {
+      "draftSaved": "草稿儲存成功！",
+      "evidenceSubmitted": "抗辯證據提交成功！"
+    },
+    "table": {
+      "disputeId": "爭議 ID",
+      "alertId": "預警 ID",
+      "paymentId": "付款 ID",
+      "amount": "金額",
+      "status": "狀態",
+      "stage": "階段",
+      "type": "類型",
+      "needsResponseBy": "抗辯截止日期",
+      "date": "日期"
+    },
+    "details": {
+      "title": "爭議詳情",
+      "context": "爭議上下文",
+      "originalPayment": "原始付款",
+      "createdDate": "建立日期",
+      "responseDeadline": "抗辯截止日期",
+      "resolutionEvidence": "爭議解決方案證據",
+      "claimReason": "申訴原因",
+      "updateEvidence": "更新證據",
+      "closeDetails": "關閉詳情"
+    },
+    "filters": {
+      "search": "按爭議 ID 或付款 ID 搜尋...",
+      "status": "篩選狀態",
+      "stage": "篩選階段",
+      "all": "全部"
+    },
+    "status": {
+      "dispute_opened": "已開啟",
+      "dispute_expired": "已逾期",
+      "dispute_accepted": "已接受爭議",
+      "dispute_cancelled": "已取消",
+      "dispute_challenged": "已提出抗辯",
+      "dispute_won": "抗辯勝訴",
+      "dispute_lost": "抗辯敗訴",
+      "needs_response": "待回應",
+      "under_review": "審核中",
+      "won": "勝訴",
+      "lost": "敗訴",
+      "closed": "已關閉",
+      "warning_needs_response": "警告：待回應",
+      "warning_under_review": "警告：審核中",
+      "warning_closed": "警告：已關閉",
+      "unknown": "未知"
+    },
+    "stage": {
+      "pre_dispute": "爭議前階段",
+      "dispute": "正式爭議階段",
+      "pre_arbitration": "仲裁前階段"
+    },
+    "actions": {
+      "editColumns": "編輯欄位",
+      "toggleColumns": "切換欄位",
+      "buildReport": "產生報告"
+    },
+    "reports": {
+      "title": "建立爭議報告",
+      "subtitle": "在下方自訂您希望包含在報告中的數據。",
+      "presets": {
+        "last30Days": "最近 30 天",
+        "monthToDate": "本月至今",
+        "weekToDate": "本週至今",
+        "thisMonth": "本月",
+        "lastMonth": "上個月",
+        "yearToDate": "今年至今",
+        "lastYear": "去年"
+      },
+      "download": "下載報告",
+      "presetsTitle": "預設範圍",
+      "actions": {
+        "clear": "清除",
+        "applyRange": "套用範圍",
+        "generateReport": "產生報告",
+        "cancel": "取消"
+      },
+      "days": {
+        "su": "日",
+        "mo": "一",
+        "tu": "二",
+        "we": "三",
+        "th": "四",
+        "fr": "五",
+        "sa": "六"
+      },
+      "sections": {
+        "paymentMethod": "付款方式：",
+        "status": "狀態：",
+        "country": "按國家/地區篩選：",
+        "dateRange": "選擇日期範圍：",
+        "period": "報告週期",
+        "periodDesc": "選擇所產生報告的日期範圍。",
+        "refinement": "數據精細化",
+        "refinementDesc": "套用細粒度篩選器以縮小報告數據範圍。"
+      },
+      "methods": {
+        "all": "全部"
+      }
+    },
+    "evidenceModal": {
+      "title": "提交爭議抗辯證據",
+      "description": "請提供詳細資訊以對該項爭議提出抗辯。",
+      "customerDetails": "客戶詳細資訊",
+      "fullName": "姓名全稱",
+      "emailAddress": "電子郵件地址",
+      "billingAddress": "帳單地址",
+      "fullNamePlaceholder": "張三",
+      "emailPlaceholder": "customer@example.com",
+      "billingPlaceholder": "香港九龍某某路 123 號",
+      "serviceInformation": "服務資訊",
+      "productDescription": "產品描述",
+      "serviceDeliveryDate": "服務交付日期",
+      "productDescriptionPlaceholder": "高級分析服務月度訂閱...",
+      "evidencePolicies": "證據與合規政策",
+      "accessActivityLog": "存取活動日誌 (IP/時間戳記)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "客戶溝通記錄 (JPEG/PDF)",
+      "refundPolicyDisclosure": "退款政策披露說明",
+      "refundPolicyPlaceholder": "可在 14 天內申請退款...",
+      "refundPolicyDocument": "退款政策文件",
+      "cancellationPolicyDisclosure": "取消政策披露說明",
+      "cancellationPolicyPlaceholder": "所有銷售均為最終銷售...",
+      "cancellationPolicyDocument": "取消政策文件",
+      "additionalContext": "補充說明",
+      "notesPlaceholder": "任何有助於抗辯勝訴的補充說明...",
+      "otherEvidence": "其他證據（收據、帳單等）",
+      "accuracyWarning": "請在最終提交前確保所有數據的準確性。",
+      "saveDraft": "儲存草稿",
+      "saving": "正在儲存...",
+      "submitProcessor": "提交給支付處理商",
+      "submitting": "正在提交...",
+      "required": "必填",
+      "failedToUpdate": "更新證據失敗",
+      "failedToSubmit": "提交證據失敗",
+      "confirmSubmitTitle": "確認提交證據？",
+      "confirmSubmit": "您確定要提交嗎？一經提交，您將無法執行任何進一步的編輯。"
+    }
+  },
+  "RefundRequests": {
+    "title": "退款申請審核",
+    "subtitle": "審核並處理來自客戶有關您業務交易的退款訴求。",
+    "searchPlaceholder": "按申請 ID、付款 ID、電郵搜尋...",
+    "table": {
+      "requestId": "申請 ID",
+      "paymentId": "付款 ID",
+      "customer": "客戶",
+      "amount": "金額",
+      "reason": "原因",
+      "status": "狀態",
+      "submittedDate": "提交日期",
+      "noResults": "未尋找到退款申請"
+    },
+    "filter": {
+      "title": "篩選狀態",
+      "all": "全部申請",
+      "pending": "待審核",
+      "moreInfoNeeded": "需要補充資訊",
+      "underReview": "審核中",
+      "approved": "已批准",
+      "rejected": "已駁回",
+      "closed": "已關閉",
+      "clear": "清除",
+      "apply": "套用"
+    },
+    "status": {
+      "PENDING": "待審核",
+      "MORE_INFO_NEEDED": "需要補充資訊",
+      "UNDER_REVIEW": "審核中",
+      "APPROVED": "已批准",
+      "REJECTED": "已駁回",
+      "CLOSED": "已關閉"
+    },
+    "details": {
+      "title": "退款申請詳情",
+      "claimedAmount": "申請退款金額",
+      "customerContext": "客戶背景資訊",
+      "name": "姓名",
+      "email": "電子郵件",
+      "paymentId": "付款 ID",
+      "claimDetails": "退款訴求詳情",
+      "reasonCategory": "原因類別",
+      "fullStory": "完整緣由說明",
+      "claimDate": "申請日期",
+      "uploadedEvidence": "已上傳的證據",
+      "noEvidence": "未提供任何證據檔案。",
+      "thread": "爭議解決溝通記錄",
+      "noMessages": "此案例記錄中暫無留言。請在下方填寫回覆以開始溝通。",
+      "you": "您（商戶）",
+      "customer": "客戶",
+      "replyLabel": "回覆詳細資訊或提供證據",
+      "replyPlaceholder": "發送回覆或上傳檔案以支持您的商家爭議抗辯主張...",
+      "uploadEvidence": "上傳爭議抗辯憑證",
+      "sendResponse": "發送回覆",
+      "templates": "快捷範本：",
+      "deliveryProof": "交付證明",
+      "requestDetail": "補充資訊請求",
+      "deliveryProofText": "我們已核實您的購買記錄和系統日誌。我們的記錄顯示，您所購買的數位內容已於 [date] 成功被存取並下載。根據我們的不可退款購買協議，我們無法批准此次退款申請。",
+      "requestDetailText": "能否請您提供關於此產品為何無法滿足您期望的更多詳情或螢幕截圖？這將有助於我們進一步評估您的退款申請。"
+    },
+    "actions": {
+      "rejectClaim": "駁回申請",
+      "approveRefund": "批准退款",
+      "requestInfo": "請求補充資訊",
+      "underReview": "移交審核中",
+      "closeCase": "關閉案例",
+      "updateSuccess": "退款申請狀態已成功更新為 {status}！",
+      "updateFailed": "更新退款申請狀態失敗。",
+      "loadFailed": "載入協商記錄失敗。",
+      "sendSuccess": "回覆發送成功！",
+      "sendFailed": "發送訊息失敗。",
+      "uploadWait": "請等待檔案上傳完成。"
+    }
+  },
+  "Balances": {
+    "title": "餘額對賬單",
+    "subtitle": "檢視您的餘額對賬條目與財務活動。",
+    "loading": "正在同步對賬單...",
+    "empty": "未尋找到對賬明細",
+    "actions": {
+      "editColumns": "編輯欄位",
+      "toggleColumns": "切換欄位"
+    },
+    "stats": {
+      "totalCredits": "總入賬 (貸方)",
+      "totalDebits": "總出賬 (借方)",
+      "totalBalance": "總餘額",
+      "netBalance": "應結淨額"
+    },
+    "table": {
+      "id": "賬目條目 ID",
+      "referenceId": "關聯引用 ID",
+      "eventType": "事件類型",
+      "amount": "金額",
+      "currency": "幣種",
+      "type": "類型",
+      "date": "日期",
+      "credit": "入賬 (貸)",
+      "debit": "出賬 (借)"
+    },
+    "details": {
+      "title": "對賬詳情",
+      "currency": "幣種",
+      "createdAt": "記賬時間",
+      "beforeBalance": "期初餘額",
+      "afterBalance": "期末餘額",
+      "usdEquivalent": "折合美元",
+      "referenceId": "關聯物件 ID",
+      "description": "賬目描述"
+    },
+    "filters": {
+      "search": "按 ID、引用 ID 或事件類型搜尋...",
+      "eventType": "事件類型",
+      "currency": "幣種",
+      "all": "全部"
+    },
+    "reports": {
+      "title": "餘額對賬報告",
+      "subtitle": "根據您的餘額對賬數據建置自訂報告。",
+      "download": "下載報告"
+    },
+    "breakdown": {
+      "view": "檢視明細",
+      "hide": "隱藏明細",
+      "currency": "幣種",
+      "value": "數值",
+      "empty": "無可用幣種數據"
+    }
+  },
+  "Payouts": {
+    "title": "請款與放款",
+    "description": "管理您的收入、綁定銀行帳戶並追蹤提現放款歷史記錄。",
+    "liveModeOnlyHeader": "放款功能僅在生產模式 (Live Mode) 下可用",
+    "recentActivity": "近期活動",
+    "liveModeOnlyData": "僅顯示生產模式數據",
+    "balanceOverview": "餘額總覽",
+    "balanceOverviewDescription": "檢視和管理您的收益。「可提現」帳戶中的資金可隨時申請放款。",
+    "overviewTooltip": "您的收益和可用資金狀態總覽",
+    "available": {
+      "label": "可提現餘額",
+      "tooltip": "可以立即提取至您綁定銀行帳戶的資金。"
+    },
+    "pending": {
+      "label": "在途資金",
+      "tooltip": "近期生成且正處於清算處理中的收益。資金清算完成後將移入「可提现」帳戶（通常在 3-7 個工作日內）。"
+    },
+    "reserve": {
+      "label": "風控保證金",
+      "tooltip": "作為安全保留的資金，用以覆蓋潛在的退款訴求或爭議糾紛。"
+    },
+    "treasury": "資金庫",
+    "actions": {
+      "refresh": "刷新",
+      "withdraw": "申請放款"
+    },
+    "withdrawFunds": "申請放款",
+    "availableBalance": "可用提現餘額",
+    "pendingPayouts": "處理中的放款",
+    "totalWithdrawn": "累計已放款金額",
+    "tabs": {
+      "withdrawals": "提現記錄",
+      "methods": "放款帳戶方式",
+      "verification": "身份認證"
+    },
+    "payoutMethods": "放款帳戶方式",
+    "payoutMethodsDesc": "綁定您的銀行帳戶或電子錢包以接收劃賬資金。",
+    "addMethod": "添加放款帳戶",
+    "noMethods": "未綁定任何放款帳戶。",
+    "identityVerification": "身份認證",
+    "verificationDesc": "完成您的身份核驗以符合合規監管要求，並解鎖更高的放款限額。",
+    "accountStatus": "帳戶狀態",
+    "kycStatus": "KYC 狀態",
+    "statusMessages": {
+      "connected": "您的放款接收帳戶已成功綁定並處於激活狀態。",
+      "pending": "您的帳戶正在等待認證或配置。",
+      "notStarted": "您尚未啟動身份核驗流程。"
+    },
+    "updateRequiredTitle": "需要採取行動",
+    "updateRequiredDesc": "請在 Whop 上完成您的身份核驗或添加放款方式，以確保能繼續正常接收款項。",
+    "completeVerification": "前往 Whop 進行認證",
+    "eligibleAmount": "符合放款資格的金額",
+    "threshold": "最低放款起提額",
+    "cycle": "結算週期",
+    "nextInitiation": "下次放款發起時間",
+    "frequency": "放款頻率",
+    "viewDetails": "檢視詳情",
+    "edit": "編輯",
+    "searchPlaceholder": "搜尋提現記錄...",
+    "export": "導出數據",
+    "emptyTitle": "暫無提現歷史記錄",
+    "emptyDesc": "在您發起首次轉帳後，您的放款提現歷史記錄將在此處顯示。",
+    "table": {
+      "id": "ID",
+      "date": "日期",
+      "amount": "金額",
+      "fee": "手續費",
+      "status": "狀態"
+    },
+    "tooltips": {
+      "threshold": "觸發自動放款或發起提現所需的最低餘額。任何更改將在下一次放款週期中開始生效。",
+      "nextInitiation": "受法定節假日影響，實際放款劃賬可能會順延 1-2 個工作日。",
+      "exchangeRate": "最終到賬金額可能會根據放款執行時的即時匯率而有所差異",
+      "eligibleAmount": "您當前餘額中可供提取的資金總額。",
+      "pending": "當前正在處理或正處於轉帳途中、尚未到達您帳戶的資金。",
+      "totalWithdrawn": "截至目前您已成功提現放款的累計總金額。"
+    },
+    "modal": {
+      "title": "編輯最低放款起提額",
+      "hint": "請輸入任何大於或等於 $50 的數值",
+      "label": "輸入金額 (USD)",
+      "cancel": "取消",
+      "save": "保存修改",
+      "thresholdRedirect": "若要更改最低放款額度，請訪問 Solifyn：",
+      "accessDodo": "訪問 Solifyn"
+    },
+    "verifyAccount": "完成帳戶認證以解鎖提現",
+    "setupAutoWithdraw": "配置自動提現放款",
+    "changeCountry": "更改國家/地區",
+    "changeAccountDetails": "修改帳戶詳情"
+  },
+  "Metadata": {
+    "login": {
+      "title": "登入 | Solifyn Payments",
+      "description": "訪問您的 Solifyn Payments 管理控制台。"
+    },
+    "register": {
+      "title": "建立帳戶 | Solifyn Payments",
+      "description": "在幾分鐘內開啟您的數位商品售賣之旅。"
+    },
+    "onboarding": {
+      "title": "歡迎來到 Solifyn | 配置您的店鋪",
+      "description": "配置您的商家帳戶與店鋪前台。"
+    },
+    "dashboard": {
+      "title": "管理控制台 | Solifyn Payments",
+      "description": "您的店鋪表現總覽。"
+    },
+    "products": {
+      "title": "產品管理 | Solifyn Payments",
+      "description": "管理您的數位產品目錄。"
+    },
+    "collections": {
+      "title": "產品合集 | Solifyn Payments",
+      "description": "管理您的產品捆綁包。"
+    },
+    "licenses": {
+      "title": "許可證密鑰 | Solifyn Payments",
+      "description": "分發並管理數位激活許可證密鑰。"
+    },
+    "payments": {
+      "title": "付款管理 | Solifyn Payments",
+      "description": "監控並管理您的交易。"
+    },
+    "refunds": {
+      "title": "退款管理 | Solifyn Payments",
+      "description": "管理客戶退款與退貨申請。"
+    },
+    "disputes": {
+      "title": "爭議糾紛 | Solifyn Payments",
+      "description": "追蹤並處理付款爭議。"
+    },
+    "balances": {
+      "title": "餘額對賬單 | Solifyn Payments",
+      "description": "檢視您的餘額對賬條目與財務活動。"
+    },
+    "settings": {
+      "title": "帳戶設置 | Solifyn Payments",
+      "description": "管理您的個人資料與安全設置。"
+    },
+    "trash": {
+      "title": "回收站 | Solifyn Payments",
+      "description": "恢復已刪除的欄位。"
+    },
+    "discounts": {
+      "title": "折扣管理 | Solifyn Payments",
+      "description": "建立並管理促銷折扣活動。"
+    },
+    "customers": {
+      "title": "客戶管理 | Solifyn Payments",
+      "description": "管理您的客戶群與客戶錢包。"
+    },
+    "orders": {
+      "title": "訂單管理 | Solifyn Payments",
+      "description": "監控並管理您的店鋪訂單。"
+    },
+    "subscriptions": {
+      "title": "訂閱管理 | Solifyn Payments",
+      "description": "管理和追蹤客戶的週期性續費訂閱。"
+    },
+    "entitlements": {
+      "title": "存取權限 | Solifyn Payments",
+      "description": "管理產品整合授權和交付狀態。"
+    }
+  }
+}

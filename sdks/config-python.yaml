@@ -1,0 +1,16 @@
+packageName: solifyn
+projectName: solifyn-python
+packageVersion: 1.1.8
+packageUrl: https://github.com/solifyn/solifyn-python
+infoUrl: https://solifyn.com
+infoEmail: support@solifyn.com
+licenseInfo: MIT
+developerName: Solifyn
+developerEmail: support@solifyn.com
+developerOrganization: Solifyn
+developerOrganizationUrl: https://solifyn.com
+gitUserId: solifyn
+gitRepoId: solifyn-python
+
+apiTests: false
+modelTests: false

@@ -1,0 +1,11 @@
+packageName: solifyn
+composerPackageName: solifyn/solifyn
+packageVersion: 1.1.6
+invokerPackage: Solifyn
+apiPackage: Api
+modelPackage: Model
+gitUserId: solifyn
+gitRepoId: solifyn-php
+
+apiTests: false
+modelTests: false

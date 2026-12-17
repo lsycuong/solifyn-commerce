@@ -1,0 +1,43 @@
+---
+title: "Discounts"
+description: "Create percentage or fixed-amount discounts to drive customer conversion"
+---
+
+Discounts are a powerful way to run promotional campaigns or offer special pricing. Solifyn supports creating store-wide discount codes that can be applied to checkout transactions.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/discounts/create.light.png"
+  alt="Creating a discount code"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/discounts/create.dark.png"
+  alt="Creating a discount code in dark mode"
+/>
+
+---
+
+## Creating a Discount
+
+To create a discount, navigate to the **Products** page in your dashboard and click the **Discounts** tab. Click **New Discount** and configure:
+
+* **Code**: The unique alphanumeric string customers will input during checkout (e.g. `SAVE10`). Codes are case-insensitive and automatically capitalized.
+* **Name**: A customer-facing description (e.g. `Summer Launch Sale`).
+* **Discount Type**:
+  * **Percentage**: Deducts a percentage from the order total (e.g. `10` for 10%, stored as 1000 basis points).
+  * **Fixed Amount**: Deducts a set currency value from the total (e.g. `$10.00` USD, stored as 1000 subunit-cents). Fixed discounts match your business's default currency.
+* **Usage Limit**: The maximum number of times this discount code can be successfully redeemed before it is automatically deactivated.
+* **Expiration Date**: A timestamp after which the discount code is no longer valid.
+
+---
+
+## Applying a Discount
+
+Customers can redeem discounts in three ways:
+
+### 1. Manual Checkout Entry
+During checkout, if discounts are enabled for the checkout link, customers can type the code into the discount box.
+
+### 2. API Programmatic Application
+When creating a Checkout Session via the API, you can pass the `discountCode` parameter in the request body.

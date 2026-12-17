@@ -1,0 +1,62 @@
+---
+title: "Custom Fields"
+description: "Learn how to gather custom input fields from your customers during checkout"
+---
+
+By default, the Checkout form asks for basic information: a customer name, email address, and payment method details. However, you might need to gather additional info such as:
+
+* A Discord username for server access
+* A corporate company name
+* A specialized text input or agreement
+
+With Solifyn, you can easily gather this data by defining **Custom Fields** directly on individual products.
+
+---
+
+## Configuring Custom Fields
+
+Custom Fields are configured on a product-by-product basis. When creating or editing a [Product](/features/products), scroll to the **Custom Fields** section.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/custom-fields/add_custom_field.light.png"
+  alt="Adding custom fields to a product"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/custom-fields/add_custom_field.dark.png"
+  alt="Adding custom fields to a product in dark mode"
+/>
+
+You can define an array of custom fields. Each field contains:
+
+* **Name**: The user-facing label displayed above the input field (e.g. `Discord Username`).
+* **Required**: Toggle whether the customer must complete this field before submitting the checkout form.
+* **Field Type**: The input format. The system supports `text` inputs.
+* **Placeholder**: Example text displayed inside the empty field (e.g. `e.g. your_username#1234`).
+
+---
+
+## Checkout Experience
+
+During payment, the checkout form renders these inputs dynamically. If a field is marked as **Required**, the customer is prevented from completing their checkout until a value is input.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/custom-fields/custom_fields_checkout.light.png"
+  alt="Custom fields on checkout form"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/custom-fields/custom_fields_checkout.dark.png"
+  alt="Custom fields on checkout form in dark mode"
+/>
+
+---
+
+## Reading Custom Field Data
+
+Once a purchase succeeds, the input values are stored on the generated **Checkout** session and propagated to the **Payment/Order** or **Subscription** records:
+
+* **Dashboard**: View custom field responses directly on the transaction detail cards.
+* **API**: Access the answers under the `customFields` object on Checkout, Order, or Subscription entities.

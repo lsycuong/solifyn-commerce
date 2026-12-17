@@ -1,0 +1,25 @@
+{
+  "issuer": "https://api.solifyn.com",
+  "authorization_endpoint": "https://app.solifyn.com/oauth/authorize",
+  "token_endpoint": "https://api.solifyn.com/v1/oauth/token",
+  "jwks_uri": "https://api.solifyn.com/v1/oauth/jwks",
+  "revocation_endpoint": "https://api.solifyn.com/v1/oauth/revoke",
+  "response_types_supported": ["code", "token"],
+  "subject_types_supported": ["public"],
+  "id_token_signing_alg_values_supported": ["RS256"],
+  "grant_types_supported": ["authorization_code", "client_credentials", "refresh_token"],
+  "scopes_supported": [
+    "products:read",
+    "products:write",
+    "licenses:read",
+    "licenses:write",
+    "customers:read",
+    "customers:write"
+  ],
+  "agent_auth": {
+    "register_uri": "https://api.solifyn.com/v1/agent/identity",
+    "supported_identity_types": ["id_jag", "verified_email"],
+    "supported_credential_types": ["bearer_token"],
+    "claim_uri": "https://app.solifyn.com/agent/claim"
+  }
+}

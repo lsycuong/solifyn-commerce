@@ -1,0 +1,8 @@
+packageName: solifyn
+moduleName: github.com/solifyn/solifyn-go
+packageVersion: 1.1.6
+gitUserId: solifyn
+gitRepoId: solifyn-go
+
+apiTests: false
+modelTests: false

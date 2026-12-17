@@ -1,0 +1,60 @@
+---
+title: "Automate GitHub Repository Access"
+sidebarTitle: "GitHub Access"
+description: "Sell access to your private GitHub repositories as a product benefit"
+---
+
+With Solifyn, you can easily sell access to private GitHub repositories. When a customer purchases a product with GitHub Access enabled, the system automatically creates a pending grant, prompts them to connect their GitHub account, and invites them as a collaborator to the repository with the specified permission level.
+
+- **Auto-Invite on Purchase**: Customers receive a collaborator invite to your repository upon connecting their GitHub account.
+- **Automatic Revocation**: Access is automatically revoked if a subscription cancels/expires, or if a payment is refunded.
+- **Granular Permissions**: Choose from `pull`, `triage`, `push`, `maintain`, or `admin` permission levels per product.
+- **Extensible Architecture**: Built on top of a generic entitlement model that can be expanded to other integrations (e.g. Discord, Telegram) in the future.
+
+---
+
+## 1. Merchant Setup & Integration
+
+To enable GitHub Access for your products, you must first connect your GitHub organization or account to Solifyn:
+
+1. Navigate to the **GitHub Access** settings in your Solifyn Merchant Dashboard under **Developer > GitHub Access**.
+2. Click **Connect GitHub App**.
+3. You will be redirected to GitHub to authorize the Solifyn App and select the repositories you want Solifyn to manage.
+4. Once connected, you will be redirected back, and the available repositories will populate in your dashboard.
+
+---
+
+## 2. Creating Products with GitHub Access
+
+To configure a product to grant GitHub repository access:
+
+1. When creating or editing a [Product](/features/products), look for the **Entitlements** section.
+2. Toggle **GitHub Repository Access** to enabled (`hasGithubAccess = true`).
+3. Select a repository from the dropdown of your connected repositories (e.g., `your-org/your-repo`).
+4. Select the desired **Permission Level** for buyers:
+   - `pull` (Read-only, recommended for private codebases/templates)
+   - `triage` (Manage issues/pull requests)
+   - `push` (Read/Write access)
+   - `maintain` (Manage repo settings without admin control)
+   - `admin` (Full administrative control)
+5. Save the product.
+
+---
+
+## 3. Customer Invitation Flow
+
+1. After completing a successful checkout, the customer is shown a **Connect GitHub Account** button on the checkout success page.
+2. They are also sent an order confirmation email with a button to claim access.
+3. Clicking the button redirects them to GitHub's OAuth authorization screen where they link their GitHub account.
+4. After authorization, Solifyn exchanges the OAuth code for their GitHub username, registers the username to their `EntitlementGrant`, and triggers a repository invitation:
+   `PUT /repos/{owner}/{repo}/collaborators/{username}`
+5. The customer receives a notification from GitHub to accept the invitation and gain immediate access.
+
+---
+
+## 4. Revocation & Expiration
+
+Access is monitored and synchronized automatically:
+- **Subscription Cancelled / Expired**: When a customer's subscription deactivated webhook fires, Solifyn calls GitHub to remove them as a collaborator.
+- **Refunds**: If a payment is fully refunded, the collaborator is automatically removed from the repository.
+- **Manual Revocation**: Merchants can manually revoke access for any active entitlement grant in the dashboard at any time.

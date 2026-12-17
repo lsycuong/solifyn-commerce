@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "Betalingen",
+    "subtitle": "Volg en beheer de inkomsten uit uw transacties.",
+    "stats": {
+      "volume": "Totaal volume",
+      "successRate": "Succespercentage",
+      "avgAmount": "Gem. bedrag"
+    },
+    "table": {
+      "id": "Betalings-ID",
+      "customer": "Klant",
+      "amount": "Bedrag",
+      "status": "Status",
+      "date": "Aanmaakdatum",
+      "method": "Methode",
+      "refund": "Terugbetaling",
+      "pricingType": "Prijstype"
+    },
+    "filters": {
+      "search": "Zoeken op ID of e-mail...",
+      "status": "Status",
+      "allStatuses": "Alle statussen",
+      "dateRange": "Datumbereik",
+      "filterBy": "Filteren op:",
+      "loading": "Transacties laden...",
+      "noData": "Geen transacties gevonden voor deze klant"
+    },
+    "loading": "Transacties laden...",
+    "empty": "Geen transacties gevonden",
+    "status": {
+      "succeeded": "Succesvol",
+      "failed": "Mislukt",
+      "pending": "In afwachting",
+      "created": "Aangemaakt",
+      "processing": "In verwerking",
+      "cancelled": "Geannuleerd",
+      "refunded": "Terugbetaald",
+      "requires_payment_method": "Betalingsmethode vereist",
+      "requires_customer_action": "Actie van klant vereist",
+      "requires_merchant_action": "Actie van de contractant (MoR) vereist",
+      "requires_confirmation": "Bevestiging vereist",
+      "requires_capture": "Vastlegging vereist",
+      "partially_refunded": "Gedeeltelijk terugbetaald",
+      "unknown": "Onbekend"
+    },
+    "details": {
+      "title": "Betalingsdetails",
+      "customerInfo": "Klantinformatie",
+      "paymentInfo": "Betalingsinformatie",
+      "metadata": "Metadata",
+      "noMetadata": "Geen aanvullende metadata verstrekt",
+      "downloadInvoice": "Factuur downloaden",
+      "payments": "Betalingsgeschiedenis",
+      "refunds": "Terugbetalingen"
+    },
+    "refund": {
+      "modalTitle": "Transactie terugbetalen",
+      "issueRefund": "Terugbetaling uitvoeren",
+      "issueRefundSubtitle": "Geef het terug te betalen bedrag op. Standaard is het volledige totaal.",
+      "chooseType": "Kies type terugbetaling",
+      "fullRefund": "Volledige terugbetaling",
+      "fullRefundDesc": "Betaal het volledige bedrag terug aan de klant.",
+      "partialRefund": "Gedeeltelijke terugbetaling",
+      "partialRefundDesc": "Selecteer specifieke producten en bedragen om terug te betalen.",
+      "refundAmount": "Terugbetalingsbedrag",
+      "originalTotal": "Origineel totaal",
+      "reasonLabel": "Reden voor terugbetaling (Optioneel)",
+      "reasonPlaceholder": "Bijv. Klant heeft zich bedacht",
+      "confirmBtn": "Terugbetaling bevestigen",
+      "itemsTitle": "Selecteer items om terug te betalen",
+      "amountToRefund": "Terug te betalen bedrag",
+      "max": "Max",
+      "successMessage": "Terugbetaling succesvol verwerkt",
+      "errorLoadingItems": "Fout bij het laden van transactie-items",
+      "invalidAmountError": "Voer een geldig terugbetalingsbedrag in.",
+      "processingError": "Terugbetaling verwerken mislukt. Probeer het opnieuw.",
+      "back": "Terug"
+    },
+    "actions": {
+      "editColumns": "Kolommen bewerken",
+      "toggleColumns": "Kolommen in-/uitschakelen",
+      "initiateRefund": "Terugbetaling starten",
+      "clear": "Wissen",
+      "filter": "Filteren",
+      "filters": "Filters",
+      "close": "Sluiten",
+      "cancel": "Annuleren",
+      "selectDateRange": "Datumbereik selecteren",
+      "buildReport": "Rapport opstellen",
+      "downloadInvoice": "Factuur"
+    },
+    "breakdown": {
+      "title": "Betalingsspecificatie",
+      "payment": "Betaling",
+      "refund": "Terugbetaling",
+      "tax": "Btw",
+      "taxReversal": "Btw-omkering",
+      "fees": "Kosten",
+      "paymentFees": "Betalingskosten",
+      "refundFees": "Terugbetalingskosten",
+      "netAmount": "Nettobedrag",
+      "serviceFees": "Servicekosten",
+      "paymentProcessing": "Verwerkingskosten betaling",
+      "applicationFee": "Applicatiekosten",
+      "processingPlatform": "Verwerkings- & platformkosten",
+      "crossBorder": "Grensoverschrijdende transactiekosten",
+      "orchestration": "Orchestratiekosten",
+      "billing": "Factureringskosten",
+      "fixedCard": "Vaste kaartverwerkingskosten",
+      "radarFee": "Radar-kosten",
+      "fraudScreening": "Fraudescreeningskosten"
+    },
+    "sidebar": {
+      "transactionDetails": "Transactiedetails",
+      "cardInformation": "Kaartinformatie",
+      "customerDetails": "Klantdetails",
+      "products": "Producten",
+      "businessDetails": "Bedrijfsdetails",
+      "paymentId": "Betalings-ID",
+      "paymentDate": "Betalingsdatum",
+      "paymentMethod": "Betalingsmethode",
+      "paymentType": "Betalingstype",
+      "settlementAmount": "Schikkingsbedrag",
+      "settlementTax": "Schikkingsbtw",
+      "paymentMethodType": "Type betalingsmethode",
+      "cardLastFour": "Laatste vier cijfers kaart",
+      "cardNetwork": "Kaartnetwerk",
+      "cardType": "Kaarttype",
+      "customerId": "Klant-ID",
+      "membershipId": "Lidmaatschaps-ID",
+      "customerName": "Klantnaam",
+      "customerEmail": "E-mail klant",
+      "billingInfo": "Facturatiegegevens",
+      "businessId": "Bedrijfs-ID",
+      "businessName": "Bedrijfsnaam",
+      "product": "Product",
+      "qty": "Aant",
+      "price": "Prijs",
+      "oneTime": "Eenmalig",
+      "subscription": "Abonnement",
+      "usage": "Verbruik"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "Rijen per pagina",
+      "viewing": "Weergave"
+    },
+    "reports": {
+      "title": "Een betalingsrapport maken",
+      "subtitle": "Pas hieronder de gegevens aan die u in uw rapport wilt opnemen.",
+      "presets": {
+        "last30Days": "Laatste 30 dagen",
+        "monthToDate": "Vanaf begin maand",
+        "weekToDate": "Vanaf begin week",
+        "thisMonth": "Deze maand",
+        "lastMonth": "Vorige maand",
+        "yearToDate": "Vanaf begin jaar",
+        "lastYear": "Vorig jaar"
+      },
+      "download": "Rapport downloaden",
+      "presetsTitle": "Pre-sets",
+      "actions": {
+        "clear": "Wissen",
+        "applyRange": "Bereik toepassen",
+        "generateReport": "Rapport genereren",
+        "cancel": "Annuleren"
+      },
+      "days": {
+        "su": "Zo",
+        "mo": "Ma",
+        "tu": "Di",
+        "we": "Wo",
+        "th": "Do",
+        "fr": "Vr",
+        "sa": "Za"
+      },
+      "sections": {
+        "paymentMethod": "Betalingsmethode:",
+        "status": "Status:",
+        "country": "Filteren op land:",
+        "dateRange": "Datumbereik selecteren:",
+        "period": "Rapportageperiode",
+        "periodDesc": "Selecteer het datumbereik voor uw gegenereerde rapport.",
+        "refinement": "Gegevensverfijning",
+        "refinementDesc": "Pas granulaire filters toe om uw rapportgegevens te verfijnen."
+      },
+      "methods": {
+        "all": "Alle",
+        "card": "Kaart",
+        "wallets": "Wallets",
+        "bnpl": "BNPL",
+        "other": "Overig"
+      }
+    },
+    "Entitlements": {
+      "title": "Toewijzingen",
+      "digitalDelivery": "Digitale levering",
+      "licenseKey": "Licentiesleutel",
+      "availableDownload": "Beschikbaar voor download",
+      "readyActivation": "Gereed voor activatie",
+      "filesCount": "{count} {count, plural, one {bestand} other {bestanden}}",
+      "view": "Bekijken",
+      "modal": {
+        "filesTitle": "Digitale activa",
+        "licenseTitle": "Licentiedetails",
+        "downloadAsset": "Asset downloaden",
+        "activeKey": "Actieve sleutel",
+        "copyToClipboard": "Kopiëren naar klembord",
+        "securelyStored": "Deze licentiesleutel is veilig opgeslagen. U kunt deze sleutel met de klant delen als deze hem nog niet heeft ontvangen.",
+        "copied": "Gekopieerd!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "Terugbetalingen",
+    "subtitle": "Volg en beheer klantterugbetalingen",
+    "stats": {
+      "totalRefunded": "Totaal terugbetaald (Maand)",
+      "successRate": "Succespercentage",
+      "pendingReviews": "In afwachting van beoordeling",
+      "needsAction": "Actie vereist",
+      "allClear": "Alles in orde"
+    },
+    "table": {
+      "refundId": "Terugbetalings-ID",
+      "paymentId": "Betalings-ID",
+      "amount": "Bedrag",
+      "status": "Status",
+      "date": "Datum"
+    },
+    "filters": {
+      "search": "Zoeken op ID...",
+      "status": "Status",
+      "allStatuses": "Alle statussen",
+      "dateRange": "Datumbereik",
+      "filterBy": "Filteren op",
+      "apply": "Toepassen",
+      "clear": "Wissen",
+      "loading": "Terugbetalingen laden...",
+      "empty": "Geen terugbetalingen gevonden voor deze klant",
+      "succeeded": "Geslaagd",
+      "pending": "In afwachting",
+      "failed": "Mislukt",
+      "review": "In beoordeling"
+    },
+    "actions": {
+      "buildReport": "Rapport opstellen",
+      "downloadReceipt": "Kassabon downloaden (PDF)",
+      "officialReceipt": "Officieel betalingsbewijs",
+      "editColumns": "Kolommen bewerken",
+      "toggleColumns": "Kolommen in-/uitschakelen"
+    },
+    "syncing": "Gegevens synchroniseren...",
+    "noRefunds": "Geen terugbetalingen gevonden",
+    "details": {
+      "title": "Terugbetalingsdetails",
+      "amount": "Bedrag",
+      "paymentId": "Betalings-ID",
+      "createdAt": "Aangemaakt op",
+      "reason": "Reden / Notitie",
+      "partial": "Gedeeltelijk",
+      "full": "Volledig",
+      "refundType": "Type terugbetaling",
+      "identity": "Transactie-identiteit",
+      "timeline": "Tijdslijn uitvoering",
+      "initiated": "Terugbetaling gestart",
+      "processed": "Terugbetaling verwerkt",
+      "completed": "Terugbetaling voltooid",
+      "finalized": "Terugbetaling afgerond"
+    },
+    "reports": {
+      "title": "Terugbetalingsrapport",
+      "subtitle": "Stel een aangepast rapport op voor uw terugbetalingsgegevens.",
+      "presets": {
+        "last30Days": "Laatste 30 dagen",
+        "monthToDate": "Vanaf begin maand",
+        "weekToDate": "Vanaf begin week",
+        "thisMonth": "Deze maand",
+        "lastMonth": "Vorige maand",
+        "yearToDate": "Vanaf begin jaar",
+        "lastYear": "Vorig jaar"
+      },
+      "download": "Rapport downloaden",
+      "presetsTitle": "Pre-sets",
+      "actions": {
+        "clear": "Wissen",
+        "applyRange": "Bereik toepassen",
+        "generateReport": "Rapport genereren",
+        "cancel": "Annuleren"
+      },
+      "days": {
+        "su": "Zo",
+        "mo": "Ma",
+        "tu": "Di",
+        "we": "Wo",
+        "th": "Do",
+        "fr": "Vr",
+        "sa": "Za"
+      },
+      "sections": {
+        "paymentMethod": "Betalingsmethode:",
+        "status": "Status:",
+        "country": "Filteren op land:",
+        "dateRange": "Datumbereik selecteren:",
+        "period": "Rapportageperiode",
+        "periodDesc": "Selecteer het datumbereik for uw gegenereerde rapport.",
+        "refinement": "Gegevensverfijning",
+        "refinementDesc": "Pas granulaire filters toe om uw rapportgegevens te verfijnen."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "Geschillen",
+    "subtitle": "Volg en beheer transacties die momenteel worden betwist of geclaimd.",
+    "syncing": "Gegevens synchroniseren...",
+    "empty": "Geen geschillen of waarschuwingen gevonden",
+    "stats": {
+      "totalDisputed": "Totaal betwist",
+      "resolutionRate": "Oplossingspercentage",
+      "activeDisputes": "Actieve geschillen",
+      "totalAlerted": "Totaal gewaarschuwd",
+      "totalAlerts": "Totaal aantal waarschuwingen",
+      "needsMonitoring": "Moet gemonitord worden",
+      "allResolved": "Alles opgelost",
+      "earlyWarnings": "Vroege waarschuwingen",
+      "noAlerts": "Geen waarschuwingen"
+    },
+    "tabs": {
+      "disputes": "Geschillen",
+      "alerts": "Waarschuwingen"
+    },
+    "messages": {
+      "draftSaved": "Concept succesvol opgeslagen!",
+      "evidenceSubmitted": "Bewijsmateriaal succesvol ingediend!"
+    },
+    "table": {
+      "disputeId": "Geschil-ID",
+      "alertId": "Waarschuwings-ID",
+      "paymentId": "Betalings-ID",
+      "amount": "Bedrag",
+      "status": "Status",
+      "stage": "Fase",
+      "type": "Type",
+      "needsResponseBy": "Uiterste reactiedatum",
+      "date": "Datum"
+    },
+    "details": {
+      "title": "Details geschil",
+      "context": "Context geschil",
+      "originalPayment": "Originele betaling",
+      "createdDate": "Aanmaakdatum",
+      "responseDeadline": "Uiterste reactiedatum",
+      "resolutionEvidence": "Oplossingsbewijs",
+      "claimReason": "Reden van claim",
+      "updateEvidence": "Bewijs bijwerken",
+      "closeDetails": "Details sluiten"
+    },
+    "filters": {
+      "search": "Zoeken op geschil- of betalings-ID...",
+      "status": "Filter status",
+      "stage": "Filter fase",
+      "all": "Alle"
+    },
+    "status": {
+      "dispute_opened": "Geopend",
+      "dispute_expired": "Verlopen",
+      "dispute_accepted": "Geaccepteerd",
+      "dispute_cancelled": "Geannuleerd",
+      "dispute_challenged": "Betwist",
+      "dispute_won": "Gewonnen",
+      "dispute_lost": "Verloren",
+      "needs_response": "Reactie vereist",
+      "under_review": "In beoordeling",
+      "won": "Gewonnen",
+      "lost": "Verloren",
+      "closed": "Gesloten",
+      "warning_needs_response": "Waarschuwing: Reactie vereist",
+      "warning_under_review": "Waarschuwing: In beoordeling",
+      "warning_closed": "Waarschuwing: Gesloten",
+      "unknown": "Onbekend"
+    },
+    "stage": {
+      "pre_dispute": "Pre-geschil",
+      "dispute": "Geschil",
+      "pre_arbitration": "Pre-arbitrage"
+    },
+    "actions": {
+      "editColumns": "Kolommen bewerken",
+      "toggleColumns": "Kolommen in-/uitschakelen",
+      "buildReport": "Rapport opstellen"
+    },
+    "reports": {
+      "title": "Een geschillenrapport maken",
+      "subtitle": "Pas hieronder de gegevens aan die u in uw rapport wilt opnemen.",
+      "presets": {
+        "last30Days": "Laatste 30 dagen",
+        "monthToDate": "Vanaf begin maand",
+        "weekToDate": "Vanaf begin week",
+        "thisMonth": "Deze maand",
+        "lastMonth": "Vorige maand",
+        "yearToDate": "Vanaf begin jaar",
+        "lastYear": "Vorig jaar"
+      },
+      "download": "Rapport downloaden",
+      "presetsTitle": "Pre-sets",
+      "actions": {
+        "clear": "Wissen",
+        "applyRange": "Bereik toepassen",
+        "generateReport": "Rapport genereren",
+        "cancel": "Annuleren"
+      },
+      "days": {
+        "su": "Zo",
+        "mo": "Ma",
+        "tu": "Di",
+        "we": "Wo",
+        "th": "Do",
+        "fr": "Vr",
+        "sa": "Za"
+      },
+      "sections": {
+        "paymentMethod": "Betalingsmethode:",
+        "status": "Status:",
+        "country": "Filteren op land:",
+        "dateRange": "Datumbereik selecteren:",
+        "period": "Rapportageperiode",
+        "periodDesc": "Selecteer het datumbereik voor uw gegenereerde rapport.",
+        "refinement": "Gegevensverfijning",
+        "refinementDesc": "Pas granulaire filters toe om uw rapportgegevens te verfijnen."
+      },
+      "methods": {
+        "all": "Alle"
+      }
+    },
+    "evidenceModal": {
+      "title": "Bewijsmateriaal geschil indienen",
+      "description": "Verstrek gedetailleerde informatie om dit geschil aan te vechten.",
+      "customerDetails": "Klantdetails",
+      "fullName": "Volledige naam",
+      "emailAddress": "E-mailadres",
+      "billingAddress": "Factuuradres",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "klant@example.com",
+      "billingPlaceholder": "Musterstraße 123, 12345 Musterstadt",
+      "serviceInformation": "Dienstinformatie",
+      "productDescription": "Productomschrijving",
+      "serviceDeliveryDate": "Leveringsdatum dienst",
+      "productDescriptionPlaceholder": "Maandelijks abonnement op premium analytics...",
+      "evidencePolicies": "Bewijs & Beleid",
+      "accessActivityLog": "Toegangslogboek (IP/Tijdstempel)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "Communicatie met klant (JPEG/PDF)",
+      "refundPolicyDisclosure": "Bekendmaking restitutiebeleid",
+      "refundPolicyPlaceholder": "Terugbetalingen beschikbaar binnen 14 dagen...",
+      "refundPolicyDocument": "Document restitutiebeleid",
+      "cancellationPolicyDisclosure": "Bekendmaking annuleringsbeleid",
+      "cancellationPolicyPlaceholder": "Alle verkopen zijn definitief...",
+      "cancellationPolicyDocument": "Document annuleringsbeleid",
+      "additionalContext": "Aanvullende context",
+      "notesPlaceholder": "Eventuele aanvullende opmerkingen om het geschil te helpen winnen...",
+      "otherEvidence": "Ander bewijsmateriaal (Kassabonnen, Facturen, etc.)",
+      "accuracyWarning": "Zorg ervoor dat alle gegevens juist zijn voor definitieve indiening.",
+      "saveDraft": "Concept opslaan",
+      "saving": "Opslaan...",
+      "submitProcessor": "Indienen bij verwerker",
+      "submitting": "Indienen...",
+      "required": "Vereist",
+      "failedToUpdate": "Bijwerken bewijsmateriaal mislukt",
+      "failedToSubmit": "Indienen bewijsmateriaal mislukt",
+      "confirmSubmitTitle": "Bewijsmateriaal indienen?",
+      "confirmSubmit": "Weet u het zeker? Na indiening kunt u geen wijzigingen meer aanbrengen."
+    }
+  },
+  "RefundRequests": {
+    "title": "Terugbetalingsverzoeken",
+    "subtitle": "Beoordeel en behandel terugbetalingsclaims van klanten voor uw zakelijke transacties.",
+    "searchPlaceholder": "Zoeken op verzoek-ID, betaling, e-mail...",
+    "table": {
+      "requestId": "Verzoek-ID",
+      "paymentId": "Betalings-ID",
+      "customer": "Klant",
+      "amount": "Bedrag",
+      "reason": "Reden",
+      "status": "Status",
+      "submittedDate": "Indieningsdatum",
+      "noResults": "Geen terugbetalingsverzoeken gevonden"
+    },
+    "filter": {
+      "title": "Filter status",
+      "all": "Alle verzoeken",
+      "pending": "Wacht op beoordeling",
+      "moreInfoNeeded": "Meer info nodig",
+      "underReview": "In beoordeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "closed": "Gesloten",
+      "clear": "Wissen",
+      "apply": "Toepassen"
+    },
+    "status": {
+      "PENDING": "Wacht op beoordeling",
+      "MORE_INFO_NEEDED": "Meer info nodig",
+      "UNDER_REVIEW": "In beoordeling",
+      "APPROVED": "Goedgekeurd",
+      "REJECTED": "Afgewezen",
+      "CLOSED": "Gesloten"
+    },
+    "details": {
+      "title": "Details terugbetalingsverzoek",
+      "claimedAmount": "Geclaimd bedrag",
+      "customerContext": "Context klant",
+      "name": "Naam",
+      "email": "E-mail",
+      "paymentId": "Betalings-ID",
+      "claimDetails": "Details terugbetalingsclaim",
+      "reasonCategory": "Redencategorie",
+      "fullStory": "Volledige uitleg",
+      "claimDate": "Claimdatum",
+      "uploadedEvidence": "Geüpload bewijsmateriaal",
+      "noEvidence": "Geen bewijsbestanden verstrekt.",
+      "thread": "Discussiegeschiedenis voor oplossing",
+      "noMessages": "Nog geen berichten in deze discussie. Schrijf hieronder een reactie om te beginnen.",
+      "you": "U",
+      "customer": "Klant",
+      "replyLabel": "Reageren met details of bewijs",
+      "replyPlaceholder": "Stuur een reactie of upload bestanden om uw claim als merchant te ondersteunen...",
+      "uploadEvidence": "Bewijs voor geschil uploaden",
+      "sendResponse": "Reactie verzenden",
+      "templates": "Sjablonen:",
+      "deliveryProof": "Leveringsbewijs",
+      "requestDetail": "Verzoekdetail",
+      "deliveryProofText": "We hebben uw aankoop en de logs gecontroleerd. Uit onze gegevens blijkt dat de digitale inhoud succesvol is geopend en gedownload op [date]. Volgens onze aankoopovereenkomst zonder recht op restitutie kunnen we deze terugbetaling niet goedkeuren.",
+      "requestDetailText": "Zou u vriendelijk aanvullende details of screenshots willen verstrekken over waarom u het product onacceptabel vond? Dit helpt ons om uw terugbetalingsverzoek te beoordelen."
+    },
+    "actions": {
+      "rejectClaim": "Claim afwijzen",
+      "approveRefund": "Terugbetaling goedkeuren",
+      "requestInfo": "Info opvragen",
+      "underReview": "In beoordeling",
+      "closeCase": "Zaak sluiten",
+      "updateSuccess": "Status terugbetalingsverzoek bijgewerkt naar {status}!",
+      "updateFailed": "Bijwerken status terugbetalingsverzoek mislukt.",
+      "loadFailed": "Laden discussiegeschiedenis mislukt.",
+      "sendSuccess": "Reactie succesvol verzonden!",
+      "sendFailed": "Bericht verzenden mislukt.",
+      "uploadWait": "Wacht tot het uploaden van de bestanden is voltooid."
+    }
+  },
+  "Balances": {
+    "title": "Saldoorlogboek",
+    "subtitle": "Bekijk uw saldoorlogboekmutaties en financiële activiteiten.",
+    "loading": "Grootboek synchroniseren...",
+    "empty": "Geen logboekmutaties gevonden",
+    "actions": {
+      "editColumns": "Kolommen bewerken",
+      "toggleColumns": "Kolommen in-/uitschakelen"
+    },
+    "stats": {
+      "totalCredits": "Totaal credit",
+      "totalDebits": "Totaal debet",
+      "totalBalance": "Totaal saldo",
+      "netBalance": "Netto saldo"
+    },
+    "table": {
+      "id": "Mutatie-ID",
+      "referenceId": "Referentie-ID",
+      "eventType": "Type gebeurtenis",
+      "amount": "Bedrag",
+      "currency": "Valuta",
+      "type": "Type",
+      "date": "Datum",
+      "credit": "Credit",
+      "debit": "Debet"
+    },
+    "details": {
+      "title": "Details logboekmutatie",
+      "currency": "Valuta",
+      "createdAt": "Aangemaakt op",
+      "beforeBalance": "Saldo vooraf",
+      "afterBalance": "Saldo achteraf",
+      "usdEquivalent": "USD-equivalent",
+      "referenceId": "Referentie-object ID",
+      "description": "Omschrijving"
+    },
+    "filters": {
+      "search": "Zoeken op ID, referentie of type gebeurtenis...",
+      "eventType": "Type gebeurtenis",
+      "currency": "Valuta",
+      "all": "Alle"
+    },
+    "reports": {
+      "title": "Saldoorlogboekrapport",
+      "subtitle": "Stel een aangepast rapport op op basis van uw saldoorlogboekgegevens.",
+      "download": "Rapport downloaden"
+    },
+    "breakdown": {
+      "view": "Specificatie bekijken",
+      "hide": "Specificatie verbergen",
+      "currency": "Valuta",
+      "value": "Waarde",
+      "empty": "Geen valutagegevens beschikbaar"
+    }
+  },
+  "Payouts": {
+    "title": "Uitbetalingen & Overboekingen",
+    "description": "Beheer uw inkomsten, koppel bankrekeningen en volg uw opnamegeschiedenis.",
+    "liveModeOnlyHeader": "Uitbetalingsfunctionaliteit is alleen beschikbaar in Live-modus",
+    "recentActivity": "Recente activiteit",
+    "liveModeOnlyData": "Alleen gegevens uit Live-modus",
+    "balanceOverview": "Saldo-overzicht",
+    "balanceOverviewDescription": "Bekijk en beheer uw inkomsten. Tegoeden in 'Beschikbaar' zijn gereed voor opname.",
+    "overviewTooltip": "Overzicht van uw inkomsten en beschikbaarheid",
+    "available": {
+      "label": "Beschikbaar",
+      "tooltip": "Tegoeden die direct naar uw bankrekening kunnen worden overgemaakt."
+    },
+    "pending": {
+      "label": "In afwachting",
+      "tooltip": "Recente inkomsten die momenteel worden verwerkt. Deze tegoeden worden verplaatst naar 'Beschikbaar' zodra ze zijn vrijgegeven (meestal binnen 3-7 dagen)."
+    },
+    "reserve": {
+      "label": "Reserve",
+      "tooltip": "Tegoeden die als veiligheidsmaatregel worden ingehouden om eventuele terugbetalingen of geschillen te dekken."
+    },
+    "treasury": "Treasury",
+    "actions": {
+      "refresh": "Vernieuwen",
+      "withdraw": "Tegoeden opnemen"
+    },
+    "withdrawFunds": "Tegoeden opnemen",
+    "availableBalance": "Beschikbaar saldo",
+    "pendingPayouts": "Uitbetalingen in afwachting",
+    "totalWithdrawn": "Totaal opgenomen",
+    "tabs": {
+      "withdrawals": "Opnames",
+      "methods": "Uitbetalingsmethoden",
+      "verification": "Identiteitsverificatie"
+    },
+    "payoutMethods": "Uitbetalingsmethoden",
+    "payoutMethodsDesc": "Koppel uw bankrekening of wallet om tegoeden te ontvangen.",
+    "addMethod": "Uitbetalingsmethode toevoegen",
+    "noMethods": "Geen uitbetalingsmethoden gekoppeld.",
+    "identityVerification": "Identiteitsverificatie",
+    "verificationDesc": "Verifieer uw identiteit om te voldoen aan regelgeving en hogere uitbetalingslimieten te activeren.",
+    "accountStatus": "Accountstatus",
+    "kycStatus": "KYC-status",
+    "statusMessages": {
+      "connected": "Uw uitbetalingsrekening is volledig gekoppeld en actief.",
+      "pending": "Uw account wacht op verificatie of configuratie.",
+      "notStarted": "U bent nog niet begonnen met het identiteitsverificatieproces."
+    },
+    "updateRequiredTitle": "Actie vereist",
+    "updateRequiredDesc": "Voltooi uw identiteitsverificatie of voeg een uitbetalingsmethode toe op Whop om uitbetalingen te blijven ontvangen.",
+    "completeVerification": "Verifiëren op Whop",
+    "eligibleAmount": "Bedrag dat in aanmerking komt voor uitbetaling",
+    "threshold": "Minimale uitbetalingsdrempel",
+    "cycle": "Uitbetalingscyclus",
+    "nextInitiation": "Volgende uitbetalingsinitiatie",
+    "frequency": "Uitbetalingsfrequentie",
+    "viewDetails": "details bekijken",
+    "edit": "bewerken",
+    "searchPlaceholder": "Zoeken in opnames...",
+    "export": "Exporteren",
+    "emptyTitle": "Nog geen opnames",
+    "emptyDesc": "Uw opnamegeschiedenis verschijnt hier zodra u uw eerste overboeking start.",
+    "table": {
+      "id": "ID",
+      "date": "Datum",
+      "amount": "Bedrag",
+      "fee": "Kosten",
+      "status": "Status"
+    },
+    "tooltips": {
+      "threshold": "Minimaal vereist saldo om een uitbetaling te starten. Eventuele wijzigingen worden toegepast vanaf de volgende uitbetaling.",
+      "nextInitiation": "Uitbetalingen kunnen 1-2 werkdagen vertraging oplopen als gevolg van feestdagen.",
+      "exchangeRate": "Het uiteindelijke bedrag kan afwijken op basis van de exacte wisselkoers op het moment van uitbetaling",
+      "eligibleAmount": "Het totale bedrag dat momenteel in uw saldo beschikbaar is voor opname.",
+      "pending": "Tegoeden die momenteel worden verwerkt of onderweg zijn naar uw rekening.",
+      "totalWithdrawn": "Het totale bedrag dat u tot op heden succesvol heeft opgenomen."
+    },
+    "modal": {
+      "title": "Minimale uitbetalingsdrempel bewerken",
+      "hint": "Voer een waarde in van ≥ $50",
+      "label": "Voer bedrag in (USD)",
+      "cancel": "Annuleren",
+      "save": "Wijzigingen opslaan",
+      "thresholdRedirect": "Om de minimale uitbetalingsdrempel te wijzigen, gaat u naar Solifyn:",
+      "accessDodo": "Solifyn openen"
+    },
+    "verifyAccount": "Account verifiëren om op te nemen",
+    "setupAutoWithdraw": "Automatisch opnemen instellen",
+    "changeCountry": "Land wijzigen",
+    "changeAccountDetails": "Accountdetails wijzigen"
+  },
+  "Metadata": {
+    "login": {
+      "title": "Inloggen | Solifyn Payments",
+      "description": "Krijg toegang tot uw Solifyn Payments-dashboard."
+    },
+    "register": {
+      "title": "Account aanmaken | Solifyn Payments",
+      "description": "Begin binnen enkele minuten met de verkoop van digitale producten."
+    },
+    "onboarding": {
+      "title": "Welkom bij Solifyn | Richt uw winkel in",
+      "description": "Configureer uw merchant-account en winkeletalage."
+    },
+    "dashboard": {
+      "title": "Dashboard | Solifyn Payments",
+      "description": "Overzicht van uw winkelprestaties."
+    },
+    "products": {
+      "title": "Producten | Solifyn Payments",
+      "description": "Beheer uw digitale productcatalogus."
+    },
+    "collections": {
+      "title": "Collecties | Solifyn Payments",
+      "description": "Beheer uw productbundels."
+    },
+    "licenses": {
+      "title": "Licentiesleutels | Solifyn Payments",
+      "description": "Geef digitale licentiesleutels uit en beheer ze."
+    },
+    "payments": {
+      "title": "Betalingen | Solifyn Payments",
+      "description": "Monitor en beheer uw transacties."
+    },
+    "refunds": {
+      "title": "Terugbetalingen | Solifyn Payments",
+      "description": "Beheer klantterugbetalingen en retourzendingen."
+    },
+    "disputes": {
+      "title": "Geschillen | Solifyn Payments",
+      "description": "Volg en behandel betalingsgeschillen."
+    },
+    "balances": {
+      "title": "Saldoorlogboek | Solifyn Payments",
+      "description": "Bekijk uw saldoorlogboekmutaties en financiële activiteiten."
+    },
+    "settings": {
+      "title": "Accountinstellingen | Solifyn Payments",
+      "description": "Beheer uw profiel en beveiliging."
+    },
+    "trash": {
+      "title": "Prullenbak | Solifyn Payments",
+      "description": "Verwijderde items herstellen."
+    },
+    "discounts": {
+      "title": "Kortingen | Solifyn Payments",
+      "description": "Maak en beheer promotionele kortingen."
+    },
+    "customers": {
+      "title": "Klanten | Solifyn Payments",
+      "description": "Beheer uw klantenbestand en wallets."
+    },
+    "orders": {
+      "title": "Bestellingen | Solifyn Payments",
+      "description": "Monitor en beheer uw winkelbestellingen."
+    },
+    "subscriptions": {
+      "title": "Abonnementen | Solifyn Payments",
+      "description": "Beheer en volg terugkerende klantabonnementen."
+    },
+    "entitlements": {
+      "title": "Toegangsmachtigingen | Solifyn Payments",
+      "description": "Beheer productintegraties en de status van de levering."
+    }
+  }
+}

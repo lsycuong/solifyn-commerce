@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "Pembayaran",
+    "subtitle": "Lacak dan kelola pendapatan dari transaksi Anda.",
+    "stats": {
+      "volume": "Total Volume",
+      "successRate": "Tingkat Keberhasilan",
+      "avgAmount": "Rata-rata Jumlah"
+    },
+    "table": {
+      "id": "ID Pembayaran",
+      "customer": "Pelanggan",
+      "amount": "Jumlah",
+      "status": "Status",
+      "date": "Tanggal Dibuat",
+      "method": "Metode",
+      "refund": "Pengembalian Dana",
+      "pricingType": "Jenis Harga"
+    },
+    "filters": {
+      "search": "Cari berdasarkan ID atau Email...",
+      "status": "Status",
+      "allStatuses": "Semua Status",
+      "dateRange": "Rentang Tanggal",
+      "filterBy": "Filter berdasarkan:",
+      "loading": "Memuat transaksi...",
+      "noData": "Tidak ada transaksi ditemukan untuk pelanggan ini"
+    },
+    "loading": "Memuat Transaksi...",
+    "empty": "Transaksi tidak ditemukan",
+    "status": {
+      "succeeded": "Berhasil",
+      "failed": "Gagal",
+      "pending": "Tertunda",
+      "created": "Dibuat",
+      "processing": "Sedang Diproses",
+      "cancelled": "Dibatalkan",
+      "refunded": "Dana Dikembalikan",
+      "requires_payment_method": "Memerlukan Metode Pembayaran",
+      "requires_customer_action": "Memerlukan Tindakan Pelanggan",
+      "requires_merchant_action": "Memerlukan Tindakan Penjual Resmi (MoR)",
+      "requires_confirmation": "Memerlukan Konfirmasi",
+      "requires_capture": "Memerlukan Penarikan Dana",
+      "partially_refunded": "Dana Dikembalikan Sebagian",
+      "unknown": "Tidak Diketahui"
+    },
+    "details": {
+      "title": "Detail Pembayaran",
+      "customerInfo": "Informasi Pelanggan",
+      "paymentInfo": "Informasi Pembayaran",
+      "metadata": "Metadata",
+      "noMetadata": "Tidak ada metadata tambahan yang disediakan",
+      "downloadInvoice": "Unduh Faktur",
+      "payments": "Riwayat Pembayaran",
+      "refunds": "Pengembalian Dana"
+    },
+    "refund": {
+      "modalTitle": "Pengembalian Dana Transaksi",
+      "issueRefund": "Ajukan Pengembalian Dana",
+      "issueRefundSubtitle": "Tentukan jumlah dana yang akan dikembalikan. Default adalah total keseluruhan.",
+      "chooseType": "Pilih jenis pengembalian dana",
+      "fullRefund": "Pengembalian Dana Penuh",
+      "fullRefundDesc": "Kembalikan seluruh jumlah dana kepada pelanggan.",
+      "partialRefund": "Pengembalian Dana Sebagian",
+      "partialRefundDesc": "Pilih produk dan jumlah tertentu untuk dikembalikan.",
+      "refundAmount": "Jumlah Pengembalian Dana",
+      "originalTotal": "Total Sederet Asli",
+      "reasonLabel": "Alasan Pengembalian Dana (Opsional)",
+      "reasonPlaceholder": "Contoh: Pelanggan berubah pikiran",
+      "confirmBtn": "Konfirmasi Pengembalian Dana",
+      "itemsTitle": "Pilih item untuk dikembalikan",
+      "amountToRefund": "Jumlah yang dikembalikan",
+      "max": "Maks",
+      "successMessage": "Pengembalian dana berhasil diproses",
+      "errorLoadingItems": "Gagal memuat item transaksi",
+      "invalidAmountError": "Silakan masukkan jumlah pengembalian dana yang valid.",
+      "processingError": "Gagal memproses pengembalian dana. Silakan coba lagi.",
+      "back": "Kembali"
+    },
+    "actions": {
+      "editColumns": "Edit Kolom",
+      "toggleColumns": "Alihkan Kolom",
+      "initiateRefund": "Mulai Pengembalian Dana",
+      "clear": "Bersihkan",
+      "filter": "Filter",
+      "filters": "Filter",
+      "close": "Tutup",
+      "cancel": "Batal",
+      "selectDateRange": "Pilih Rentang Tanggal",
+      "buildReport": "Buat Laporan",
+      "downloadInvoice": "Faktur"
+    },
+    "breakdown": {
+      "title": "Rincian Pembayaran",
+      "payment": "Pembayaran",
+      "refund": "Pengembalian Dana",
+      "tax": "Pajak",
+      "taxReversal": "Pembalikan Pajak",
+      "fees": "Biaya",
+      "paymentFees": "Biaya Pembayaran",
+      "refundFees": "Biaya Pengembalian Dana",
+      "netAmount": "Jumlah Netto",
+      "serviceFees": "Biaya Layanan",
+      "paymentProcessing": "Biaya pemrosesan pembayaran",
+      "applicationFee": "Biaya aplikasi",
+      "processingPlatform": "Biaya pemrosesan & platform",
+      "crossBorder": "Biaya transaksi lintas batas",
+      "orchestration": "Biaya orkestrasi",
+      "billing": "Biaya penagihan",
+      "fixedCard": "Biaya pemrosesan kartu tetap",
+      "radarFee": "Biaya Radar",
+      "fraudScreening": "Biaya penyaringan penipuan"
+    },
+    "sidebar": {
+      "transactionDetails": "Detail transaksi",
+      "cardInformation": "Informasi Kartu",
+      "customerDetails": "Detail pelanggan",
+      "products": "Produk",
+      "businessDetails": "Detail Bisnis",
+      "paymentId": "ID Pembayaran",
+      "paymentDate": "Tanggal pembayaran",
+      "paymentMethod": "Metode pembayaran",
+      "paymentType": "Jenis pembayaran",
+      "settlementAmount": "Jumlah penyelesaian",
+      "settlementTax": "Pajak penyelesaian",
+      "paymentMethodType": "Jenis Metode Pembayaran",
+      "cardLastFour": "Empat Digit Terakhir Kartu",
+      "cardNetwork": "Jaringan Kartu",
+      "cardType": "Jenis Kartu",
+      "customerId": "ID Pelanggan",
+      "membershipId": "ID Keanggotaan",
+      "customerName": "Nama pelanggan",
+      "customerEmail": "Email pelanggan",
+      "billingInfo": "Info penagihan",
+      "businessId": "ID Bisnis",
+      "businessName": "Nama Bisnis",
+      "product": "Produk",
+      "qty": "Kuantitas",
+      "price": "Harga",
+      "oneTime": "Sekali bayar",
+      "subscription": "Langganan",
+      "usage": "Penggunaan"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "Baris per halaman",
+      "viewing": "Melihat"
+    },
+    "reports": {
+      "title": "Buat Laporan Pembayaran",
+      "subtitle": "Sesuaikan data yang ingin Anda sertakan dalam laporan di bawah ini.",
+      "presets": {
+        "last30Days": "30 hari terakhir",
+        "monthToDate": "Bulan ini hingga tanggal sekarang",
+        "weekToDate": "Minggu ini hingga tanggal sekarang",
+        "thisMonth": "Bulan ini",
+        "lastMonth": "Bulan lalu",
+        "yearToDate": "Tahun ini hingga tanggal sekarang",
+        "lastYear": "Tahun lalu"
+      },
+      "download": "Unduh Laporan",
+      "presetsTitle": "Preset",
+      "actions": {
+        "clear": "Bersihkan",
+        "applyRange": "Terapkan Rentang",
+        "generateReport": "Hasilkan Laporan",
+        "cancel": "Batal"
+      },
+      "days": {
+        "su": "Mi",
+        "mo": "Se",
+        "tu": "Se",
+        "we": "Ra",
+        "th": "Ka",
+        "fr": "Ju",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Metode Pembayaran:",
+        "status": "Status:",
+        "country": "Filter berdasarkan Negara:",
+        "dateRange": "Pilih Rentang Tanggal:",
+        "period": "Periode Pelaporan",
+        "periodDesc": "Pilih rentang tanggal untuk laporan yang Anda hasilkan.",
+        "refinement": "Penyempurnaan Data",
+        "refinementDesc": "Terapkan filter granular untuk mempersempit data laporan Anda."
+      },
+      "methods": {
+        "all": "Semua",
+        "card": "Kartu",
+        "wallets": "Dompet Digital",
+        "bnpl": "BNPL",
+        "other": "Lainnya"
+      }
+    },
+    "Entitlements": {
+      "title": "Hak Akses",
+      "digitalDelivery": "Pengiriman Digital",
+      "licenseKey": "Kunci Lisensi",
+      "availableDownload": "Tersedia untuk diunduh",
+      "readyActivation": "Siap untuk diaktivasi",
+      "filesCount": "{count} {count, plural, one {file} other {file}}",
+      "view": "Lihat",
+      "modal": {
+        "filesTitle": "Aset Digital",
+        "licenseTitle": "Detail Lisensi",
+        "downloadAsset": "Unduh Aset",
+        "activeKey": "Kunci Aktif",
+        "copyToClipboard": "Salin ke Papan Kliping",
+        "securelyStored": "Kunci lisensi ini telah disimpan dengan aman. Anda dapat membagikan kunci ini kepada pelanggan jika mereka belum menerimanya.",
+        "copied": "Tersalin!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "Pengembalian Dana",
+    "subtitle": "Lacak dan kelola pengembalian dana pelanggan",
+    "stats": {
+      "totalRefunded": "Total Dana Dikembalikan (Bulan)",
+      "successRate": "Tingkat Keberhasilan",
+      "pendingReviews": "Peninjauan Tertunda",
+      "needsAction": "Butuh Tindakan",
+      "allClear": "Semua Selesai"
+    },
+    "table": {
+      "refundId": "ID Pengembalian Dana",
+      "paymentId": "ID Pembayaran",
+      "amount": "Jumlah",
+      "status": "Status",
+      "date": "Tanggal"
+    },
+    "filters": {
+      "search": "Cari berdasarkan ID...",
+      "status": "Status",
+      "allStatuses": "Semua Status",
+      "dateRange": "Rentang Tanggal",
+      "filterBy": "Filter berdasarkan",
+      "apply": "Terapkan",
+      "clear": "Bersihkan",
+      "loading": "Memuat Pengembalian Dana...",
+      "empty": "Tidak ada pengembalian dana ditemukan untuk pelanggan ini",
+      "succeeded": "Berhasil",
+      "pending": "Tertunda",
+      "failed": "Gagal",
+      "review": "Dalam Peninjauan"
+    },
+    "actions": {
+      "buildReport": "Buat Laporan",
+      "downloadReceipt": "Unduh Tanda Terima (PDF)",
+      "officialReceipt": "Tanda Terima Resmi",
+      "editColumns": "Edit Kolom",
+      "toggleColumns": "Alihkan Kolom"
+    },
+    "syncing": "Menyelaraskan data...",
+    "noRefunds": "Tidak ada pengembalian dana ditemukan",
+    "details": {
+      "title": "Detail Pengembalian Dana",
+      "amount": "Jumlah",
+      "paymentId": "ID Pembayaran",
+      "createdAt": "Dibuat Pada",
+      "reason": "Alasan / Catatan",
+      "partial": "Sebagian",
+      "full": "Penuh",
+      "refundType": "Jenis Pengembalian Dana",
+      "identity": "Identitas Transaksi",
+      "timeline": "Linimasa Eksekusi",
+      "initiated": "Pengembalian Dana Dimulai",
+      "processed": "Pengembalian Dana Diproses",
+      "completed": "Pengembalian Dana Selesai",
+      "finalized": "Pengembalian Dana Selesai Sepenuhnya"
+    },
+    "reports": {
+      "title": "Laporan Pengembalian Dana",
+      "subtitle": "Buat laporan yang disesuaikan untuk data pengembalian dana Anda.",
+      "presets": {
+        "last30Days": "30 hari terakhir",
+        "monthToDate": "Bulan ini hingga tanggal sekarang",
+        "weekToDate": "Minggu ini hingga tanggal sekarang",
+        "thisMonth": "Bulan ini",
+        "lastMonth": "Bulan lalu",
+        "yearToDate": "Tahun ini hingga tanggal sekarang",
+        "lastYear": "Tahun lalu"
+      },
+      "download": "Unduh Laporan",
+      "presetsTitle": "Preset",
+      "actions": {
+        "clear": "Bersihkan",
+        "applyRange": "Terapkan Rentang",
+        "generateReport": "Hasilkan Laporan",
+        "cancel": "Batal"
+      },
+      "days": {
+        "su": "Mi",
+        "mo": "Se",
+        "tu": "Se",
+        "we": "Ra",
+        "th": "Ka",
+        "fr": "Ju",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Metode Pembayaran:",
+        "status": "Status:",
+        "country": "Filter berdasarkan Negara:",
+        "dateRange": "Pilih Rentang Tanggal:",
+        "period": "Periode Pelaporan",
+        "periodDesc": "Pilih rentang tanggal untuk laporan yang Anda hasilkan.",
+        "refinement": "Penyempurnaan Data",
+        "refinementDesc": "Terapkan filter granular untuk mempersempit data laporan Anda."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "Perselisihan",
+    "subtitle": "Lacak dan kelola transaksi yang saat ini berada dalam status perselisihan atau klaim pembatalan (dispute).",
+    "syncing": "Menyelaraskan data...",
+    "empty": "Tidak ada perselisihan atau peringatan ditemukan",
+    "stats": {
+      "totalDisputed": "Total Perselisihan",
+      "resolutionRate": "Tingkat Penyelesaian",
+      "activeDisputes": "Perselisihan Aktif",
+      "totalAlerted": "Total Diperingatkan",
+      "totalAlerts": "Total Peringatan",
+      "needsMonitoring": "Perlu Pemantauan",
+      "allResolved": "Semua Terselesaikan",
+      "earlyWarnings": "Peringatan Dini",
+      "noAlerts": "Tidak Ada Peringatan"
+    },
+    "tabs": {
+      "disputes": "Perselisihan",
+      "alerts": "Peringatan"
+    },
+    "messages": {
+      "draftSaved": "Draf berhasil disimpan!",
+      "evidenceSubmitted": "Bukti berhasil dikirim!"
+    },
+    "table": {
+      "disputeId": "ID Perselisihan",
+      "alertId": "ID Peringatan",
+      "paymentId": "ID Pembayaran",
+      "amount": "Jumlah",
+      "status": "Status",
+      "stage": "Tahap",
+      "type": "Jenis",
+      "needsResponseBy": "Batas Waktu Tanggapan",
+      "date": "Tanggal"
+    },
+    "details": {
+      "title": "Detail Perselisihan",
+      "context": "Konteks Perselisihan",
+      "originalPayment": "Pembayaran Asli",
+      "createdDate": "Tanggal Dibuat",
+      "responseDeadline": "Batas Waktu Tanggapan",
+      "resolutionEvidence": "Bukti Penyelesaian",
+      "claimReason": "Alasan Klaim",
+      "updateEvidence": "Perbarui Bukti",
+      "closeDetails": "Tutup Detail"
+    },
+    "filters": {
+      "search": "Cari berdasarkan ID Perselisihan atau Pembayaran...",
+      "status": "Filter Status",
+      "stage": "Filter Tahap",
+      "all": "Semua"
+    },
+    "status": {
+      "dispute_opened": "Dibuka",
+      "dispute_expired": "Kedaluwarsa",
+      "dispute_accepted": "Diterima",
+      "dispute_cancelled": "Dibatalkan",
+      "dispute_challenged": "Ditentang",
+      "dispute_won": "Menang",
+      "dispute_lost": "Kalah",
+      "needs_response": "Perlu Tanggapan",
+      "under_review": "Dalam Peninjauan",
+      "won": "Menang",
+      "lost": "Kalah",
+      "closed": "Ditutup",
+      "warning_needs_response": "Peringatan: Perlu Tanggapan",
+      "warning_under_review": "Peringatan: Dalam Peninjauan",
+      "warning_closed": "Peringatan: Ditutup",
+      "unknown": "Tidak Diketahui"
+    },
+    "stage": {
+      "pre_dispute": "Pra-Perselisihan",
+      "dispute": "Perselisihan",
+      "pre_arbitration": "Pra-Arbitrase"
+    },
+    "actions": {
+      "editColumns": "Edit Kolom",
+      "toggleColumns": "Alihkan Kolom",
+      "buildReport": "Buat Laporan"
+    },
+    "reports": {
+      "title": "Buat Laporan Perselisihan",
+      "subtitle": "Sesuaikan data yang ingin Anda sertakan dalam laporan di bawah ini.",
+      "presets": {
+        "last30Days": "30 hari terakhir",
+        "monthToDate": "Bulan ini hingga tanggal sekarang",
+        "weekToDate": "Minggu ini hingga tanggal sekarang",
+        "thisMonth": "Bulan ini",
+        "lastMonth": "Bulan lalu",
+        "yearToDate": "Tahun ini hingga tanggal sekarang",
+        "lastYear": "Tahun lalu"
+      },
+      "download": "Unduh Laporan",
+      "presetsTitle": "Preset",
+      "actions": {
+        "clear": "Bersihkan",
+        "applyRange": "Terapkan Rentang",
+        "generateReport": "Hasilkan Laporan",
+        "cancel": "Batal"
+      },
+      "days": {
+        "su": "Mi",
+        "mo": "Se",
+        "tu": "Se",
+        "we": "Ra",
+        "th": "Ka",
+        "fr": "Ju",
+        "sa": "Sa"
+      },
+      "sections": {
+        "paymentMethod": "Metode Pembayaran:",
+        "status": "Status:",
+        "country": "Filter berdasarkan Negara:",
+        "dateRange": "Pilih Rentang Tanggal:",
+        "period": "Periode Pelaporan",
+        "periodDesc": "Pilih rentang tanggal untuk laporan yang Anda hasilkan.",
+        "refinement": "Penyempurnaan Data",
+        "refinementDesc": "Terapkan filter granular untuk mempersempit data laporan Anda."
+      },
+      "methods": {
+        "all": "Semua"
+      }
+    },
+    "evidenceModal": {
+      "title": "Kirim Bukti Perselisihan",
+      "description": "Berikan informasi terperinci untuk menyanggah perselisihan ini.",
+      "customerDetails": "Detail Pelanggan",
+      "fullName": "Nama Lengkap",
+      "emailAddress": "Alamat Email",
+      "billingAddress": "Alamat Penagihan",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "customer@example.com",
+      "billingPlaceholder": "123 Main St, New York, NY 10001",
+      "serviceInformation": "Informasi Layanan",
+      "productDescription": "Deskripsi Produk",
+      "serviceDeliveryDate": "Tanggal Pengiriman Layanan",
+      "productDescriptionPlaceholder": "Langganan bulanan untuk analitik premium...",
+      "evidencePolicies": "Bukti & Kebijakan",
+      "accessActivityLog": "Log Aktivitas Akses (IP/Stempel Waktu)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "Komunikasi Pelanggan (JPEG/PDF)",
+      "refundPolicyDisclosure": "Pengungkapan Kebijakan Pengembalian Dana",
+      "refundPolicyPlaceholder": "Pengembalian dana tersedia dalam waktu 14 hari...",
+      "refundPolicyDocument": "Dokumen Kebijakan Pengembalian Dana",
+      "cancellationPolicyDisclosure": "Pengungkapan Kebijakan Pembatalan",
+      "cancellationPolicyPlaceholder": "Semua penjualan bersifat final...",
+      "cancellationPolicyDocument": "Dokumen Kebijakan Pembatalan",
+      "additionalContext": "Konteks Tambahan",
+      "notesPlaceholder": "Catatan tambahan apa pun untuk membantu memenangkan perselisihan...",
+      "otherEvidence": "Bukti Lain (Kwitansi, Faktur, dll.)",
+      "accuracyWarning": "Pastikan semua data akurat sebelum pengiriman akhir.",
+      "saveDraft": "Simpan Draf",
+      "saving": "Menyimpan...",
+      "submitProcessor": "Kirim ke Penyedia Pemrosesan",
+      "submitting": "Mengirimkan...",
+      "required": "Wajib",
+      "failedToUpdate": "Gagal memperbarui bukti",
+      "failedToSubmit": "Gagal mengirimkan bukti",
+      "confirmSubmitTitle": "Kirim Bukti?",
+      "confirmSubmit": "Apakah Anda yakin? Setelah dikirim, Anda tidak dapat melakukan pengeditan lebih lanjut."
+    }
+  },
+  "RefundRequests": {
+    "title": "Permintaan Pengembalian Dana",
+    "subtitle": "Tinjau dan ambil tindakan atas klaim pengembalian dana pelanggan untuk transaksi bisnis Anda.",
+    "searchPlaceholder": "Cari berdasarkan ID Permintaan, Pembayaran, Email...",
+    "table": {
+      "requestId": "ID Permintaan",
+      "paymentId": "ID Pembayaran",
+      "customer": "Pelanggan",
+      "amount": "Jumlah",
+      "reason": "Alasan",
+      "status": "Status",
+      "submittedDate": "Tanggal Dikirim",
+      "noResults": "Tidak ada permintaan pengembalian dana ditemukan"
+    },
+    "filter": {
+      "title": "Filter Status",
+      "all": "Semua Permintaan",
+      "pending": "Menunggu Peninjauan",
+      "moreInfoNeeded": "Info Lebih Lanjut Diperlukan",
+      "underReview": "Dalam Peninjauan",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "closed": "Ditutup",
+      "clear": "Bersihkan",
+      "apply": "Terapkan"
+    },
+    "status": {
+      "PENDING": "Menunggu Peninjauan",
+      "MORE_INFO_NEEDED": "Info Lebih Lanjut Diperlukan",
+      "UNDER_REVIEW": "Dalam Peninjauan",
+      "APPROVED": "Disetujui",
+      "REJECTED": "Ditolak",
+      "CLOSED": "Ditutup"
+    },
+    "details": {
+      "title": "Detail Permintaan Pengembalian Dana",
+      "claimedAmount": "Jumlah yang diklaim",
+      "customerContext": "Konteks Pelanggan",
+      "name": "Nama",
+      "email": "Email",
+      "paymentId": "ID Pembayaran",
+      "claimDetails": "Detail Klaim Pengembalian Dana",
+      "reasonCategory": "Kategori alasan",
+      "fullStory": "Penjelasan lengkap cerita",
+      "claimDate": "Tanggal klaim",
+      "uploadedEvidence": "Bukti yang Diunggah",
+      "noEvidence": "Tidak ada file bukti yang disediakan.",
+      "thread": "Utas Diskusi Penyelesaian",
+      "noMessages": "Belum ada pesan dalam utas kasus ini. Tulis tanggapan di bawah ini untuk memulai.",
+      "you": "Anda",
+      "customer": "Pelanggan",
+      "replyLabel": "Balas dengan detail atau bukti",
+      "replyPlaceholder": "Kirim tanggapan atau unggah file untuk mendukung klaim perselisihan penjual Anda...",
+      "uploadEvidence": "Unggah Bukti Perselisihan",
+      "sendResponse": "Kirim Tanggapan",
+      "templates": "Templat:",
+      "deliveryProof": "Bukti Pengiriman",
+      "requestDetail": "Detail Permintaan",
+      "deliveryProofText": "Kami telah memverifikasi pembelian dan log Anda. Catatan kami menunjukkan konten digital berhasil diakses dan diunduh pada [date]. Sesuai dengan perjanjian pembelian non-refundable kami, kami tidak dapat menyetujui pengembalian dana ini.",
+      "requestDetailText": "Bisakah Anda memberikan detail lebih lanjut atau tangkapan layar mengenai mengapa Anda menganggap produk tersebut tidak dapat diterima? Ini akan membantu kami mengevaluasi permintaan pengembalian dana Anda."
+    },
+    "actions": {
+      "rejectClaim": "Tolak Klaim",
+      "approveRefund": "Setujui Pengembalian Dana",
+      "requestInfo": "Minta Info",
+      "underReview": "Dalam Peninjauan",
+      "closeCase": "Tutup Kasus",
+      "updateSuccess": "Status permintaan pengembalian dana diperbarui menjadi {status}!",
+      "updateFailed": "Gagal memperbarui status permintaan pengembalian dana.",
+      "loadFailed": "Gagal memuat utas resolusi.",
+      "sendSuccess": "Tanggapan berhasil dikirim!",
+      "sendFailed": "Gagal mengirim pesan.",
+      "uploadWait": "Harap tunggu hingga file selesai diunggah."
+    }
+  },
+  "Balances": {
+    "title": "Buku Besar Saldo",
+    "subtitle": "Lihat entri buku besar saldo dan aktivitas keuangan Anda.",
+    "loading": "Menyelaraskan Buku Besar...",
+    "empty": "Tidak ada entri buku besar ditemukan",
+    "actions": {
+      "editColumns": "Edit Kolom",
+      "toggleColumns": "Alihkan Kolom"
+    },
+    "stats": {
+      "totalCredits": "Total Kredit",
+      "totalDebits": "Total Debit",
+      "totalBalance": "Total Saldo",
+      "netBalance": "Saldo Bersih"
+    },
+    "table": {
+      "id": "ID Entri",
+      "referenceId": "ID Referensi",
+      "eventType": "Jenis Acara",
+      "amount": "Jumlah",
+      "currency": "Mata Uang",
+      "type": "Jenis",
+      "date": "Tanggal",
+      "credit": "Kredit",
+      "debit": "Debit"
+    },
+    "details": {
+      "title": "Detail Entri Buku Besar",
+      "currency": "Mata Uang",
+      "createdAt": "Dibuat Pada",
+      "beforeBalance": "Saldo Sebelum",
+      "afterBalance": "Saldo Sesudah",
+      "usdEquivalent": "Setara USD",
+      "referenceId": "ID Objek Referensi",
+      "description": "Deskripsi"
+    },
+    "filters": {
+      "search": "Cari berdasarkan ID, Referensi, atau Jenis Acara...",
+      "eventType": "Jenis Acara",
+      "currency": "Mata Uang",
+      "all": "Semua"
+    },
+    "reports": {
+      "title": "Laporan Buku Besar Saldo",
+      "subtitle": "Buat laporan yang disesuaikan dari data buku besar saldo Anda.",
+      "download": "Unduh Laporan"
+    },
+    "breakdown": {
+      "view": "Lihat Rincian",
+      "hide": "Sembunyikan Rincian",
+      "currency": "Mata Uang",
+      "value": "Nilai",
+      "empty": "Tidak ada data mata uang tersedia"
+    }
+  },
+  "Payouts": {
+    "title": "Penarikan & Transfer",
+    "description": "Kelola penghasilan Anda, hubungkan rekening bank, dan lacak riwayat penarikan dana.",
+    "liveModeOnlyHeader": "Fungsi penarikan dana hanya tersedia dalam Mode Live",
+    "recentActivity": "Aktivitas Terbaru",
+    "liveModeOnlyData": "Hanya data Mode Live",
+    "balanceOverview": "Ikhtisar Saldo",
+    "balanceOverviewDescription": "Lihat dan kelola penghasilan Anda. Dana dalam 'Tersedia' siap untuk ditarik.",
+    "overviewTooltip": "Ikhtisar penghasilan dan ketersediaan dana Anda",
+    "available": {
+      "label": "Tersedia",
+      "tooltip": "Dana yang dapat langsung ditarik ke rekening bank Anda."
+    },
+    "pending": {
+      "label": "Tertunda",
+      "tooltip": "Penghasilan baru-baru ini yang saat ini sedang diproses. Dana ini akan dipindahkan ke 'Tersedia' setelah diselesaikan (biasanya dalam 3-7 hari)."
+    },
+    "reserve": {
+      "label": "Cadangan",
+      "tooltip": "Dana yang ditahan sebagai langkah keamanan untuk menutupi potensi pengembalian dana atau perselisihan."
+    },
+    "treasury": "Treasury",
+    "actions": {
+      "refresh": "Segarkan",
+      "withdraw": "Tarik Dana"
+    },
+    "withdrawFunds": "Tarik Dana",
+    "availableBalance": "Saldo Tersedia",
+    "pendingPayouts": "Penarikan Tertunda",
+    "totalWithdrawn": "Total Ditarik",
+    "tabs": {
+      "withdrawals": "Penarikan",
+      "methods": "Metode Penarikan",
+      "verification": "Verifikasi Identitas"
+    },
+    "payoutMethods": "Metode Penarikan",
+    "payoutMethodsDesc": "Hubungkan rekening bank atau dompet digital Anda untuk menerima dana.",
+    "addMethod": "Tambah Metode Penarikan",
+    "noMethods": "Tidak ada metode penarikan yang terhubung.",
+    "identityVerification": "Verifikasi Identitas",
+    "verificationDesc": "Verifikasi identitas Anda untuk mematuhi peraturan dan mengaktifkan batas penarikan yang lebih tinggi.",
+    "accountStatus": "Status Akun",
+    "kycStatus": "Status KYC",
+    "statusMessages": {
+      "connected": "Akun penarikan Anda sepenuhnya terhubung dan aktif.",
+      "pending": "Akun Anda sedang menunggu verifikasi atau pengaturan.",
+      "notStarted": "Anda belum memulai proses verifikasi identitas."
+    },
+    "updateRequiredTitle": "Butuh Tindakan",
+    "updateRequiredDesc": "Harap selesaikan verifikasi identitas Anda atau tambahkan metode penarikan di Whop untuk terus menerima penarikan dana.",
+    "completeVerification": "Verifikasi di Whop",
+    "eligibleAmount": "Jumlah yang memenuhi syarat untuk ditarik",
+    "threshold": "Ambang batas penarikan minimum",
+    "cycle": "Siklus penarikan",
+    "nextInitiation": "Inisiasi Penarikan Berikutnya",
+    "frequency": "Frekuensi penarikan",
+    "viewDetails": "lihat detail",
+    "edit": "edit",
+    "searchPlaceholder": "Cari penarikan...",
+    "export": "Ekspor",
+    "emptyTitle": "Belum Ada Penarikan",
+    "emptyDesc": "Riwayat penarikan Anda akan muncul di sini setelah Anda memulai transfer pertama Anda.",
+    "table": {
+      "id": "ID",
+      "date": "Tanggal",
+      "amount": "Jumlah",
+      "fee": "Biaya",
+      "status": "Status"
+    },
+    "tooltips": {
+      "threshold": "Saldo minimum yang diperlukan untuk memulai penarikan. Setiap perubahan akan diterapkan mulai dari penarikan berikutnya.",
+      "nextInitiation": "Penarikan dapat tertunda 1-2 hari kerja karena hari libur nasional.",
+      "exchangeRate": "Jumlah akhir mungkin berbeda berdasarkan nilai tukar yang tepat pada saat penarikan",
+      "eligibleAmount": "Total jumlah yang saat ini tersedia di saldo Anda untuk penarikan.",
+      "pending": "Dana yang saat ini sedang diproses atau sedang dalam transit ke akun Anda.",
+      "totalWithdrawn": "Jumlah total yang telah berhasil Anda tarik hingga saat ini."
+    },
+    "modal": {
+      "title": "Edit Ambang Batas Penarikan Minimum",
+      "hint": "Masukkan nilai apa pun ≥ $50",
+      "label": "Masukkan Jumlah (USD)",
+      "cancel": "Batal",
+      "save": "Simpan Perubahan",
+      "thresholdRedirect": "To change the minimum payout threshold, please visit Solifyn:",
+      "accessDodo": "akses Solifyn"
+    },
+    "verifyAccount": "Verifikasi Akun untuk Menarik",
+    "setupAutoWithdraw": "Atur penarikan otomatis",
+    "changeCountry": "Ubah Negara",
+    "changeAccountDetails": "Ubah Detail Akun"
+  },
+  "Metadata": {
+    "login": {
+      "title": "Masuk | Solifyn Payments",
+      "description": "Akses dasbor Solifyn Payments Anda."
+    },
+    "register": {
+      "title": "Daftar Akun | Solifyn Payments",
+      "description": "Mulai menjual produk digital dalam hitungan menit."
+    },
+    "onboarding": {
+      "title": "Selamat Datang di Solifyn | Atur Toko Anda",
+      "description": "Konfigurasikan akun penjual dan etalase toko Anda."
+    },
+    "dashboard": {
+      "title": "Dasbor | Solifyn Payments",
+      "description": "Ikhtisar kinerja toko Anda."
+    },
+    "products": {
+      "title": "Produk | Solifyn Payments",
+      "description": "Kelola katalog produk digital Anda."
+    },
+    "collections": {
+      "title": "Koleksi | Solifyn Payments",
+      "description": "Kelola paket produk Anda."
+    },
+    "licenses": {
+      "title": "Kunci Lisensi | Solifyn Payments",
+      "description": "Terbitkan dan kelola kunci lisensi digital."
+    },
+    "payments": {
+      "title": "Pembayaran | Solifyn Payments",
+      "description": "Pantau dan kelola transaksi Anda."
+    },
+    "refunds": {
+      "title": "Pengembalian Dana | Solifyn Payments",
+      "description": "Kelola pengembalian dana dan retur pelanggan."
+    },
+    "disputes": {
+      "title": "Perselisihan | Solifyn Payments",
+      "description": "Lacak dan tangani perselisihan pembayaran."
+    },
+    "balances": {
+      "title": "Buku Besar Saldo | Solifyn Payments",
+      "description": "Lihat entri buku besar saldo dan aktivitas keuangan Anda."
+    },
+    "settings": {
+      "title": "Pengaturan Akun | Solifyn Payments",
+      "description": "Kelola profil dan keamanan Anda."
+    },
+    "trash": {
+      "title": "Sampah | Solifyn Payments",
+      "description": "Pulihkan item yang dihapus."
+    },
+    "discounts": {
+      "title": "Diskon | Solifyn Payments",
+      "description": "Buat dan kelola diskon promosi."
+    },
+    "customers": {
+      "title": "Pelanggan | Solifyn Payments",
+      "description": "Kelola basis pelanggan dan dompet digital Anda."
+    },
+    "orders": {
+      "title": "Pesanan | Solifyn Payments",
+      "description": "Pantau dan kelola pesanan toko Anda."
+    },
+    "subscriptions": {
+      "title": "Langganan | Solifyn Payments",
+      "description": "Kelola dan lacak langganan berulang pelanggan."
+    },
+    "entitlements": {
+      "title": "Hak Akses | Solifyn Payments",
+      "description": "Mengelola izin integrasi produk dan status pengiriman."
+    }
+  }
+}

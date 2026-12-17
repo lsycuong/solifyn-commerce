@@ -1,0 +1,10 @@
+{
+  "git.autoRepositoryDetection": "all",
+  "git.scanRepositories": [
+    "be",
+    "fe/web/dashboard",
+    "fe/web/docs",
+    "fe/web/marketing/solifyn",
+    "fe/web/sub-domain"
+  ]
+}

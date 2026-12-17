@@ -1,0 +1,769 @@
+{
+  "Payments": {
+    "title": "Betalningar",
+    "subtitle": "Spåra och hantera intäkter från dina transaktioner.",
+    "stats": {
+      "volume": "Total volym",
+      "successRate": "Framgångsgrad",
+      "avgAmount": "Genomsnittligt belopp"
+    },
+    "table": {
+      "id": "Betalnings-ID",
+      "customer": "Kund",
+      "amount": "Belopp",
+      "status": "Status",
+      "date": "Skapat datum",
+      "method": "Metod",
+      "refund": "Återbetalning",
+      "pricingType": "Prissättningstyp"
+    },
+    "filters": {
+      "search": "Sök på ID eller e-post...",
+      "status": "Status",
+      "allStatuses": "Alla statusar",
+      "dateRange": "Datumintervall",
+      "filterBy": "Filtrera efter:",
+      "loading": "Laddar transaktioner...",
+      "noData": "Inga transaktioner hittades för denna kund"
+    },
+    "loading": "Laddar transaktioner...",
+    "empty": "Inga transaktioner hittades",
+    "status": {
+      "succeeded": "Lyckades",
+      "failed": "Misslyckades",
+      "pending": "Väntar",
+      "created": "Skapad",
+      "processing": "Behandlas",
+      "cancelled": "Avbruten",
+      "refunded": "Återbetalad",
+      "requires_payment_method": "Kräver betalningsmetod",
+      "requires_customer_action": "Kräver kundåtgärd",
+      "requires_merchant_action": "Kräver åtgärd från officiell säljare (MoR)",
+      "requires_confirmation": "Kräver bekräftelse",
+      "requires_capture": "Kräver debitering",
+      "partially_refunded": "Delvis återbetalad",
+      "unknown": "Okänd"
+    },
+    "details": {
+      "title": "Betalningsdetaljer",
+      "customerInfo": "Kundinformation",
+      "paymentInfo": "Betalningsinformation",
+      "metadata": "Metadata",
+      "noMetadata": "Ingen ytterligare metadata tillhandahålls",
+      "downloadInvoice": "Ladda ner faktura",
+      "payments": "Betalningshistorik",
+      "refunds": "Återbetalningar"
+    },
+    "refund": {
+      "modalTitle": "Återbetala transaktion",
+      "issueRefund": "Genomför återbetalning",
+      "issueRefundSubtitle": "Ange belopp att återbetala. Standard är hela summan.",
+      "chooseType": "Välj återbetalningstyp",
+      "fullRefund": "Full återbetalning",
+      "fullRefundDesc": "Återbetala hela beloppet till kunden.",
+      "partialRefund": "Partiell återbetalning",
+      "partialRefundDesc": "Välj specifika produkter och belopp att återbetala.",
+      "refundAmount": "Återbetalningsbelopp",
+      "originalTotal": "Ursprunglig totalsumma",
+      "reasonLabel": "Orsak till återbetalning (Valfritt)",
+      "reasonPlaceholder": "T.ex. Kunden ångrade sig",
+      "confirmBtn": "Bekräfta återbetalning",
+      "itemsTitle": "Välj artiklar att återbetala",
+      "amountToRefund": "Belopp att återbetala",
+      "max": "Max",
+      "successMessage": "Återbetalningen har behandlats framgångsrikt",
+      "errorLoadingItems": "Fel vid laddning av transaktionsartiklar",
+      "invalidAmountError": "Ange ett giltigt återbetalingsbelopp.",
+      "processingError": "Misslyckades med att behandla återbetalning. Försök igen.",
+      "back": "Bakåt"
+    },
+    "actions": {
+      "editColumns": "Redigera kolumner",
+      "toggleColumns": "Växla kolumner",
+      "initiateRefund": "Inled återbetalning",
+      "clear": "Rensa",
+      "filter": "Filtrera",
+      "filters": "Filter",
+      "close": "Stäng",
+      "cancel": "Avbryt",
+      "selectDateRange": "Välj datumintervall",
+      "buildReport": "Skapa rapport",
+      "downloadInvoice": "Faktura"
+    },
+    "breakdown": {
+      "title": "Betalningsspecifikation",
+      "payment": "Betalning",
+      "refund": "Återbetalning",
+      "tax": "Moms/Skatt",
+      "taxReversal": "Skatteåterföring",
+      "fees": "Avgifter",
+      "paymentFees": "Betalningsavgifter",
+      "refundFees": "Återbetalningsavgifter",
+      "netAmount": "Nettobelopp",
+      "serviceFees": "Serviceavgifter",
+      "paymentProcessing": "Kortbehandlingsavgift",
+      "applicationFee": "Applikationsavgift",
+      "processingPlatform": "Behandlings- & plattformsavgifter",
+      "crossBorder": "Gränsöverskridande transaktionsavgift",
+      "orchestration": "Orkestreringsavgift",
+      "billing": "Faktureringsavgift",
+      "fixedCard": "Fast kortavgift",
+      "radarFee": "Radar-avgift",
+      "fraudScreening": "Avgift för bedrägeriscreening"
+    },
+    "sidebar": {
+      "transactionDetails": "Transaktionsdetaljer",
+      "cardInformation": "Kortinformation",
+      "customerDetails": "Kunddetaljer",
+      "products": "Produkter",
+      "businessDetails": "Företagsdetaljer",
+      "paymentId": "Betalnings-ID",
+      "paymentDate": "Betalningsdatum",
+      "paymentMethod": "Betalningsmetod",
+      "paymentType": "Betalningstyp",
+      "settlementAmount": "Avräkningsbelopp",
+      "settlementTax": "Avräkningsskatt",
+      "paymentMethodType": "Typ av betalningsmetod",
+      "cardLastFour": "Kortets sista fyra",
+      "cardNetwork": "Kortnätverk",
+      "cardType": "Korttyp",
+      "customerId": "Kund-ID",
+      "membershipId": "Medlemskaps-ID",
+      "customerName": "Kundens namn",
+      "customerEmail": "Kundens e-post",
+      "billingInfo": "Faktureringsinfo",
+      "businessId": "Företags-ID",
+      "businessName": "Företagsnamn",
+      "product": "Produkt",
+      "qty": "Antal",
+      "price": "Pris",
+      "oneTime": "Engångs",
+      "subscription": "Prenumeration",
+      "usage": "Användning"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "Rader per sida",
+      "viewing": "Visar"
+    },
+    "reports": {
+      "title": "Skapa en betalningsrapport",
+      "subtitle": "Anpassa de data du vill inkludera i din rapport nedan.",
+      "presets": {
+        "last30Days": "Senaste 30 dagarna",
+        "monthToDate": "Månad till dags dato",
+        "weekToDate": "Vecka till dags dato",
+        "thisMonth": "Denna månad",
+        "lastMonth": "Förra månaden",
+        "yearToDate": "År till dags dato",
+        "lastYear": "Förra året"
+      },
+      "download": "Ladda ner rapport",
+      "presetsTitle": "Förinställningar",
+      "actions": {
+        "clear": "Rensa",
+        "applyRange": "Tillämpa intervall",
+        "generateReport": "Generera rapport",
+        "cancel": "Avbryt"
+      },
+      "days": {
+        "su": "Sö",
+        "mo": "Må",
+        "tu": "Ti",
+        "we": "On",
+        "th": "To",
+        "fr": "Fr",
+        "sa": "Lö"
+      },
+      "sections": {
+        "paymentMethod": "Betalningsmetod:",
+        "status": "Status:",
+        "country": "Filtrera efter land:",
+        "dateRange": "Välj datumintervall:",
+        "period": "Rapportperiod",
+        "periodDesc": "Välj datumintervall för din genererade rapport.",
+        "refinement": "Dataförfining",
+        "refinementDesc": "Tillämpa detaljerade filter för mätdata i din rapport."
+      },
+      "methods": {
+        "all": "Alla",
+        "card": "Kort",
+        "wallets": "Plånböcker",
+        "bnpl": "BNPL",
+        "other": "Övrigt"
+      }
+    },
+    "Entitlements": {
+      "title": "Rättigheter",
+      "digitalDelivery": "Digital leverans",
+      "licenseKey": "Licensnyckel",
+      "availableDownload": "Tillgänglig för nedladdning",
+      "readyActivation": "Klar för aktivering",
+      "filesCount": "{count} {count, plural, one {fil} other {filer}}",
+      "view": "Visa",
+      "modal": {
+        "filesTitle": "Digitala tillgångar",
+        "licenseTitle": "Licensdetaljer",
+        "downloadAsset": "Ladda ner tillgång",
+        "activeKey": "Aktiv nyckel",
+        "copyToClipboard": "Kopiera till urklipp",
+        "securelyStored": "Denna licensnyckel har lagrats säkert. Du kan dela denna nyckel med kunden om de inte har fått den.",
+        "copied": "Kopierad!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "Återbetalningar",
+    "subtitle": "Spåra och hantera kundåterbetalningar",
+    "stats": {
+      "totalRefunded": "Totalt återbetalat (Månad)",
+      "successRate": "Framgångsgrad",
+      "pendingReviews": "Väntande granskningar",
+      "needsAction": "Kräver åtgärd",
+      "allClear": "Allt klart"
+    },
+    "table": {
+      "refundId": "Återbetalnings-ID",
+      "paymentId": "Betalnings-ID",
+      "amount": "Belopp",
+      "status": "Status",
+      "date": "Datum"
+    },
+    "filters": {
+      "search": "Sök på ID...",
+      "status": "Status",
+      "allStatuses": "Alla statusar",
+      "dateRange": "Datumintervall",
+      "filterBy": "Filtrera efter",
+      "apply": "Tillämpa",
+      "clear": "Rensa",
+      "loading": "Laddar återbetalningar...",
+      "empty": "Inga återbetalningar hittades för denna kund",
+      "succeeded": "Lyckades",
+      "pending": "Väntande",
+      "failed": "Misslyckades",
+      "review": "Under granskning"
+    },
+    "actions": {
+      "buildReport": "Skapa rapport",
+      "downloadReceipt": "Ladda ner kvitto (PDF)",
+      "officialReceipt": "Officiellt kvitto",
+      "editColumns": "Redigera kolumner",
+      "toggleColumns": "Växla kolumner"
+    },
+    "syncing": "Synkroniserar data...",
+    "noRefunds": "Inga återbetalningar hittades",
+    "details": {
+      "title": "Återbetalningsdetaljer",
+      "amount": "Belopp",
+      "paymentId": "Betalnings-ID",
+      "createdAt": "Skapat den",
+      "reason": "Orsak / Notering",
+      "partial": "Partiell",
+      "full": "Fullständig",
+      "refundType": "Återbetalningstyp",
+      "identity": "Transaktionsidentitet",
+      "timeline": "Tidslinje för exekvering",
+      "initiated": "Återbetalning initierad",
+      "processed": "Återbetalning behandlad",
+      "completed": "Återbetalning slutförd",
+      "finalized": "Återbetalning färdigställd"
+    },
+    "reports": {
+      "title": "Återbetalningsrapport",
+      "subtitle": "Skapa en anpassad rapport för dina återbetalningsdata.",
+      "presets": {
+        "last30Days": "Senaste 30 dagarna",
+        "monthToDate": "Månad till dags dato",
+        "weekToDate": "Vecka till dags dato",
+        "thisMonth": "Denna månad",
+        "lastMonth": "Förra månaden",
+        "yearToDate": "År till dags dato",
+        "lastYear": "Förra året"
+      },
+      "download": "Ladda ner rapport",
+      "presetsTitle": "Förinställningar",
+      "actions": {
+        "clear": "Rensa",
+        "applyRange": "Tillämpa intervall",
+        "generateReport": "Generera rapport",
+        "cancel": "Avbryt"
+      },
+      "days": {
+        "su": "Sö",
+        "mo": "Må",
+        "tu": "Ti",
+        "we": "On",
+        "th": "To",
+        "fr": "Fr",
+        "sa": "Lö"
+      },
+      "sections": {
+        "paymentMethod": "Betalningsmetod:",
+        "status": "Status:",
+        "country": "Filtrera efter land:",
+        "dateRange": "Välj datumintervall:",
+        "period": "Rapportperiod",
+        "periodDesc": "Välj datumintervall för din genererade rapport.",
+        "refinement": "Dataförfining",
+        "refinementDesc": "Tillämpa detaljerade filter för mätdata i din rapport."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "Tvister",
+    "subtitle": "Spåra och hantera transaktioner som för närvarande är föremål för tvist eller reklamation.",
+    "syncing": "Synkroniserar data...",
+    "empty": "Inga tvister eller varningar hittades",
+    "stats": {
+      "totalDisputed": "Totalt tvistat",
+      "resolutionRate": "Lösningsgrad",
+      "activeDisputes": "Aktiva tvister",
+      "totalAlerted": "Totalt varnat",
+      "totalAlerts": "Totalt antal varningar",
+      "needsMonitoring": "Behöver övervakas",
+      "allResolved": "Alla lösta",
+      "earlyWarnings": "Tidiga varningar",
+      "noAlerts": "Inga varningar"
+    },
+    "tabs": {
+      "disputes": "Tvister",
+      "alerts": "Varningar"
+    },
+    "messages": {
+      "draftSaved": "Utkastet har sparats!",
+      "evidenceSubmitted": "Bevismaterialet har skickats in!"
+    },
+    "table": {
+      "disputeId": "Tvist-ID",
+      "alertId": "Varnings-ID",
+      "paymentId": "Betalnings-ID",
+      "amount": "Belopp",
+      "status": "Status",
+      "stage": "Fas",
+      "type": "Typ",
+      "needsResponseBy": "Svarsfrist",
+      "date": "Datum"
+    },
+    "details": {
+      "title": "Tvistdetaljer",
+      "context": "Tvistkontext",
+      "originalPayment": "Ursprunglig betalning",
+      "createdDate": "Skapat datum",
+      "responseDeadline": "Svarsfrist",
+      "resolutionEvidence": "Bevis för lösning",
+      "claimReason": "Reklamationsorsak",
+      "updateEvidence": "Uppdatera bevis",
+      "closeDetails": "Stäng detaljer"
+    },
+    "filters": {
+      "search": "Sök efter tvist- eller betalnings-ID...",
+      "status": "Filtrera status",
+      "stage": "Filtrera fas",
+      "all": "Alla"
+    },
+    "status": {
+      "dispute_opened": "Öppnad",
+      "dispute_expired": "Utlöpt",
+      "dispute_accepted": "Accepterad",
+      "dispute_cancelled": "Avbruten",
+      "dispute_challenged": "Bestridd",
+      "dispute_won": "Vunnen",
+      "dispute_lost": "Förlorad",
+      "needs_response": "Kräver svar",
+      "under_review": "Under granskning",
+      "won": "Vunnen",
+      "lost": "Förlorad",
+      "closed": "Stängd",
+      "warning_needs_response": "Varning: Kräver svar",
+      "warning_under_review": "Varning: Under granskning",
+      "warning_closed": "Varning: Stängd",
+      "unknown": "Okänd"
+    },
+    "stage": {
+      "pre_dispute": "För-tvist",
+      "dispute": "Tvist",
+      "pre_arbitration": "För-skiljeförfarande"
+    },
+    "actions": {
+      "editColumns": "Redigera kolumner",
+      "toggleColumns": "Växla kolumner",
+      "buildReport": "Skapa rapport"
+    },
+    "reports": {
+      "title": "Skapa en tvistrapport",
+      "subtitle": "Anpassa de data du vill inkludera i din rapport nedan.",
+      "presets": {
+        "last30Days": "Senaste 30 dagarna",
+        "monthToDate": "Månad till dags dato",
+        "weekToDate": "Vecka till dags dato",
+        "thisMonth": "Denna månad",
+        "lastMonth": "Förra månaden",
+        "yearToDate": "År till dags dato",
+        "lastYear": "Förra året"
+      },
+      "download": "Ladda ner rapport",
+      "presetsTitle": "Förinställningar",
+      "actions": {
+        "clear": "Rensa",
+        "applyRange": "Tillämpa intervall",
+        "generateReport": "Generera rapport",
+        "cancel": "Avbryt"
+      },
+      "days": {
+        "su": "Sö",
+        "mo": "Må",
+        "tu": "Ti",
+        "we": "On",
+        "th": "To",
+        "fr": "Fr",
+        "sa": "Lö"
+      },
+      "sections": {
+        "paymentMethod": "Betalningsmetod:",
+        "status": "Status:",
+        "country": "Filtrera efter land:",
+        "dateRange": "Välj datumintervall:",
+        "period": "Rapportperiod",
+        "periodDesc": "Välj datumintervall för din genererade rapport.",
+        "refinement": "Dataförfining",
+        "refinementDesc": "Tillämpa detaljerade filter för mätdata i din rapport."
+      },
+      "methods": {
+        "all": "Alla"
+      }
+    },
+    "evidenceModal": {
+      "title": "Skicka in tvistbevis",
+      "description": "Tillhandahåll detaljerad information för att bestrida tvisten.",
+      "customerDetails": "Kunddetaljer",
+      "fullName": "Fullständigt namn",
+      "emailAddress": "E-postadress",
+      "billingAddress": "Faktureringsadress",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "customer@example.com",
+      "billingPlaceholder": "123 Main St, New York, NY 10001",
+      "serviceInformation": "Tjänsteinformation",
+      "productDescription": "Produktbeskrivning",
+      "serviceDeliveryDate": "Leveransdatum för tjänst",
+      "productDescriptionPlaceholder": "Månadsprenumeration på premium-analys...",
+      "evidencePolicies": "Bevis & Policyer",
+      "accessActivityLog": "Aktivitetslogg (IP/Tidsstämpel)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "Kundkommunikation (JPEG/PDF)",
+      "refundPolicyDisclosure": "Information om återbetalningspolicy",
+      "refundPolicyPlaceholder": "Återbetalning tillgänglig inom 14 dagar...",
+      "refundPolicyDocument": "Återbetalningspolicydokument",
+      "cancellationPolicyDisclosure": "Information om avbokningspolicy",
+      "cancellationPolicyPlaceholder": "Alla köp är slutgiltiga...",
+      "cancellationPolicyDocument": "Avbokningspolicydokument",
+      "additionalContext": "Ytterligare kontext",
+      "notesPlaceholder": "Eventuella anteckningar för att hjälpa till att vinna tvisten...",
+      "otherEvidence": "Övriga bevis (Kvitton, Fakturor, etc.)",
+      "accuracyWarning": "Se till att alla data är korrekta före slutgiltig insändning.",
+      "saveDraft": "Spara utkast",
+      "saving": "Sparar...",
+      "submitProcessor": "Skicka till inlösare",
+      "submitting": "Skickar...",
+      "required": "Krävs",
+      "failedToUpdate": "Misslyckades med att uppdatera bevis",
+      "failedToSubmit": "Misslyckades med att skicka in bevis",
+      "confirmSubmitTitle": "Skicka in bevis?",
+      "confirmSubmit": "Är du säker? När bevisen har skickats in kan du inte göra några fler ändringar."
+    }
+  },
+  "RefundRequests": {
+    "title": "Återbetalningskrav",
+    "subtitle": "Granska och hantera kundernas återbetalningskrav för dina affärstransaktioner.",
+    "searchPlaceholder": "Sök på krav-ID, betalning, e-post...",
+    "table": {
+      "requestId": "Krav-ID",
+      "paymentId": "Betalnings-ID",
+      "customer": "Kund",
+      "amount": "Belopp",
+      "reason": "Orsak",
+      "status": "Status",
+      "submittedDate": "Insänt datum",
+      "noResults": "Inga återbetalningskrav hittades"
+    },
+    "filter": {
+      "title": "Filtrera status",
+      "all": "Alla krav",
+      "pending": "Väntar på granskning",
+      "moreInfoNeeded": "Mer info krävs",
+      "underReview": "Under granskning",
+      "approved": "Godkänd",
+      "rejected": "Avvisad",
+      "closed": "Stängd",
+      "clear": "Rensa",
+      "apply": "Tillämpa"
+    },
+    "status": {
+      "PENDING": "Väntar på granskning",
+      "MORE_INFO_NEEDED": "Mer info krävs",
+      "UNDER_REVIEW": "Under granskning",
+      "APPROVED": "Godkänd",
+      "REJECTED": "Avvisad",
+      "CLOSED": "Stängd"
+    },
+    "details": {
+      "title": "Detaljer för återbetalningskrav",
+      "claimedAmount": "Yrkat belopp",
+      "customerContext": "Kundkontext",
+      "name": "Namn",
+      "email": "E-post",
+      "paymentId": "Betalnings-ID",
+      "claimDetails": "Detaljer för återbetalningsanspråk",
+      "reasonCategory": "Orsakskategori",
+      "fullStory": "Fullständig förklaring",
+      "claimDate": "Anspråksdatum",
+      "uploadedEvidence": "Uppladdat bevismaterial",
+      "noEvidence": "Inga bevisfiler har tillhandahållits.",
+      "thread": "Diskussionssida för lösning",
+      "noMessages": "Inga meddelanden i detta ärende än. Skriv ett svar nedan för att börja.",
+      "you": "Du",
+      "customer": "Kund",
+      "replyLabel": "Svara med detaljer eller bevis",
+      "replyPlaceholder": "Skicka ett svar eller ladda upp filer för att stödja ditt bestridande som säljare...",
+      "uploadEvidence": "Ladda upp tvistbevis",
+      "sendResponse": "Skicka svar",
+      "templates": "Mallar:",
+      "deliveryProof": "Leveransbevis",
+      "requestDetail": "Begär detaljer",
+      "deliveryProofText": "Vi har verifierat ditt köp och loggarna. Våra register visar att det digitala innehållet framgångsrikt tillgicks och laddades ner den [date]. Enligt vårt köpeavtal om icke-återbetalningsbara produkter kan vi inte godkänna denna återbetalning.",
+      "requestDetailText": "Skulle du kunna tillhandahålla ytterligare detaljer eller skärmdumpar om varför du tyckte att produkten var oacceptabel? Detta hjälper oss att utvärdera din återbetalningsbegäran."
+    },
+    "actions": {
+      "rejectClaim": "Avvisa krav",
+      "approveRefund": "Godkänn återbetalning",
+      "requestInfo": "Begär info",
+      "underReview": "Under granskning",
+      "closeCase": "Stäng ärende",
+      "updateSuccess": "Status för återbetalningsbegäran har uppdaterats till {status}!",
+      "updateFailed": "Misslyckades med att uppdatera status för återbetalningsbegäran.",
+      "loadFailed": "Misslyckades med att ladda diskussionssidan.",
+      "sendSuccess": "Svaret har skickats!",
+      "sendFailed": "Misslyckades med att skicka meddelande.",
+      "uploadWait": "Vänta tills filerna har laddats upp."
+    }
+  },
+  "Balances": {
+    "title": "Saldohuvudbok",
+    "subtitle": "Visa dina transaktioner i sadohuvudboken och finansiell aktivitet.",
+    "loading": "Synkroniserar huvudbok...",
+    "empty": "Inga transaktioner hittades i huvudboken",
+    "actions": {
+      "editColumns": "Redigera kolumner",
+      "toggleColumns": "Växla kolumner"
+    },
+    "stats": {
+      "totalCredits": "Total kredit",
+      "totalDebits": "Total debet",
+      "totalBalance": "Totalbalans",
+      "netBalance": "Nettobalans"
+    },
+    "table": {
+      "id": "Transaktions-ID",
+      "referenceId": "Referens-ID",
+      "eventType": "Händelsetyp",
+      "amount": "Belopp",
+      "currency": "Valuta",
+      "type": "Typ",
+      "date": "Datum",
+      "credit": "Kredit",
+      "debit": "Debet"
+    },
+    "details": {
+      "title": "Huvudboksdetaljer",
+      "currency": "Valuta",
+      "createdAt": "Skapat den",
+      "beforeBalance": "Ingående balans",
+      "afterBalance": "Utgående balans",
+      "usdEquivalent": "USD-motsvarighet",
+      "referenceId": "Referensobjekt-ID",
+      "description": "Beskrivning"
+    },
+    "filters": {
+      "search": "Sök på ID, referens eller händelsetyp...",
+      "eventType": "Händelsetyp",
+      "currency": "Valuta",
+      "all": "Alla"
+    },
+    "reports": {
+      "title": "Saldohuvudboksrapport",
+      "subtitle": "Skapa en anpassad rapport från din saldohuvudbok.",
+      "download": "Ladda ner rapport"
+    },
+    "breakdown": {
+      "view": "Visa specifikation",
+      "hide": "Dölj specifikation",
+      "currency": "Valuta",
+      "value": "Värde",
+      "empty": "Inga valutadata tillgängliga"
+    }
+  },
+  "Payouts": {
+    "title": "Utbetalningar & Överföringar",
+    "description": "Hantera dina intäkter, anslut bankkonton och spåra uttagshistorik.",
+    "liveModeOnlyHeader": "Utbetalningsfunktionen är endast tillgänglig i Live-läge",
+    "recentActivity": "Senaste aktivitet",
+    "liveModeOnlyData": "Endast data för Live-läge",
+    "balanceOverview": "Saldoöversikt",
+    "balanceOverviewDescription": "Visa och hantera dina intäkter. Tillgångar under 'Tillgängligt' är klara för uttag.",
+    "overviewTooltip": "Översikt över dina intäkter och tillgänglighet",
+    "available": {
+      "label": "Tillgängligt",
+      "tooltip": "Fonder som kan tas ut till ditt bankkonto omedelbart."
+    },
+    "pending": {
+      "label": "Väntande",
+      "tooltip": "Senaste intäkter som för närvarande behandlas. Dessa medel flyttas till 'Tillgängligt' så snart de rensats (vanligtvis inom 3-7 dagar)."
+    },
+    "reserve": {
+      "label": "Reserv",
+      "tooltip": "Medel som hålls som en säkerhetsåtgärd för att täcka potentiella återbetalningar eller tvister."
+    },
+    "treasury": "Treasury",
+    "actions": {
+      "refresh": "Uppdatera",
+      "withdraw": "Ta ut pengar"
+    },
+    "withdrawFunds": "Ta ut pengar",
+    "availableBalance": "Tillgängligt saldo",
+    "pendingPayouts": "Väntande utbetalningar",
+    "totalWithdrawn": "Totalt uttaget",
+    "tabs": {
+      "withdrawals": "Uttag",
+      "methods": "Utbetalningsmetoder",
+      "verification": "Identitetsverifiering"
+    },
+    "payoutMethods": "Utbetalningsmetoder",
+    "payoutMethodsDesc": "Anslut ditt bankkonto eller din plånbok för att ta emot pengar.",
+    "addMethod": "Lägg till utbetalningsmetod",
+    "noMethods": "Inga utbetalningsmetoder anslutna.",
+    "identityVerification": "Identitetsverifiering",
+    "verificationDesc": "Verifiera din identitet för att följa regler och aktivera högre utbetalningsgränser.",
+    "accountStatus": "Kontostatus",
+    "kycStatus": "KYC-status",
+    "statusMessages": {
+      "connected": "Ditt utbetalningskonto är helt anslutet och aktivt.",
+      "pending": "Ditt konto väntar på verifiering eller konfiguration.",
+      "notStarted": "Du har inte påbörjat identitetsverifieringen ännu."
+    },
+    "updateRequiredTitle": "Åtgärd krävs",
+    "updateRequiredDesc": "Slutför din identitetsverifiering eller lägg till en utbetalningsmetod på Whop för att fortsätta ta emot utbetalningar.",
+    "completeVerification": "Verifiera på Whop",
+    "eligibleAmount": "Belopp berättigat för utbetalning",
+    "threshold": "Minsta utbetalningsgräns",
+    "cycle": "Utbetalningscykel",
+    "nextInitiation": "Nästa utbetalningsinitiering",
+    "frequency": "Utbetalningsfrekvens",
+    "viewDetails": "visa detaljer",
+    "edit": "redigera",
+    "searchPlaceholder": "Sök uttag...",
+    "export": "Exportera",
+    "emptyTitle": "Inga uttag ännu",
+    "emptyDesc": "Din uttagshistorik kommer att visas här när du initierar din första överföring.",
+    "table": {
+      "id": "ID",
+      "date": "Datum",
+      "amount": "Belopp",
+      "fee": "Avgift",
+      "status": "Status"
+    },
+    "tooltips": {
+      "threshold": "Minsta saldo som krävs för att initiera en utbetalning. Eventuella ändringar tillämpas från och med nästa utbetalning.",
+      "nextInitiation": "Utbetalningar kan försenas med 1-2 bankdagar på grund av allmänna helgdagar.",
+      "exchangeRate": "Slutgiltigt belopp kan variera beroende på den exakta växelkursen vid tidpunkten för utbetalningen",
+      "eligibleAmount": "Det totala beloppet som för närvarande är tillgängligt på ditt saldo för uttag.",
+      "pending": "Medel som för närvarande behandlas eller är på väg till ditt konto.",
+      "totalWithdrawn": "Det totala beloppet du har tagit ut framgångsrikt hittills."
+    },
+    "modal": {
+      "title": "Redigera minsta utbetalningsgräns",
+      "hint": "Mata in ett värde ≥ $50",
+      "label": "Ange belopp (USD)",
+      "cancel": "Avbryt",
+      "save": "Spara ändringar",
+      "thresholdRedirect": "För att ändra den minsta utbetalningsgränsen, besök Solifyn:",
+      "accessDodo": "öppna Solifyn"
+    },
+    "verifyAccount": "Verifiera konto för att ta ut pengar",
+    "setupAutoWithdraw": "Ställ in automatisk utbetalning",
+    "changeCountry": "Ändra land",
+    "changeAccountDetails": "Ändra kontodetaljer"
+  },
+  "Metadata": {
+    "login": {
+      "title": "Logga in | Solifyn Payments",
+      "description": "Få åtkomst till din Solifyn Payments-instrumentpanel."
+    },
+    "register": {
+      "title": "Skapa konto | Solifyn Payments",
+      "description": "Börja sälja digitala produkter på några minuter."
+    },
+    "onboarding": {
+      "title": "Välkommen till Solifyn | Ställ in din butik",
+      "description": "Konfigurera ditt säljarkonto och din butiksfront."
+    },
+    "dashboard": {
+      "title": "Instrumentpanel | Solifyn Payments",
+      "description": "Översikt över din butiks prestanda."
+    },
+    "products": {
+      "title": "Produkter | Solifyn Payments",
+      "description": "Hantera din digitala produktkatalog."
+    },
+    "collections": {
+      "title": "Kollektioner | Solifyn Payments",
+      "description": "Hantera dina produktpaket."
+    },
+    "licenses": {
+      "title": "Licensnycklar | Solifyn Payments",
+      "description": "Utfärda och hantera digitala licensnycklar."
+    },
+    "payments": {
+      "title": "Betalningar | Solifyn Payments",
+      "description": "Övervaka och hantera dina transaktioner."
+    },
+    "refunds": {
+      "title": "Återbetalningar | Solifyn Payments",
+      "description": "Hantera kundåterbetalningar och returer."
+    },
+    "disputes": {
+      "title": "Tvister | Solifyn Payments",
+      "description": "Spåra och hantera betalningstvister."
+    },
+    "balances": {
+      "title": "Saldohuvudbok | Solifyn Payments",
+      "description": "Visa dina transaktioner i sadohuvudboken och finansiell aktivitet."
+    },
+    "settings": {
+      "title": "Kontoinställningar | Solifyn Payments",
+      "description": "Hantera din profil och säkerhet."
+    },
+    "trash": {
+      "title": "Papperskorg | Solifyn Payments",
+      "description": "Återställ borttagna artiklar."
+    },
+    "discounts": {
+      "title": "Rabatter | Solifyn Payments",
+      "description": "Skapa och hantera kampanjrabatter."
+    },
+    "customers": {
+      "title": "Kunder | Solifyn Payments",
+      "description": "Hantera din kundbas och plånböcker."
+    },
+    "orders": {
+      "title": "Beställningar | Solifyn Payments",
+      "description": "Övervaka och hantera dina butiksorder."
+    },
+    "subscriptions": {
+      "title": "Prenumerationer | Solifyn Payments",
+      "description": "Hantera och spåra återkommande kundprenumerationer."
+    },
+    "entitlements": {
+      "title": "Åtkomsträttigheter | Solifyn Payments",
+      "description": "Hantera produktintegrationsbidrag och leveransstatus."
+    }
+  }
+}

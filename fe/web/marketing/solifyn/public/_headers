@@ -1,0 +1,20 @@
+# Homepage headers for agent discovery
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", <https://docs.solifyn.com>; rel="service-doc", </.well-known/openid-configuration>; rel="openid-configuration", </.well-known/oauth-authorization-server>; rel="oauth-authorization-server"
+
+# Correct mime-types for well-known discovery files (resolves application/octet-stream fallback)
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/.well-known/openid-configuration
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/.well-known/oauth-authorization-server
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/.well-known/oauth-protected-resource
+  Content-Type: application/oauth-protected-resource+json; charset=utf-8
+  Access-Control-Allow-Origin: *

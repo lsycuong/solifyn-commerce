@@ -1,0 +1,176 @@
+---
+title: "API Overview"
+sidebarTitle: "Introduction"
+description: "Base URLs, authentication, pagination, rate limits, and the difference between the Core API and the Customer Portal API"
+---
+
+<CardGroup cols={2}>
+  <Card title="Production Base URL" icon="globe">
+    `https://api.solifyn.com/v1`
+  </Card>
+  <Card title="Sandbox Base URL" icon="flask">
+    `https://sandbox-api.solifyn.com/v1`
+  </Card>
+</CardGroup>
+
+## Base URLs
+
+| Environment | Base URL                          | Purpose                         |
+| ----------- | --------------------------------- | ------------------------------- |
+| Production  | `https://api.solifyn.com/v1`         | Real customers & live payments  |
+| Sandbox     | `https://sandbox-api.solifyn.com/v1` | Safe testing & integration work |
+
+<Info>
+  The sandbox environment is fully isolated—data, users, tokens, and
+  businesss created there do not affect production. Create separate tokens
+  in each environment.
+</Info>
+
+Read more: [Sandbox Environment](/integrate/sandbox)
+
+## API Key Management & Deployment
+
+<Steps>
+    <Step title="Access API Keys Console">
+        Navigate to **Developer > API Keys** in your Solifyn dashboard to manage your keys.
+    </Step>
+
+    <Step title="Generate a New Secret Key">
+        Click **Add API Key**, give it a name, and set its write permissions:
+        *   **Enable Write Access (Checked)**: Grants full read and write access across the platform.
+        *   **Enable Write Access (Unchecked)**: Grants read-only access. You can retrieve data (like products or subscriptions) but cannot create, modify, or delete resources.
+        
+        <Tip>
+          Disable write access for read-only tools, like analytics dashboards or monitoring tools.
+        </Tip>
+    </Step>
+
+    <Step title="Store Your Vault Key Securely">
+        Copy the newly generated secret key immediately. Our system encrypts your key immediately after showing it. You will not be able to view or copy it again after closing the modal.
+    </Step>
+
+    <Step title="Authenticate Your API Requests">
+        Add your API key to the HTTP Authorization header of your requests:
+        
+```http
+        Authorization: Bearer YOUR_API_KEY
+        ```
+    </Step>
+</Steps>
+
+<Warning>
+ Never expose your secret API keys in client-side code or public repositories.
+</Warning>
+
+## Quick Examples
+
+<CodeGroup>
+```bash curl (Production - Core API)
+curl https://api.solifyn.com/v1/products/ \
+  -H "Authorization: Bearer $YOUR_API_KEY" \
+  -H "Accept: application/json"
+```
+
+```bash curl (Sandbox - Core API)
+curl https://sandbox-api.solifyn.com/v1/products/ \
+  -H "Authorization: Bearer $YOUR_API_KEY_SANDBOX" \
+  -H "Accept: application/json"
+```
+
+</CodeGroup>
+
+## Using SDKs
+
+All official SDKs accept a `server` parameter for sandbox usage:
+
+<CodeGroup>
+```ts TypeScript
+import { Solifyn } from "solifyn";
+
+const solifyn = new Solifyn({
+  apiKey: process.env.API_KEY!,
+  server: "sandbox", // omit or use 'production' for live
+});
+```
+</CodeGroup>
+
+## Pagination
+
+List endpoints in the Solifyn API support pagination to help you efficiently retrieve large datasets. Use the `page` and `limit` query parameters to control pagination.
+
+### Query Parameters
+
+| Parameter | Type    | Default | Max   | Description                                      |
+| --------- | ------- | ------- | ----- | ------------------------------------------------ |
+| `page`    | integer | `1`     | -     | Page number, starting from 1                     |
+| `limit`   | integer | `10`    | `100` | Number of items to return per page (window size) |
+
+<Info>
+  The `page` parameter works as a window offset. For example, `page=2&limit=10`
+  means the API will skip the first 10 elements and return the next 10.
+</Info>
+
+### Response Format
+
+All paginated responses include a `pagination` object with metadata about the current page and total results:
+
+| Field         | Type    | Description                                                      |
+| ------------- | ------- | ---------------------------------------------------------------- |
+| `total_count` | integer | Total number of items matching your query across all pages       |
+| `max_page`    | integer | Total number of pages available, given the current `limit` value |
+
+### Example
+
+Let's say you want to fetch products with a limit of 100 items per page:
+
+<CodeGroup>
+```bash Request
+curl https://api.solifyn.com/v1/products/?page=1&limit=100 \
+  -H "Authorization: Bearer $YOUR_API_KEY" \
+  -H "Accept: application/json"
+```
+
+```json Response
+{
+  "items": [
+    {
+      "id": "...",
+      "name": "Product 1",
+      ...
+    },
+    ...
+  ],
+  "pagination": {
+    "total_count": 250,
+    "max_page": 3
+  }
+}
+```
+
+</CodeGroup>
+
+In this example:
+
+- `total_count=250` indicates there are 250 total products
+- `limit=100` means each page contains up to 100 products
+- `max_page=3` means you need to make 3 requests to retrieve all products (pages 1, 2, and 3)
+
+<Tip>
+  To retrieve all pages, increment the `page` parameter from `1` to `max_page`.
+  Our SDKs provide built-in pagination helpers to automatically iterate through
+  all pages.
+</Tip>
+
+## Rate Limits
+
+Solifyn API has rate limits to ensure fair usage and maintain performance. The limits are as follows:
+
+- **300 requests per minute** per business/customer or OAuth2 Client.
+- **3 requests per second** for unauthenticated license key [validation](/api-reference/license-keys/validate), [activation](/api-reference/license-keys/activate), and [deactivation](/api-reference/license-keys/deactivate) endpoints.
+
+If you exceed the rate limit, you will receive a `429 Too Many Requests` response. The response will include a `Retry-After` header indicating how long you should wait before making another request.
+
+<Note>
+  businesss requiring higher rate limits for production workloads may
+  contact our support team to discuss elevated limits.
+</Note>

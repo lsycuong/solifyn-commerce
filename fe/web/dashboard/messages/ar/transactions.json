@@ -1,0 +1,770 @@
+{
+  "Payments": {
+    "title": "المدفوعات",
+    "subtitle": "تتبع وإدارة الإيرادات الناتجة عن معاملاتك.",
+    "stats": {
+      "volume": "إجمالي حجم المعاملات",
+      "successRate": "معدل النجاح",
+      "avgAmount": "متوسط المبلغ"
+    },
+    "table": {
+      "id": "معرف الدفع",
+      "customer": "العميل",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "date": "تاريخ الإنشاء",
+      "method": "طريقة الدفع",
+      "refund": "استرداد الأموال",
+      "pricingType": "نوع التسعير"
+    },
+    "filters": {
+      "search": "البحث بواسطة المعرف أو البريد الإلكتروني...",
+      "status": "الحالة",
+      "allStatuses": "جميع الحالات",
+      "dateRange": "النطاق الزمني",
+      "filterBy": "تصفية حسب:",
+      "loading": "جارٍ تحميل المعاملات...",
+      "noData": "لم يتم العثور على معاملات لهذا العميل"
+    },
+    "loading": "جارٍ تحميل المدفوعات...",
+    "empty": "لم يتم العثور على أي معاملات",
+    "status": {
+      "succeeded": "ناجحة",
+      "failed": "فاشلة",
+      "pending": "معلقة",
+      "created": "تم الإنشاء",
+      "processing": "قيد المعالجة",
+      "cancelled": "ملغاة",
+      "refunded": "مستردة",
+      "requires_payment_method": "تتطلب طريقة دفع",
+      "requires_customer_action": "تتطلب إجراءً من العميل",
+      "requires_merchant_action": "تتطلب إجراءً من التاجر الرسمي (MoR)",
+      "requires_confirmation": "تتطلب تأكيدًا",
+      "requires_capture": "تتطلب تحصيل المبلغ",
+      "partially_refunded": "مستردة جزئيًا",
+      "unknown": "غير معروفة"
+    },
+    "details": {
+      "title": "تفاصيل الدفع",
+      "customerInfo": "معلومات العميل",
+      "paymentInfo": "معلومات الدفع",
+      "metadata": "البيانات الوصفية",
+      "noMetadata": "لم يتم توفير بيانات وصفية إضافية",
+      "downloadInvoice": "تحميل الفاتورة",
+      "payments": "سجل المدفوعات",
+      "refunds": "عمليات استرداد الأموال"
+    },
+    "refund": {
+      "modalTitle": "استرداد أموال المعاملة",
+      "issueRefund": "إصدار استرداد أموال",
+      "issueRefundSubtitle": "حدد المبلغ المراد استرداده. الافتراضي هو المبلغ الإجمالي بالكامل.",
+      "chooseType": "اختر نوع استرداد الأموال",
+      "fullRefund": "استرداد كامل المبلغ",
+      "fullRefundDesc": "استرداد المبلغ بالكامل للعميل.",
+      "partialRefund": "استرداد جزئي للمبلغ",
+      "partialRefundDesc": "اختر منتجات ومبالغ محددة لاستردادها.",
+      "refundAmount": "المبلغ المسترد",
+      "originalTotal": "الإجمالي الأصلي",
+      "reasonLabel": "سبب استرداد الأموال (اختياري)",
+      "reasonPlaceholder": "مثال: غير العميل رأيه",
+      "confirmBtn": "تأكيد استرداد الأموال",
+      "itemsTitle": "حدد العناصر المراد استرداد أموالها",
+      "amountToRefund": "المبلغ المراد استرداده",
+      "max": "الحد الأقصى",
+      "successMessage": "تم معالجة استرداد الأموال بنجاح",
+      "errorLoadingItems": "خطأ في تحميل عناصر المعاملة",
+      "invalidAmountError": "يرجى إدخال مبلغ استرداد صحيح.",
+      "processingError": "فشلت معالجة استرداد الأموال. يرجى المحاولة مرة أخرى.",
+      "back": "رجوع"
+    },
+    "actions": {
+      "editColumns": "تعديل الأعمدة",
+      "toggleColumns": "تبديل الأعمدة",
+      "initiateRefund": "بدء استرداد الأموال",
+      "clear": "مسح",
+      "filter": "تصفية",
+      "filters": "الفلاتر",
+      "close": "إغلاق",
+      "cancel": "إلغاء",
+      "selectDateRange": "تحديد النطاق الزمني",
+      "buildReport": "إنشاء تقرير",
+      "downloadInvoice": "الفاتورة"
+    },
+    "breakdown": {
+      "title": "تفاصيل تفكيك الدفع",
+      "payment": "مبلغ الدفع",
+      "refund": "مبلغ الاسترداد",
+      "tax": "الضريبة",
+      "taxReversal": "عكس الضريبة",
+      "fees": "الرسوم",
+      "paymentFees": "رسوم الدفع",
+      "refundFees": "رسوم استرداد الأموال",
+      "netAmount": "المبلغ الصافي",
+      "serviceFees": "رسوم الخدمة",
+      "paymentProcessing": "رسوم معالجة الدفع",
+      "applicationFee": "رسوم التطبيق",
+      "processingPlatform": "رسوم المنصة والمعالجة",
+      "crossBorder": "رسوم المعاملات عبر الحدود",
+      "orchestration": "رسوم تنسيق المدفوعات (Orchestration)",
+      "billing": "رسوم نظام الفوترة",
+      "fixedCard": "رسوم معالجة البطاقة الثابتة",
+      "radarFee": "رسوم خدمة رادار",
+      "fraudScreening": "رسوم فحص الاحتيال"
+    },
+    "sidebar": {
+      "transactionDetails": "تفاصيل المعاملة",
+      "cardInformation": "معلومات البطاقة",
+      "customerDetails": "تفاصيل العميل",
+      "products": "المنتجات",
+      "businessDetails": "تفاصيل العمل التجاري",
+      "paymentId": "معرف الدفع",
+      "paymentDate": "تاريخ الدفع",
+      "paymentMethod": "طريقة الدفع",
+      "paymentType": "نوع الدفع",
+      "settlementAmount": "مبلغ التسوية",
+      "settlementTax": "ضريبة التسوية",
+      "paymentMethodType": "نوع طريقة الدفع",
+      "cardLastFour": "آخر أربعة أرقام من البطاقة",
+      "cardNetwork": "شبكة البطاقة",
+      "cardType": "نوع البطاقة",
+      "customerId": "معرف العميل",
+      "membershipId": "معرف العضوية",
+      "customerName": "اسم العميل",
+      "customerEmail": "البريد الإلكتروني للعميل",
+      "billingInfo": "معلومات الفوترة",
+      "businessId": "معرف العمل التجاري",
+      "businessName": "اسم العمل التجاري",
+      "product": "المنتج",
+      "qty": "الكمية",
+      "price": "السعر",
+      "oneTime": "مرة واحدة",
+      "subscription": "اشتراك",
+      "usage": "حسب الاستخدام"
+    },
+    "payoutsSub": {
+      "rowsPerPage": "عدد الصفوف في الصفحة",
+      "viewing": "عرض"
+    },
+    "reports": {
+      "title": "إنشاء تقرير المدفوعات",
+      "subtitle": "قم بتخصيص البيانات التي تريد تضمينها في تقريرك أدناه.",
+      "presets": {
+        "last30Days": "آخر 30 يومًا",
+        "monthToDate": "منذ بداية الشهر الحالي",
+        "weekToDate": "منذ بداية الأسبوع الحالي",
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي",
+        "yearToDate": "منذ بداية العام الحالي",
+        "lastYear": "العام الماضي"
+      },
+      "download": "تحميل التقرير",
+      "presetsTitle": "النطاقات الجاهزة",
+      "actions": {
+        "clear": "مسح",
+        "applyRange": "تطبيق النطاق",
+        "generateReport": "توليد التقرير",
+        "cancel": "إلغاء"
+      },
+      "days": {
+        "su": "الأحد",
+        "mo": "الإثنين",
+        "tu": "الثلاثاء",
+        "we": "الأربعاء",
+        "th": "الخميس",
+        "fr": "الجمعة",
+        "sa": "السبت"
+      },
+      "sections": {
+        "paymentMethod": "طريقة الدفع:",
+        "status": "الحالة:",
+        "country": "تصفية حسب الدولة:",
+        "dateRange": "تحديد النطاق الزمني:",
+        "period": "فترة التقرير",
+        "periodDesc": "حدد النطاق الزمني للتقرير المراد توليده.",
+        "refinement": "تخصيص وتنقية البيانات",
+        "refinementDesc": "تطبيق فلاتر دقيقة لتضييق نطاق بيانات التقرير."
+      },
+      "methods": {
+        "all": "الكل",
+        "card": "بطاقة",
+        "wallets": "المحافظ الرقمية",
+        "bnpl": "الشراء الآن والدفع لاحقًا (BNPL)",
+        "other": "أخرى"
+      }
+    },
+    "Entitlements": {
+      "title": "الصلاحيات والاستحقاقات",
+      "digitalDelivery": "التسليم الرقمي",
+      "licenseKey": "مفتاح الترخيص",
+      "availableDownload": "متاح للتحميل",
+      "readyActivation": "جاهز للتفعيل",
+      "filesCount": "{count} {count, plural, one {ملف} other {ملفات}}",
+      "view": "عرض",
+      "modal": {
+        "filesTitle": "الأصول الرقمية",
+        "licenseTitle": "تفاصيل الترخيص",
+        "downloadAsset": "تحميل الأصل الرقمي",
+        "activeKey": "المفتاح النشط",
+        "copyToClipboard": "نسخ إلى الحافظة",
+        "securelyStored": "تم تخزين مفتاح الترخيص هذا بشكل آمن. يمكنك مشاركة هذا المفتاح مع العميل إذا لم يكن قد استلمه بعد.",
+        "copied": "تم النسخ!"
+      }
+    }
+  },
+  "Refunds": {
+    "title": "عمليات استرداد الأموال",
+    "subtitle": "تتبع وإدارة عمليات استرداد الأموال للعملاء",
+    "stats": {
+      "totalRefunded": "إجمالي المبالغ المستردة (الشهر)",
+      "successRate": "معدل النجاح",
+      "pendingReviews": "مراجعات معلقة",
+      "needsAction": "يتطلب اتخاذ إجراء",
+      "allClear": "كل شيء سليم"
+    },
+    "table": {
+      "refundId": "معرف استرداد الأموال",
+      "paymentId": "معرف الدفع",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "date": "التاريخ"
+    },
+    "filters": {
+      "search": "البحث بواسطة المعرف...",
+      "status": "الحالة",
+      "allStatuses": "جميع الحالات",
+      "dateRange": "النطاق الزمني",
+      "filterBy": "تصفية حسب",
+      "apply": "تطبيق",
+      "clear": "مسح",
+      "loading": "جارٍ تحميل عمليات استرداد الأموال...",
+      "empty": "لم يتم العثور على عمليات استرداد أموال لهذا العميل",
+      "succeeded": "ناجحة",
+      "pending": "معلقة",
+      "failed": "فاشلة",
+      "review": "قيد المراجعة"
+    },
+    "actions": {
+      "buildReport": "إنشاء تقرير",
+      "downloadReceipt": "تحميل الإيصال (PDF)",
+      "officialReceipt": "الإيصال الرسمي",
+      "editColumns": "تعديل الأعمدة",
+      "toggleColumns": "تبديل الأعمدة"
+    },
+    "syncing": "جارٍ مزامنة البيانات...",
+    "noRefunds": "لم يتم العثور على عمليات استرداد أموال",
+    "details": {
+      "title": "تفاصيل استرداد الأموال",
+      "amount": "المبلغ",
+      "paymentId": "معرف الدفع",
+      "createdAt": "تم الإنشاء في",
+      "reason": "السبب / ملاحظة",
+      "partial": "جزئي",
+      "full": "كامل",
+      "refundType": "نوع استرداد الأموال",
+      "identity": "هوية المعاملة",
+      "timeline": "الجدول الزمني للتنفيذ",
+      "initiated": "بدء استرداد الأموال",
+      "processed": "تم معالجة استرداد الأموال",
+      "completed": "تم اكتمال استرداد الأموال",
+      "finalized": "تم إنهاء استرداد الأموال بالكامل"
+    },
+    "reports": {
+      "title": "تقرير عمليات استرداد الأموال",
+      "subtitle": "أنشئ تقريرًا مخصصًا لبيانات استرداد الأموال الخاصة بك.",
+      "presets": {
+        "last30Days": "آخر 30 يومًا",
+        "monthToDate": "منذ بداية الشهر الحالي",
+        "weekToDate": "منذ بداية الأسبوع الحالي",
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي",
+        "yearToDate": "منذ بداية العام الحالي",
+        "lastYear": "العام الماضي"
+      },
+      "download": "تحميل التقرير",
+      "presetsTitle": "النطاقات الجاهزة",
+      "actions": {
+        "clear": "مسح",
+        "applyRange": "تطبيق النطاق",
+        "generateReport": "توليد التقرير",
+        "cancel": "إلغاء"
+      },
+      "days": {
+        "su": "الأحد",
+        "mo": "الإثنين",
+        "tu": "الثلاثاء",
+        "we": "الأربعاء",
+        "th": "الخميس",
+        "fr": "الجمعة",
+        "sa": "السبت"
+      },
+      "sections": {
+        "paymentMethod": "طريقة الدفع:",
+        "status": "الحالة:",
+        "country": "تصفية حسب الدولة:",
+        "dateRange": "تحديد النطاق الزمني:",
+        "period": "فترة التقرير",
+        "periodDesc": "حدد النطاق الزمني للتقرير المراد توليده.",
+        "refinement": "تخصيص وتنقية البيانات",
+        "refinementDesc": "تطبيق فلاتر دقيقة لتضييق نطاق بيانات التقرير."
+      }
+    }
+  },
+  "Disputes": {
+    "title": "النزاعات",
+    "subtitle": "تتبع وإدارة المعاملات التي تخضع حاليًا لنزاع أو مطالبة باسترداد المدفوعات (Chargeback).",
+    "syncing": "جارٍ مزامنة البيانات...",
+    "empty": "لم يتم العثور على نزاعات أو تنبيهات",
+    "stats": {
+      "totalDisputed": "إجمالي المبالغ المتنازع عليها",
+      "resolutionRate": "معدل حل النزاعات",
+      "activeDisputes": "النزاعات النشطة",
+      "totalAlerted": "إجمالي المبالغ المنبهة",
+      "totalAlerts": "إجمالي التنبيهات",
+      "needsMonitoring": "يحتاج إلى مراقبة",
+      "allResolved": "تم حل جميع النزاعات",
+      "earlyWarnings": "التحذيرات المبكرة",
+      "noAlerts": "لا توجد تنبيهات"
+    },
+    "tabs": {
+      "disputes": "النزاعات",
+      "alerts": "التنبيهات"
+    },
+    "messages": {
+      "draftSaved": "تم حفظ المسودة بنجاح!",
+      "evidenceSubmitted": "تم تقديم أدلة الدفاع بنجاح!"
+    },
+    "table": {
+      "disputeId": "معرف النزاع",
+      "alertId": "معرف التنبيه",
+      "paymentId": "معرف الدفع",
+      "amount": "المبلغ",
+      "status": "الحالة",
+      "stage": "المرحلة",
+      "type": "النوع",
+      "needsResponseBy": "الموعد النهائي للرد",
+      "date": "التاريخ"
+    },
+    "details": {
+      "title": "تفاصيل النزاع",
+      "context": "سياق النزاع",
+      "originalPayment": "الدفع الأصلي",
+      "createdDate": "تاريخ الإنشاء",
+      "responseDeadline": "الموعد النهائي للرد",
+      "resolutionEvidence": "أدلة حل النزاع",
+      "claimReason": "سبب المطالبة",
+      "updateEvidence": "تحديث الأدلة",
+      "closeDetails": "إغلاق التفاصيل"
+    },
+    "filters": {
+      "search": "البحث بواسطة معرف النزاع أو الدفع...",
+      "status": "تصفية الحالة",
+      "stage": "تصفية المرحلة",
+      "all": "الكل"
+    },
+    "status": {
+      "dispute_opened": "تم الفتح",
+      "dispute_expired": "منتهي الصلاحية",
+      "dispute_accepted": "تم قبول النزاع",
+      "dispute_cancelled": "ملغى",
+      "dispute_challenged": "تم تقديم طعن/دفاع",
+      "dispute_won": "ربح النزاع",
+      "dispute_lost": "خسارة النزاع",
+      "needs_response": "يتطلب ردًا",
+      "under_review": "قيد المراجعة",
+      "won": "ربح",
+      "lost": "خسارة",
+      "closed": "مغلق",
+      "warning_needs_response": "تحذير: يتطلب ردًا",
+      "warning_under_review": "تحذير: قيد المراجعة",
+      "warning_closed": "تحذير: مغلق",
+      "unknown": "غير معروف"
+    },
+    "stage": {
+      "pre_dispute": "ما قبل النزاع الرسمي",
+      "dispute": "النزاع الرسمي",
+      "pre_arbitration": "ما قبل التحكيم"
+    },
+    "actions": {
+      "editColumns": "تعديل الأعمدة",
+      "toggleColumns": "تبديل الأعمدة",
+      "buildReport": "إنشاء تقرير"
+    },
+    "reports": {
+      "title": "إنشاء تقرير النزاعات",
+      "subtitle": "قم بتخصيص البيانات التي تريد تضمينها في تقريرك أدناه.",
+      "presets": {
+        "last30Days": "آخر 30 يومًا",
+        "monthToDate": "منذ بداية الشهر الحالي",
+        "weekToDate": "منذ بداية الأسبوع الحالي",
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي",
+        "yearToDate": "منذ بداية العام الحالي",
+        "lastYear": "العام الماضي"
+      },
+      "download": "تحميل التقرير",
+      "presetsTitle": "النطاقات الجاهزة",
+      "actions": {
+        "clear": "مسح",
+        "applyRange": "تطبيق النطاق",
+        "generateReport": "توليد التقرير",
+        "cancel": "إلغاء"
+      },
+      "days": {
+        "su": "الأحد",
+        "mo": "الإثنين",
+        "tu": "الثلاثاء",
+        "we": "الأربعاء",
+        "th": "الخميس",
+        "fr": "الجمعة",
+        "sa": "السبت"
+      },
+      "sections": {
+        "paymentMethod": "طريقة الدفع:",
+        "status": "الحالة:",
+        "country": "تصفية حسب الدولة:",
+        "dateRange": "تحديد النطاق الزمني:",
+        "period": "فترة التقرير",
+        "periodDesc": "حدد النطاق الزمني للتقرير المراد توليده.",
+        "refinement": "تخصيص وتنقية البيانات",
+        "refinementDesc": "تطبيق فلاتر دقيقة لتضييق نطاق بيانات التقرير."
+      },
+      "methods": {
+        "all": "الكل"
+      }
+    },
+    "evidenceModal": {
+      "title": "تقديم أدلة النزاع",
+      "description": "يرجى تقديم معلومات مفصلة للطعن والدفاع ضد هذا النزاع.",
+      "customerDetails": "تفاصيل العميل",
+      "fullName": "الاسم الكامل",
+      "emailAddress": "عنوان البريد الإلكتروني",
+      "billingAddress": "عنوان الفوترة",
+      "fullNamePlaceholder": "Jane Doe",
+      "emailPlaceholder": "customer@example.com",
+      "billingPlaceholder": "123 Main St, New York, NY 10001",
+      "serviceInformation": "معلومات الخدمة",
+      "productDescription": "وصف المنتج",
+      "serviceDeliveryDate": "تاريخ تسليم الخدمة",
+      "productDescriptionPlaceholder": "اشتراك شهري في التحليلات المميزة...",
+      "evidencePolicies": "الأدلة والسياسات",
+      "accessActivityLog": "سجل نشاط الوصول (IP / الطابع الزمني)",
+      "accessActivityLogPlaceholder": "192.168.1.1 - 2024-01-15 12:00:00 UTC",
+      "customerCommunication": "مراسلات العميل (JPEG/PDF)",
+      "refundPolicyDisclosure": "الإفصاح عن سياسة استرداد الأموال",
+      "refundPolicyPlaceholder": "الاسترداد متاح خلال 14 يومًا...",
+      "refundPolicyDocument": "مستند سياسة استرداد الأموال",
+      "cancellationPolicyDisclosure": "الإفصاح عن سياسة إلغاء الاشتراك",
+      "cancellationPolicyPlaceholder": "جميع المبيعات نهائية وقاطعة...",
+      "cancellationPolicyDocument": "مستند سياسة إلغاء الاشتراك",
+      "additionalContext": "سياق إضافي",
+      "notesPlaceholder": "أي ملاحظات إضافية للمساعدة في كسب النزاع...",
+      "otherEvidence": "أدلة أخرى (إيصالات، فواتير، إلخ.)",
+      "accuracyWarning": "تأكد من دقة جميع البيانات قبل التقديم النهائي.",
+      "saveDraft": "حفظ كمسودة",
+      "saving": "جارٍ الحفظ...",
+      "submitProcessor": "تقديم إلى معالج المدفوعات",
+      "submitting": "جارٍ التقديم...",
+      "required": "مطلوب",
+      "failedToUpdate": "فشل تحديث أدلة الدفاع",
+      "failedToSubmit": "فشل تقديم أدلة الدفاع",
+      "confirmSubmitTitle": "تقديم الأدلة؟",
+      "confirmSubmit": "هل أنت متأكد؟ بمجرد التقديم، لن تتمكن من إجراء أي تعديلات أخرى."
+    }
+  },
+  "RefundRequests": {
+    "title": "طلبات استرداد الأموال",
+    "subtitle": "راجع واتخذ إجراءً بشأن مطالبات استرداد الأموال المقدمة من العملاء لمعاملاتك التجارية.",
+    "searchPlaceholder": "البحث بواسطة معرف الطلب، الدفع، البريد الإلكتروني...",
+    "table": {
+      "requestId": "معرف الطلب",
+      "paymentId": "معرف الدفع",
+      "customer": "العميل",
+      "amount": "المبلغ",
+      "reason": "السبب",
+      "status": "الحالة",
+      "submittedDate": "تاريخ التقديم",
+      "noResults": "لم يتم العثور على أي طلبات استرداد أموال"
+    },
+    "filter": {
+      "title": "تصفية الحالة",
+      "all": "جميع الطلبات",
+      "pending": "في انتظار المراجعة",
+      "moreInfoNeeded": "بحاجة لمزيد من المعلومات",
+      "underReview": "قيد المراجعة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض",
+      "closed": "مغلق",
+      "clear": "مسح",
+      "apply": "تطبيق"
+    },
+    "status": {
+      "PENDING": "في انتظار المراجعة",
+      "MORE_INFO_NEEDED": "بحاجة لمزيد من المعلومات",
+      "UNDER_REVIEW": "قيد المراجعة",
+      "APPROVED": "تمت الموافقة",
+      "REJECTED": "مرفوض",
+      "CLOSED": "مغلق"
+    },
+    "details": {
+      "title": "تفاصيل طلب استرداد الأموال",
+      "claimedAmount": "المبلغ المطالب به",
+      "customerContext": "سياق العميل الخلفي",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "paymentId": "معرف الدفع",
+      "claimDetails": "تفاصيل مطالبة استرداد الأموال",
+      "reasonCategory": "فئة السبب",
+      "fullStory": "الشرح والتفاصيل الكاملة",
+      "claimDate": "تاريخ المطالبة",
+      "uploadedEvidence": "الأدلة المرفوعة",
+      "noEvidence": "لم يتم توفير أي ملفات أدلة.",
+      "thread": "سلسلة مناقشة حل النزاع",
+      "noMessages": "لا توجد رسائل في هذه السلسلة بعد. اكتب ردًا أدناه لبدء المراسلة.",
+      "you": "أنت (التاجر)",
+      "customer": "العميل",
+      "replyLabel": "الرد بالتفاصيل أو الأدلة",
+      "replyPlaceholder": "أرسل ردًا أو ارفع ملفات لدعم دفاعك ضد مطالبة العميل...",
+      "uploadEvidence": "رفع إثباتات الدفاع ضد النزاع",
+      "sendResponse": "إرسال الرد",
+      "templates": "القوالب الجاهزة:",
+      "deliveryProof": "إثبات التسليم",
+      "requestDetail": "طلب تفاصيل إضافية",
+      "deliveryProofText": "لقد تحققنا من عملية الشراء وسجلات النظام الخاصة بك. تظهر سجلاتنا أنه تم الوصول إلى المحتوى الرقمي وتحميله بنجاح في [date]. ووفقًا لاتفاقية الشراء غير القابلة للاسترداد الخاصة بنا، لا يمكننا الموافقة على استرداد الأموال هذا.",
+      "requestDetailText": "هل يمكنك يرجى تزويدنا بمزيد من التفاصيل أو لقطات شاشة توضح سبب عدم قبولك للمنتج؟ سيساعدنا هذا في تقييم طلب استرداد الأموال الخاص بك."
+    },
+    "actions": {
+      "rejectClaim": "رفض المطالبة",
+      "approveRefund": "الموافقة على استرداد الأموال",
+      "requestInfo": "طلب معلومات",
+      "underReview": "إحالة للمراجعة",
+      "closeCase": "إغلاق الحالة",
+      "updateSuccess": "تم تحديث حالة طلب استرداد الأموال بنجاح إلى {status}!",
+      "updateFailed": "فشل تحديث حالة طلب استرداد الأموال.",
+      "loadFailed": "فشل تحميل سلسلة المناقشة.",
+      "sendSuccess": "تم إرسال الرد بنجاح!",
+      "sendFailed": "فشل إرسال الرسالة.",
+      "uploadWait": "يرجى الانتظار حتى ينتهي رفع الملفات."
+    }
+  },
+  "Balances": {
+    "title": "دفتر أستاذ الأرصدة",
+    "subtitle": "عرض قيود دفتر أستاذ الأرصدة والنشاط المالي الخاص بك.",
+    "loading": "جارٍ مزامنة دفتر الأستاذ...",
+    "empty": "لم يتم العثور على أي قيود في دفتر الأستاذ",
+    "actions": {
+      "editColumns": "تعديل الأعمدة",
+      "toggleColumns": "تبديل الأعمدة"
+    },
+    "stats": {
+      "totalCredits": "إجمالي الدائن (المقيد لك)",
+      "totalDebits": "إجمالي المدين (المخصوم منك)",
+      "totalBalance": "إجمالي الرصيد",
+      "netBalance": "الرصيد الصافي"
+    },
+    "table": {
+      "id": "معرف القيد",
+      "referenceId": "المعرف المرجعي",
+      "eventType": "نوع الحدث",
+      "amount": "المبلغ",
+      "currency": "العملة",
+      "type": "النوع",
+      "date": "التاريخ",
+      "credit": "دائن",
+      "debit": "مدين"
+    },
+    "details": {
+      "title": "تفاصيل قيد دفتر الأستاذ",
+      "currency": "العملة",
+      "createdAt": "تم الإنشاء في",
+      "beforeBalance": "الرصيد القبلي",
+      "afterBalance": "الرصيد البعدي",
+      "usdEquivalent": "ما يعادل بالدولار الأمريكي",
+      "referenceId": "معرف الكائن المرجعي",
+      "description": "الوصف"
+    },
+    "filters": {
+      "search": "البحث بواسطة المعرف، المرجع، أو نوع الحدث...",
+      "eventType": "نوع الحدث",
+      "currency": "العملة",
+      "all": "الكل"
+    },
+    "reports": {
+      "title": "تقرير دفتر أستاذ الأرصدة",
+      "subtitle": "أنشئ تقريرًا مخصصًا من بيانات دفتر أستاذ الأرصدة الخاص بك.",
+      "download": "تحميل التقرير"
+    },
+    "breakdown": {
+      "view": "عرض التفاصيل التفكيكية",
+      "hide": "إخفاء التفاصيل التفكيكية",
+      "currency": "العملة",
+      "value": "القيمة",
+      "empty": "لا توجد بيانات عملة متاحة"
+    }
+  },
+  "Payouts": {
+    "title": "السحوبات والتحويلات المالية",
+    "description": "إدارة أرباحك، ربط الحسابات البنكية، وتتبع سجل عمليات سحب الأموال.",
+    "liveModeOnlyHeader": "وظيفة سحب الأرباح متاحة فقط في الوضع الحقيقي (Live Mode)",
+    "recentActivity": "النشاط الأخير",
+    "liveModeOnlyData": "بيانات الوضع الحقيقي فقط",
+    "balanceOverview": "نظرة عامة على الرصيد",
+    "balanceOverviewDescription": "عرض وإدارة أرباحك. الأموال الموجودة في 'المتاحة للسحب' جاهزة للتحويل مباشرة.",
+    "overviewTooltip": "نظرة عامة على أرباحك ومدى توافرها للسحب",
+    "available": {
+      "label": "المتاحة للسحب",
+      "tooltip": "الأموال التي يمكن سحبها وتحويلها إلى حسابك البنكي على الفور."
+    },
+    "pending": {
+      "label": "المعلقة",
+      "tooltip": "الأرباح الأخيرة التي هي قيد المعالجة حاليًا في النظام. سيتم نقل هذه الأموال إلى 'المتاحة للسحب' بمجرد تصفيتها (عادةً خلال 3-7 أيام)."
+    },
+    "reserve": {
+      "label": "الاحتياطي الاحترازي",
+      "tooltip": "أموال محتجزة كإجراء أمني لتغطية أي عمليات استرداد أموال أو نزاعات محتملة."
+    },
+    "treasury": "الخزينة",
+    "actions": {
+      "refresh": "تحديث",
+      "withdraw": "سحب الأموال"
+    },
+    "withdrawFunds": "سحب الأموال",
+    "availableBalance": "الرصيد المتاح للسحب",
+    "pendingPayouts": "السحوبات المعلقة قيد المعالجة",
+    "totalWithdrawn": "إجمالي المبالغ المسحوبة",
+    "tabs": {
+      "withdrawals": "عمليات السحب",
+      "methods": "طرق السحب والتحويل",
+      "verification": "التحقق من الهوية"
+    },
+    "methods": "طرق السحب والتحويل",
+    "payoutMethods": "طرق الاستلام والسحب",
+    "payoutMethodsDesc": "اربط حسابك البنكي أو محفظتك الإلكترونية لاستلام الأموال.",
+    "addMethod": "إضافة طريقة سحب جديدة",
+    "noMethods": "لا توجد طرق سحب مرتبطة بعد.",
+    "identityVerification": "التحقق من الهوية",
+    "verificationDesc": "تحقق من هويتك للامتثال للقوانين والتنظيمات وتفعيل حدود سحب أعلى للأرباح.",
+    "accountStatus": "حالة الحساب",
+    "kycStatus": "حالة اعرف عميلك (KYC)",
+    "statusMessages": {
+      "connected": "حساب السحب واستلام الأرباح الخاص بك متصل بالكامل ونشط.",
+      "pending": "حسابك في انتظار التحقق أو إتمام الإعداد.",
+      "notStarted": "لم تبدأ بعد في عملية التحقق من الهوية."
+    },
+    "updateRequiredTitle": "يتطلب اتخاذ إجراء",
+    "updateRequiredDesc": "يرجى استكمال عملية التحقق من هويتك أو إضافة طريقة سحب على Whop للاستمرار في تلقي سحوبات الأرباح.",
+    "completeVerification": "التحقق عبر منصة Whop",
+    "eligibleAmount": "المبلغ المؤهل للسحب والتحويل",
+    "threshold": "الحد الأدنى التلقائي لسحب الأرباح",
+    "cycle": "دورة سحب الأرباح",
+    "nextInitiation": "بدء السحب التالي للأرباح",
+    "frequency": "وتيرة تكرار السحب",
+    "viewDetails": "عرض التفاصيل",
+    "edit": "تعديل",
+    "searchPlaceholder": "البحث في عمليات السحب...",
+    "export": "تصدير البيانات",
+    "emptyTitle": "لا توجد عمليات سحب بعد",
+    "emptyDesc": "سيظهر سجل عمليات السحب الخاصة بك هنا بمجرد بدء أول عملية تحويل مالي لك.",
+    "table": {
+      "id": "المعرف",
+      "date": "التاريخ",
+      "amount": "المبلغ",
+      "fee": "الرسوم",
+      "status": "الحالة"
+    },
+    "tooltips": {
+      "threshold": "الحد الأدنى للرصيد المطلوب لبدء عملية سحب تلقائية للأرباح. سيتم تطبيق أي تغييرات بدءًا من السحب التالي.",
+      "nextInitiation": "قد تتأخر عمليات سحب وتحويل الأموال لمدة 1-2 يوم عمل بسبب العطلات الرسمية وبنوك الدولة.",
+      "exchangeRate": "قد يختلف المبلغ النهائي المستلم بناءً على سعر الصرف الدقيق للعملة في وقت تنفيذ عملية السحب",
+      "eligibleAmount": "إجمالي المبلغ المتاح حاليًا في رصيدك والجاهز للسحب بالكامل.",
+      "pending": "الأموال التي هي قيد المعالجة حاليًا أو في طريقها للتحويل إلى حسابك البنكي.",
+      "totalWithdrawn": "إجمالي المبلغ الإجمالي الذي قمت بسحبه وتحويله بنجاح حتى تاريخ اليوم."
+    },
+    "modal": {
+      "title": "تعديل الحد الأدنى لسحب الأرباح التلقائي",
+      "hint": "أدخل أي قيمة تكون أكبر من أو تساوي 50 دولارًا (50$ ≤)",
+      "label": "أدخل المبلغ (بالدولار الأمريكي)",
+      "cancel": "إلغاء",
+      "save": "حفظ التغييرات",
+      "thresholdRedirect": "لتغيير الحد الأدنى التلقائي لسحب الأرباح، يرجى زيارة Solifyn:",
+      "accessDodo": "الدخول إلى Solifyn"
+    },
+    "verifyAccount": "التحقق من الحساب لتفعيل السحب",
+    "setupAutoWithdraw": "إعداد السحب التلقائي للأرباح",
+    "changeCountry": "تغيير الدولة",
+    "changeAccountDetails": "تغيير تفاصيل الحساب"
+  },
+  "Metadata": {
+    "login": {
+      "title": "تسجيل الدخول | Solifyn Payments",
+      "description": "الوصول إلى لوحة التحكم الخاصة بك في Solifyn Payments."
+    },
+    "register": {
+      "title": "إنشاء حساب | Solifyn Payments",
+      "description": "ابدأ بيع المنتجات الرقمية خلال دقائق معدودة."
+    },
+    "onboarding": {
+      "title": "مرحبًا بك في Solifyn | إعداد متجرك",
+      "description": "تكوين وإعداد حساب التاجر والواجهة الأمامية لمتجرك."
+    },
+    "dashboard": {
+      "title": "لوحة التحكم | Solifyn Payments",
+      "description": "نظرة عامة على أداء ومؤشرات متجرك."
+    },
+    "products": {
+      "title": "المنتجات | Solifyn Payments",
+      "description": "إدارة كتالوج المنتجات الرقمية الخاص بك."
+    },
+    "collections": {
+      "title": "مجموعات المنتجات | Solifyn Payments",
+      "description": "إدارة حزم وعروض المنتجات الخاصة بك."
+    },
+    "licenses": {
+      "title": "مفاتيح التراخيص | Solifyn Payments",
+      "description": "إصدار وتوزيع وإدارة مفاتيح التراخيص الرقمية."
+    },
+    "payments": {
+      "title": "المدفوعات | Solifyn Payments",
+      "description": "مراقبة وإدارة المعاملات المالية الخاصة بك."
+    },
+    "refunds": {
+      "title": "استرداد الأموال | Solifyn Payments",
+      "description": "إدارة عمليات استرداد الأموال وإرجاع المنتجات للعملاء."
+    },
+    "disputes": {
+      "title": "النزاعات | Solifyn Payments",
+      "description": "تتبع ومعالجة النزاعات والاعتراضات على المدفوعات."
+    },
+    "balances": {
+      "title": "دفتر أستاذ الأرصدة | Solifyn Payments",
+      "description": "عرض قيود دفتر أستاذ الأرصدة والنشاط المالي الخاص بك."
+    },
+    "settings": {
+      "title": "إعدادات الحساب | Solifyn Payments",
+      "description": "إدارة ملفك الشخصي وإعدادات الأمان."
+    },
+    "trash": {
+      "title": "سلة المهملات | Solifyn Payments",
+      "description": "استعادة العناصر المحذوفة."
+    },
+    "discounts": {
+      "title": "الخصومات | Solifyn Payments",
+      "description": "إنشاء وإدارة خصومات العروض الترويجية."
+    },
+    "customers": {
+      "title": "العملاء | Solifyn Payments",
+      "description": "إدارة قاعدة العملاء والمحافظ الرقمية الخاصة بهم."
+    },
+    "orders": {
+      "title": "الطلبات | Solifyn Payments",
+      "description": "مراقبة وإدارة طلبات الشراء في متجرك."
+    },
+    "subscriptions": {
+      "title": "الاشتراكات | Solifyn Payments",
+      "description": "إدارة وتتبع اشتراكات العملاء الدورية المتكررة."
+    },
+    "entitlements": {
+      "title": "أذونات الوصول | Solifyn Payments",
+      "description": "إدارة منح تكامل المنتجات وحالة التسليم."
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "products": {
+    "searchPlaceholder": "Catalogus doorzoeken...",
+    "allTypes": "Alle typen",
+    "noProducts": "Geen producten gevonden",
+    "hint": "Geselecteerde producten zijn zichtbaar voor uw klanten.",
+    "title": {
+      "add": "Product toevoegen",
+      "edit": "Product bewerken",
+      "list": "Producten",
+      "listDesc": "Beheer uw producten, licenties, plannen en prijsklassen."
+    },
+    "documentation": "Documentatie",
+    "sections": {
+      "details": "Productdetails",
+      "detailsDesc": "Defieer de productnaam, belastingclassificatie en het merk dat aan het product is gekoppeld.",
+      "media": "Media en beschrijving",
+      "mediaDesc": "Voeg beeldmateriaal en een klantgerichte beschrijving toe om uw product te presenteren.",
+      "pricing": "Prijzen",
+      "pricingDesc": "Eenmalige betaling voor uw product.",
+      "entitlements": "Productlevering",
+      "entitlementsDesc": "Configureer de productlink en optionele instellingen voor toegangsbeperking.",
+      "advanced": "Geavanceerde instellingen",
+      "advancedDesc": "Verfijn optionele instellingen zoals flexibele prijsmodellen, belastingmodellen en metagegevens met sleutel-waardeparen."
+    },
+    "fields": {
+      "searchPlaceholder": "Zoeken in prullenbak...",
+      "productName": "Productnaam",
+      "productNameDesc": "Voer de naam van het product of abonnement in.",
+      "brand": "Merk",
+      "brandPlaceholder": "Selecteer een merk...",
+      "brandDesc": "Selecteer het merk dat aan het product wordt gekoppeld.",
+      "taxCategory": "Belastingcategorie",
+      "taxCategoryDesc": "Geef de categorie op die uw product of abonnement het beste omschrijft.",
+      "description": "Productbeschrijving",
+      "descriptionDesc": "Voer een korte beschrijving in voor uw product.",
+      "image": "Productafbeelding",
+      "imageUpload": "Klik om te uploaden of sleep hierheen",
+      "imageSpec": "PNG, JPG of WebP (Max. 10MB)",
+      "imageDesc": "Deze afbeelding wordt gebruikt als productafbeelding in de etalage, op de afrekenpagina en op facturen.",
+      "pricingType": "Prijstype",
+      "price": "Prijs",
+      "priceDesc": "Voer de prijs van het product of abonnement in.",
+      "discount": "Toepasbare korting (%)",
+      "discountDesc": "Voer de korting in die van toepassing is op het product of abonnement.",
+      "currency": "Valuta",
+      "currencyDesc": "Selecteer de primaire valuta voor dit product.",
+      "category": "Productcategorie",
+      "licenseKey": "Downloadlimieten & toegangsbeheer",
+      "licenseKeyDesc": "Stel limieten in voor het aantal downloads of de toegangsduur.",
+      "hours": "Uren",
+      "days": "Dagen",
+      "months": "Maanden",
+      "years": "Jaren",
+      "neverExpire": "Verloopt nooit",
+      "activationLimit": "Activeringslimiet",
+      "activationLimitTooltip": "Beperk hoe vaak deze sleutel geactiveerd kan worden.",
+      "unlimited": "Onbeperkt",
+      "activationMessage": "Activeringsbericht",
+      "activationMessagePlaceholder": "Bericht dat na activering aan de klant wordt getoond...",
+      "activationMessageDesc": "Dit bericht wordt aan klanten getoond wanneer ze hun via e-mail verzonden licentiesleutel activeren.",
+      "unlimitedActivations": "Onbeperkte activeringen",
+      "activations": "{count} activeringen",
+      "expiresIn": "Verloopt: {value} {unit}",
+      "enterNumber": "Voer nummer in",
+      "enterActivationLimit": "Voer activeringslimiet in",
+      "limitAccess": "Toegangslimieten inschakelen",
+      "limitAccessDesc": "Beperk hoe vaak of hoe lang een klant toegang heeft tot dit product.",
+      "accessExpiry": "Toegangsduur",
+      "digitalDelivery": "Link naar product",
+      "digitalDeliveryDesc": "Bied een toegangslink naar digitale producten na een succesvolle aankoop.",
+      "digitalLink": "Producttoegangslink",
+      "digitalLinkPlaceholder": "https://vietcod.com/your-content.zip",
+      "downloadLimit": "Downloadlimiet (leeg laten voor onbeperkt)",
+      "expiryHours": "Vervaldatum (leeg laten voor permanent)",
+      "taxInclusive": "Prijzen inclusief belasting",
+      "taxInclusiveDesc": "Schakel deze optie in om toepasselijke belastingen op te nemen in de weergegeven prijs.",
+      "taxCategories": {
+        "digital": "Digitale producten (Ontwerpbestanden, software, digitale activa)",
+        "ebook": "E-Book / Digitaal boek (PDF-boeken, handleidingen, lesprogramma's)",
+        "edtech": "EdTech / Online cursussen (Videolessen, leertrajecten, trainingen)"
+      },
+      "taxCategoryGuide": {
+        "title": "Gids voor belastingcategorieën",
+        "description": "Het kiezen van de juiste categorie is cruciaal. Solifyn Payments (de Merchant of Record) gebruikt dit om de exacte btw/verkoopbelasting te berekenen op basis van de locatie van uw klant.",
+        "digitalProducts": {
+          "label": "Digitale producten",
+          "desc": "Universele categorie voor downloadbare eenmalige aankopen zoals voorinstellingen, afbeeldingen, muziek of codevoorbeelden."
+        },
+        "ebook": {
+          "label": "E-Book",
+          "desc": "Digitale boeken (PDF, EPUB, MOBI). Veel regio's, zoals de EU, bieden lagere belastingtarieven voor deze categorie."
+        },
+        "edtech": {
+          "label": "Edtech",
+          "desc": "Systematische online trainingen, gestructureerde cursussen met trajecten, tests of interactieve leerplatformen."
+        }
+      },
+      "taxConfirmTitle": "Inclusief belasting inschakelen?",
+      "taxConfirmDesc": "Weet u zeker dat u prijzen inclusief belasting wilt inschakelen? Als u deze optie inschakelt, worden toepasselijke belastingen opgenomen in de weergegeven productprijs. Belastingen variëren op basis van de locatie van de klant.",
+      "emailConfirmTitle": "Levering per e-mail inschakelen?",
+      "emailConfirmDesc": "Weet u zeker dat u levering per e-mail wilt inschakelen? Uw klanten ontvangen het product na een succesvolle aankoop digitaal via e-mail."
+    },
+    "placeholders": {
+      "productName": "bijv. Framer-sjabloon",
+      "description": "bijv. Een Framer-sjabloon voor uw volgende project",
+      "category": "Nieuwe categorie (bijv. 3D Blender-cursus)"
+    },
+    "units": {
+      "hours": "Uren",
+      "days": "Dagen",
+      "months": "Maanden",
+      "years": "Jaren"
+    },
+    "pricingTypes": {
+      "single": "Eenmalige betaling",
+      "singleDesc": "Eenmalige kosten in rekening brengen",
+      "one_time": "Eenmalig",
+      "subscription": "Abonnement",
+      "subscriptionDesc": "Doorlopende kosten in rekening brengen",
+      "renewal": "Abonnement",
+      "usage": "Facturering op basis van verbruik",
+      "usageDesc": "Kosten in rekening brengen op basis van verbruik van bedrijfsmiddelen"
+    },
+    "product": "Product",
+    "price": "Prijs",
+    "createdAt": "Gemaakt op",
+    "taxCategory": "Belastingcategorie",
+    "actions": "Acties",
+    "id": "ID",
+    "errors": {
+      "fileTooLarge": "Bestandsgrootte te groot (Max. 10MB)",
+      "nameRequired": "Productnaam is verplicht",
+      "taxCategoryRequired": "Selecteer een belastingcategorie",
+      "minPrice": "Minimale prijs is 1",
+      "required": "Verplicht",
+      "metersRequired": "Er moet ten minste één verbruiksmeter gekoppeld zijn."
+    }
+  },
+  "Discounts": {
+    "loading": "Kortingen ophalen...",
+    "title": {
+      "list": "Kortingen",
+      "listDesc": "Beheer promotiecodes en speciale aanbiedingen voor uw producten.",
+      "create": "Korting maken",
+      "edit": "Korting bewerken",
+      "editDesc": "Werk de details van uw promotiecode bij."
+    },
+    "searchPlaceholder": "Zoeken op code of naam...",
+    "table": {
+      "discount": "Korting",
+      "code": "Code",
+      "type": "Type",
+      "amount": "Waarde",
+      "name": "Naam",
+      "usage": "Verbruik",
+      "status": "Status",
+      "timesUsed": "Aantal keren gebruikt",
+      "expiresAt": "Verloopt op",
+      "actions": "Acties"
+    },
+    "fields": {
+      "name": "Kortingnaam",
+      "nameDesc": "Geef uw kortingscode een kenmerk, bijv. Vroegboekkorting",
+      "code": "Kortingscode",
+      "codeDesc": "Maximal 32 tekens, alleen alfanumeriek. Leeg laten om automatisch te genereren.",
+      "type": "Kortingstype",
+      "amount": "Kortingsbedrag",
+      "amountPercentage": "Kortingspercentage",
+      "amountDescPercentage": "Dit is het kortingspercentage dat de kortingsbon biedt, bijv. 10%",
+      "amountDescFixed": "Vast bedrag in USD (bijv. 5.00 voor $5.00)",
+      "usageLimit": "Aantal inwisselingen beperken",
+      "usageLimitDesc": "Beperk het aantal keren dat deze korting kan worden ingewisseld.",
+      "subscriptionCycles": "Abonnementscycli",
+      "subscriptionCyclesDesc": "Stel korting in voor specifieke facturatiecycli van abonnementen.",
+      "expiresAt": "Vervaldatum",
+      "expiresAtDesc": "Stel een vervaldatum in voor de korting.",
+      "restrictedTo": "Beperken tot geselecteerde producten",
+      "restrictedToDesc": "Wilt u niet dat deze korting voor alle producten geldt? Kies hier voor welke wel.",
+      "preserveOnPlanChange": "Korting behouden bij wijziging van plan",
+      "preserveOnPlanChangeDesc": "Houd deze korting actief wanneer een abonnement van plan verandert."
+    },
+    "sections": {
+      "details": "Details van kortingscode",
+      "detailsDesc": "Configureer de basiskenmerken van de korting.",
+      "usage": "Limieten voor verbruik en verval",
+      "usageDesc": "Beheer hoe en wanneer de korting wordt gebruikt."
+    },
+    "placeholders": {
+      "name": "bijv. Vroegboekkorting",
+      "code": "12345",
+      "amount": "10",
+      "unlimited": "∞",
+      "indefinite": "Onbepaald"
+    },
+    "filters": {
+      "allStatus": "Alle statussen",
+      "active": "Actief",
+      "expired": "Verlopen",
+      "allTypes": "Alle typen",
+      "flat": "Vast bedrag",
+      "fixed_amount": "Vast bedrag",
+      "label": "Filters",
+      "search": "Zoeken",
+      "type": "Type",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Actief",
+      "expired": "Verlopen",
+      "unknown": "Onbekend"
+    },
+    "types": {
+      "percentage": "Percentage",
+      "flat": "Vast bedrag",
+      "fixed_amount": "Vast bedrag"
+    },
+    "actions": {
+      "create": "Korting maken",
+      "save": "Wijzigingen opslaan",
+      "cancel": "Annuleren",
+      "processing": "Verwerken...",
+      "documentation": "Documentatie",
+      "generateCode": "Genereer willekeurige code",
+      "delete": "Korting verwijderen",
+      "deleteConfirm": "Weet u zeker dat u deze korting wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+      "deletePermanently": "Definitief verwijderen",
+      "noDiscounts": "Geen kortingen gevonden. Maak uw eerste aan om promoties te starten!",
+      "selectDateRange": "Selecteer datumbereik",
+      "editColumns": "Kolommen configureren",
+      "toggleColumns": "Zichtbaarheid kolommen schakelen"
+    },
+    "errors": {
+      "amountRequired": "Bedrag is verplicht",
+      "amountMin": "Bedrag moet minimaal 0 zijn",
+      "percentageMax": "Percentage mag niet hoger zijn dan 100%",
+      "codeMin": "Code moet minimaal 3 tekens bevatten",
+      "global": "Er is iets misgegaan"
+    }
+  },
+  "Collections": {
+    "fields": {
+      "nameRequired": "Naam is verplicht"
+    },
+    "title": {
+      "list": "Collecties"
+    },
+    "subtitle": "Bundel meerdere producten in één aankoop.",
+    "createTitle": "Nieuwe collectie maken",
+    "editTitle": "Collectie bewerken",
+    "empty": "Nog geen collecties. Maak er nu een aan!",
+    "errors": {
+      "brandMismatch": "Merk komt niet overeen",
+      "brandMismatchDesc": "In Live-modus moeten alle producten in een collectie tot hetzelfde merk behoren om een consistente afrekenervaring te garanderen.",
+      "taxIncompatible": "Incompatibele belastingstatus",
+      "taxIncompatibleDesc": "Alle producten in één collectie moeten dezelfde status hebben voor inclusief/exclusief belasting. Selecteer producten die overeenkomen met de belastingstatus van uw eerst geselecteerde product.",
+      "understand": "Begrepen"
+    },
+    "table": {
+      "name": "Collectienaam",
+      "price": "Totale waarde",
+      "products": "Aantal producten",
+      "status": "Status",
+      "archivedAt": "Gearchiveerd op",
+      "actions": "Acties",
+      "productCollection": "Product/Collectie"
+    },
+    "sections": {
+      "details": "Collectiedetails",
+      "detailsDesc": "Defieer de naam, beschrijving en andere details van de collectie.",
+      "products": "Productselectie",
+      "image": "Collectieafbeelding"
+    },
+    "checkoutLink": "Afrekenlink",
+    "checkoutLinkDesc": "Deel deze link met uw klanten zodat ze deze hele collectie in één keer kunnen kopen.",
+    "fields": {
+      "name": "Collectienaam",
+      "namePlaceholder": "bijv. Starterpakket",
+      "description": "Korte beschrijving",
+      "descriptionPlaceholder": "Voer een beknopte beschrijving in voor deze bundel.",
+      "image": "Omslagafbeelding",
+      "imageUpload": "Omslagafbeelding uploaden",
+      "products": "Producten in bundel",
+      "searchProducts": "Producten zoeken...",
+      "productsDesc": "Zoek en selecteer ten minste één product om aan deze bundel toe te voegen.",
+      "checkoutUrl": "Afreken-URL",
+      "searchPlaceholder": "Collecties zoeken...",
+      "noDescription": "Geen beschrijving",
+      "selectBrand": "Merk selecteren",
+      "addProduct": "Product toevoegen aan collectie",
+      "addedProducts": "Toegevoegde producten ({count})",
+      "noProducts": "Nog geen producten toegevoegd. Selecteer hierboven een product om uw collectie op te bouwen.",
+      "count_simple": "{count} producten toegevoegd aan deze collectie",
+      "basicInfo": "Basisformatie over uw collectie",
+      "chooseBrand": "Kies een merk",
+      "searchProduct": "Zoeken naar un product..."
+    },
+    "tabs": {
+      "exclusive": "Exclusief belasting",
+      "inclusive": "Inclusief belasting"
+    },
+    "stats": {
+      "count": "Producten in bundel",
+      "count_simple": "{count} producten",
+      "value": "Geschatte waarde",
+      "selected": "{count} geselecteerd"
+    },
+    "actions": {
+      "create": "Collectie maken",
+      "edit": "Bewerken",
+      "creating": "Maken...",
+      "save": "Wijzigingen opslaan",
+      "editColumns": "Kolommen configureren",
+      "toggleColumns": "Zichtbaarheid kolommen schakelen",
+      "saving": "Opslaan...",
+      "generating": "Genereren...",
+      "archive": "Archiveren",
+      "unarchive": "Dearchiveren",
+      "duplicate": "Dupliceren",
+      "copyToLive": "Kopiëren naar Live-modus",
+      "cancel": "Annuleren",
+      "delete": "Verwijderen",
+      "search": "Items zoeken...",
+      "copyLink": "Link kopiëren",
+      "copied": "Gekopieerd!",
+      "uploadImage": "Afbeelding uploaden"
+    },
+    "messages": {
+      "confirmArchive": "Weet u zeker dat u deze collectie wilt archiveren? U kunt deze later dearchiveren.",
+      "confirmUnarchive": "Weet u zeker dat u deze collectie wilt dearchiveren? Deze wordt terugverplaatst naar de lijst met actieve collecties.",
+      "archiveCollection": "Collectie archiveren",
+      "confirmDelete": "Weet u zeker dat u deze collectie definitief wilt verwijderen? Deze actie kan nicht ongedaan worden gemaakt.",
+      "selectAtLeastOne": "Selecteer ten minste één product.",
+      "created": "Collectie succesvol gemaakt",
+      "updated": "Collectie succesvol bijgewerkt",
+      "unarchiveSuccess": "Collectie succesvol gedearchiveerd!",
+      "unarchiveError": "Collectie dearchiveren mislukt. Probeer het later opnieuw.",
+      "copied": "Gekopieerd!",
+      "taxMismatch": "Belastingincompatibiliteit: Een collectie mag alleen producten bevatten die allemaal inclusief of allemaal exclusief belasting zijn. U kunt ze niet in dezelfde bundel mengen."
+    },
+    "archived": {
+      "title": "Gearchiveerde collecties",
+      "subtitle": "Beheer uw gearchiveerde collecties.",
+      "backToCollections": "Terug naar collecties",
+      "emptyState": "Geen gearchiveerde collecties gevonden.",
+      "loading": "Gearchiveerde collecties laden..."
+    }
+  },
+  "CheckoutLinks": {
+    "title": "Afrekenlinks",
+    "subtitle": "Beheer herbruikbare betalingslinks met vooraf ingevulde klantengegevens.",
+    "createLink": "Link maken",
+    "archivedLinks": "Gearchiveerde links",
+    "emptyState": "Geen gearchiveerde afrekenlinks gevonden.",
+    "itemType": "Itemtype",
+    "allTypes": "Alle items",
+    "product": "Product",
+    "collection": "Collectie",
+    "productCollection": "Product/Collectie",
+    "actions": {
+      "edit": "Bewerken",
+      "archive": "Archiveren",
+      "delete": "Verwijderen",
+      "copyLink": "Link kopiëren"
+    },
+    "messages": {
+      "confirmDelete": "Weet u zeker dat u deze afrekenlink definitief wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+      "confirmArchive": "Weet u zeker dat u deze afrekenlink wilt archiveren? U kunt deze later dearchiveren.",
+      "deleteTitle": "Afrekenlink verwijderen",
+      "deleteConfirm": "Link verwijderen",
+      "archiveTitle": "Afrekenlink archiveren",
+      "archiveConfirm": "Link archiveren",
+      "unarchiveTitle": "Afrekenlink dearchiveren",
+      "unarchiveConfirm": "Link dearchiveren",
+      "confirmUnarchive": "Weet u zeker dat u deze afrekenlink wilt dearchiveren? Deze wordt terugverplaatst naar de lijst met actieve links.",
+      "unarchiveSuccess": "Afrekenlink succesvol gedearchiveerd!",
+      "unarchiveError": "Afrekenlink dearchiveren mislukt. Probeer het later opnieuw."
+    }
+  },
+  "Orders": {
+    "title": "Bestellingen",
+    "subtitle": "Volg en beheer uw klantbestellingen.",
+    "stats": {
+      "totalOrders": "Totaal aantal bestellingen",
+      "successfulOrders": "Succesvolle bestellingen",
+      "pendingOrders": "Lopende bestellingen"
+    },
+    "table": {
+      "id": "Bestellings-ID",
+      "customer": "Klant",
+      "email": "E-mail",
+      "amount": "Bedrag",
+      "status": "Status",
+      "date": "Datum",
+      "product": "Product",
+      "deliveryStatus": "Leveringsstatus",
+      "license": "Licentiesleutel"
+    },
+    "status": {
+      "pending": "In afwachting",
+      "succeeded": "Geslaagd",
+      "failed": "Mislukt",
+      "cancelled": "Geannuleerd"
+    },
+    "actions": {
+      "viewDetails": "Details bekijken",
+      "filters": "Filters",
+      "editColumns": "Kolommen configureren",
+      "toggleColumns": "Zichtbaarheid kolommen schakelen"
+    },
+    "filters": {
+      "search": "Zoeken op e-mail...",
+      "status": "Filteren op status",
+      "all": "Alle statussen"
+    }
+  },
+  "OrderDetail": {
+    "title": "Bestellingsdetails",
+    "back": "Terug naar lijst",
+    "sections": {
+      "overview": "Bestellingsoverzicht",
+      "payment": "Betalingsinformatie",
+      "customer": "Klantinformatie",
+      "product": "Product & Licentie"
+    },
+    "fields": {
+      "id": "Bestellings-ID",
+      "status": "Status",
+      "date": "Aanmaakdatum",
+      "amount": "Totaalbedrag",
+      "customer": "Klant",
+      "email": "E-mail",
+      "product": "Product",
+      "license": "Licentiesleutel",
+      "noLicense": "Geen licentiesleutel",
+      "deliveryStatus": "Leveringsstatus",
+      "customerId": "Klant-ID"
+    }
+  },
+  "ProductDetail": {
+    "title": "Productdetails",
+    "backToProducts": "Terug naar producten",
+    "metrics": {
+      "totalRevenue": "Totale omzet",
+      "successfulPayments": "Succesvolle betalingen",
+      "revenueLast30Days": "Omzet (Laatste 30 dagen)"
+    },
+    "transactions": {
+      "title": "Transacties",
+      "amount": "Bedrag",
+      "status": "Status",
+      "paymentId": "Betalings-ID",
+      "paymentMethod": "Betalingsmethode",
+      "discount": "Korting",
+      "date": "Datum (UTC)",
+      "refund": "Terugbetaling",
+      "actions": "Acties",
+      "noData": "Geen transacties beschikbaar"
+    },
+    "discounts": {
+      "title": "Kortingen",
+      "noData": "Geen kortingen beschikbaar",
+      "code": "Kortingscode",
+      "timesUsed": "Aantal keren gebruikt",
+      "totalSavings": "Totale besparing",
+      "searchPlaceholder": "Kortingscode zoeken..."
+    },
+    "actions": {
+      "editColumns": "Kolommen configureren",
+      "toggleColumns": "Zichtbaarheid kolommen schakelen",
+      "done": "Gereed"
+    }
+  }
+}

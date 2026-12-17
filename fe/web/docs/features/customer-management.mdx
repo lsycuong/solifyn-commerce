@@ -1,0 +1,59 @@
+---
+title: "Customer Management"
+sidebarTitle: "Customer Management"
+description: "View and manage customer profiles and transaction histories"
+---
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/customer-management/details.light.png"
+  alt="Customer details overview"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/customer-management/details.dark.png"
+  alt="Customer details overview in dark mode"
+/>
+
+---
+
+## Managing Customers
+
+Every individual who successfully makes a purchase or initializes a subscription is automatically recorded as a **Customer** in your active Business workspace.
+
+From the **Customers** dashboard, you can:
+* View a comprehensive list of all customers.
+* Inspect individual profiles to see their name, email, phone, and username.
+* Review a complete timeline of their past payments, active memberships/subscriptions, and refunds.
+
+---
+
+## Customer Fields
+
+Each Customer record contains:
+* **Email**: The primary contact and billing email (used to resolve login and receipts).
+* **Name**: The customer's full name.
+* **Username**: The customer's platform username.
+* **Phone**: The customer's contact phone number.
+* **Metadata**: A custom JSON object containing key-value pairs.
+
+---
+
+## Customer Metadata
+
+You can attach custom metadata fields to Customer profiles. This is highly useful for mapping custom user roles, business tiers, or internal database identifiers from your primary application.
+
+<img
+  className="block dark:hidden"
+  src="/assets/features/customer-management/edit.light.png"
+  alt="Editing customer details in the dashboard"
+/>
+<img
+  className="hidden dark:block"
+  src="/assets/features/customer-management/edit.dark.png"
+  alt="Editing customer details in dark mode"
+/>
+
+### Writing Metadata
+* **Dashboard**: Click edit on any customer profile card to update their details and metadata parameters.
+* **API**: Pass custom JSON in the `metadata` payload when calling `POST /customers` or `PATCH /customers/:id`.
