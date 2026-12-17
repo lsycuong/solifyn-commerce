@@ -1,0 +1,11 @@
+﻿name: Bug report
+description: Report a reproducible defect or unexpected behavior
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true
